@@ -1,0 +1,1017 @@
+<style>
+.gi-faq-root,
+        .gi-faq,
+        .gi-home.gi-home--faq-page,
+        .gi-home--faq-page {
+            --primary: #00876c;
+            --primary-dark: #006e57;
+            --primary-light: #e6f6f2;
+            --doubt-accent: #d97706;
+            --doubt-border: #f59e0b;
+            --navy-dark: #0b1c39;
+            --text-dark: #1b2a4a;
+            --text-muted: #4b5563;
+            --bg-page: #f4faf8;
+            --shadow-bubble: 0 16px 40px rgba(0, 0, 0, 0.09);
+        }
+
+        .gi-faq-root,
+        .gi-faq-root * {
+            box-sizing: border-box !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gi-faq-root a {
+            text-decoration: none !important;
+            color: inherit;
+        }
+
+        section.gi-faq,
+        .gi-faq-root,
+        .gi-faq {
+            position: relative !important;
+            width: 100vw !important;
+            max-width: 100vw !important;
+            left: 50% !important;
+            right: 50% !important;
+            margin-left: -50vw !important;
+            margin-right: -50vw !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            font-family: 'Plus Jakarta Sans', sans-serif !important;
+            background-color: var(--bg-page) !important;
+            background: linear-gradient(180deg, #fbfdfc 0%, #f4faf8 50%, #fbfdfc 100%) !important;
+            color: var(--text-dark) !important;
+            padding: clamp(54px, 6vw, 90px) 0 clamp(64px, 7vw, 100px) !important;
+            line-height: 1.6 !important;
+            box-sizing: border-box !important;
+        }
+
+        .faq-page-container {
+            max-width: 1360px !important;
+            width: min(1360px, calc(100% - 48px)) !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding-left: clamp(16px, 2.5vw, 32px) !important;
+            padding-right: clamp(16px, 2.5vw, 32px) !important;
+            box-sizing: border-box !important;
+        }
+
+        /* --- SMOOTH KEYFRAME ANIMATIONS --- */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(18px); filter: blur(3px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes badgeSlide {
+            0% { opacity: 0; transform: translateY(-10px); letter-spacing: 2.5px; }
+            100% { opacity: 1; transform: translateY(0); letter-spacing: 1.2px; }
+        }
+
+        @keyframes bubblePop {
+            0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes characterEntrance {
+            0% { opacity: 0; transform: translateY(24px) scale(0.94); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes bounceArrow {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(5px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- SECTION HEADER: ULTRA PREMIUM CORPORATE TITLE BAR --- */
+        .faq-header {
+            text-align: center !important;
+            max-width: 860px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            margin-top: 0 !important;
+            margin-bottom: 38px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            position: relative;
+            z-index: 5;
+            box-sizing: border-box !important;
+        }
+
+        .badge-corporate {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 7px;
+            background: linear-gradient(135deg, #e6f6f2 0%, #d4f2ea 100%);
+            color: var(--primary);
+            font-size: 12.5px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 7px 20px;
+            border-radius: 30px;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            margin-bottom: 14px !important;
+            border: 1px solid #a3dfd1;
+            box-shadow: 0 2px 8px rgba(0, 135, 108, 0.08);
+            animation: badgeSlide 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .badge-corporate i {
+            color: #00ca9a;
+            font-size: 12px;
+        }
+
+        .faq-title {
+            color: var(--navy-dark) !important;
+            font-size: clamp(34px, 4.5vw, 48px) !important;
+            font-weight: 800 !important;
+            line-height: 1.15 !important;
+            letter-spacing: -1.5px !important;
+            text-align: center !important;
+            width: 100% !important;
+            margin: 0 auto 14px auto !important;
+            animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+        }
+
+        .faq-title .title-highlight {
+            background: linear-gradient(135deg, #00876c 0%, #00ca9a 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            display: inline-block;
+        }
+
+        .faq-title .title-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: rgba(0, 202, 154, 0.22);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .faq-subtitle {
+            color: var(--text-muted) !important;
+            font-size: clamp(15px, 1.2vw, 16.5px) !important;
+            font-weight: 500 !important;
+            line-height: 1.65 !important;
+            max-width: 720px !important;
+            text-align: center !important;
+            margin: 0 auto !important;
+            animation: fadeUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.22s both;
+        }
+
+        /* --- FREE / BORDERLESS DIALOGUE STAGE --- */
+        .dialogue-free-stage {
+            position: relative;
+            margin-bottom: 40px;
+            padding: 0;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        /* --- SHIFTING SPEECH BUBBLE ARENA --- */
+        .speech-bubble-arena {
+            position: relative;
+            min-height: 220px;
+            margin-bottom: 24px;
+            max-width: 1220px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .shifting-speech-bubble {
+            position: absolute;
+            top: 0;
+            width: 48%;
+            max-width: 560px;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 20px 24px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08);
+            border: 2px solid var(--doubt-border);
+            transition: left 0.45s cubic-bezier(0.34, 1.25, 0.64, 1), 
+                        border-color 0.35s ease, 
+                        box-shadow 0.35s ease;
+            z-index: 10;
+            animation: bubblePop 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+            box-sizing: border-box;
+        }
+
+        /* Position 1: Cleanly centered above Left Person (Client) */
+        .shifting-speech-bubble.state-question {
+            left: 2%;
+            border-color: #f59e0b;
+        }
+
+        /* Position 2: Cleanly centered above Right Person (Advisor) */
+        .shifting-speech-bubble.state-answer {
+            left: 50%;
+            border-color: #00876c;
+        }
+
+        /* Speech Bubble Pointer Tails */
+        .bubble-pointer {
+            position: absolute;
+            bottom: -14px;
+            width: 26px;
+            height: 15px;
+            transition: left 0.45s ease, transform 0.45s ease;
+        }
+
+        .state-question .bubble-pointer {
+            left: 45%;
+            transform: scaleX(1);
+        }
+
+        .state-answer .bubble-pointer {
+            left: 55%;
+            transform: scaleX(-1);
+        }
+
+        .bubble-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .bubble-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 3px 10px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .state-question .bubble-tag {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .state-answer .bubble-tag {
+            background: #e6f7f3;
+            color: #00876c;
+        }
+
+        .bubble-step-info {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #64748b;
+            background: #f1f5f9;
+            padding: 2px 8px;
+            border-radius: 10px;
+        }
+
+        .bubble-body-content {
+            font-size: 15px;
+            font-weight: 600;
+            line-height: 1.55;
+            color: var(--navy-dark);
+            min-height: 52px;
+            margin-bottom: 10px;
+            transition: opacity 0.2s ease;
+        }
+
+        .bubble-body-content p {
+            margin: 0 0 6px 0;
+        }
+
+        .bubble-body-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .bubble-body-content strong {
+            color: #00876c;
+            font-weight: 800;
+        }
+
+        .bubble-body-content .accordion-phone-link {
+            color: #00876c;
+            font-weight: 800;
+            text-decoration: underline;
+        }
+
+        /* Bubble Bottom Actions */
+        .bubble-footer-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 8px;
+            border-top: 1px dashed #e5eef0;
+        }
+
+        .btn-prev-step {
+            background: #f1f6f5;
+            border: 1px solid #d0e4df;
+            color: #55726b;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-prev-step:hover:not(:disabled) {
+            background: #e2ede9;
+            color: var(--navy-dark);
+        }
+
+        .btn-prev-step:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .btn-next-step {
+            background: #00876c;
+            border: none;
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 800;
+            padding: 7px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 3px 10px rgba(0, 135, 108, 0.28);
+            transition: all 0.22s ease;
+            margin-left: auto;
+        }
+
+        .state-question .btn-next-step {
+            background: #00876c;
+        }
+
+        .state-answer .btn-next-step {
+            background: #0b1c39;
+            box-shadow: 0 3px 10px rgba(11, 28, 57, 0.25);
+        }
+
+        .btn-next-step:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 135, 108, 0.35);
+        }
+
+        .btn-next-step i {
+            transition: transform 0.22s ease;
+        }
+
+        .btn-next-step:hover i {
+            transform: translateX(4px);
+        }
+
+        /* --- 2 COMMUNICATING CHARACTERS STAGE GRID --- */
+        .characters-stage-grid {
+            display: grid;
+            grid-template-columns: 1fr 100px 1fr;
+            align-items: flex-end;
+            position: relative;
+            padding-top: 5px;
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .character-zone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            transition: transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .character-zone.zone-questioner {
+            animation: characterEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+        }
+
+        .character-zone.zone-answerer {
+            animation: characterEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+        }
+
+        .character-zone.active-speaker {
+            transform: scale(1.02);
+            opacity: 1;
+        }
+
+        .character-zone.listening-listener {
+            opacity: 0.88;
+            transform: scale(0.98);
+        }
+
+        .character-img-wrapper {
+            width: 100%;
+            max-width: 310px;
+            height: 310px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            background: transparent;
+            overflow: visible;
+        }
+
+        .character-portrait {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: transparent;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.08));
+            transition: transform 0.35s ease;
+        }
+
+        .active-speaker .character-portrait {
+            transform: translateY(-4px);
+        }
+
+        /* Horizontal Mirror / Flip: Face and hand gesture point directly towards Client on the left */
+        #advisor-img {
+            transform: scaleX(-1);
+        }
+
+        .active-speaker #advisor-img {
+            transform: scaleX(-1) translateY(-4px);
+        }
+
+        /* Character Identity Badge */
+        .character-badge {
+            margin-top: 8px;
+            text-align: center;
+            background: #ffffff;
+            border: 1.5px solid #d2eae3;
+            border-radius: 18px;
+            padding: 4px 16px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            gap: 1px;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+
+        .active-speaker .character-badge {
+            border-color: var(--primary);
+            background: #f0faf7;
+        }
+
+        .badge-role {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--navy-dark);
+        }
+
+        .badge-state {
+            font-size: 10.5px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .zone-questioner .badge-state {
+            color: #d97706;
+        }
+
+        .zone-answerer .badge-state {
+            color: #00876c;
+        }
+
+        /* Center Communication Indicators */
+        .stage-center-bridge {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            height: 100%;
+            padding-bottom: 45px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .comm-arrows-wave {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 25px;
+            color: #00876c;
+            font-size: 18px;
+        }
+
+        .comm-arrow-icon {
+            animation: bounceArrow 1.5s infinite ease-in-out;
+        }
+
+        /* Ground Platform Ambience */
+        .stage-ground-shadow {
+            position: absolute;
+            bottom: 40px;
+            left: 5%;
+            right: 5%;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(0, 135, 108, 0.12) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        /* --- SECTION 2: ACCORDION LIST (MATCHING IMAGE 2 EXACTLY & FULL WIDTH) --- */
+        .quick-faq-section {
+            background: #ffffff;
+            border: 1px solid #e1efe9;
+            border-radius: 24px;
+            padding: clamp(32px, 4vw, 56px);
+            box-shadow: 0 8px 30px rgba(0, 135, 108, 0.05);
+            margin-top: 15px;
+            margin-bottom: 0;
+            width: 100%;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .quick-faq-header {
+            margin-bottom: 24px;
+            text-align: left;
+        }
+
+        .quick-faq-header h3 {
+            font-size: clamp(22px, 2.5vw, 28px);
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin: 0 0 6px 0;
+            letter-spacing: -0.6px;
+        }
+
+        .quick-faq-header p {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .accordion-wrapper {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        details.accordion-item {
+            border: none;
+            border-bottom: 1px solid #e5e7eb;
+            background: transparent;
+            transition: all 0.2s ease;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        summary.accordion-summary {
+            padding: 20px 4px;
+            font-size: clamp(16px, 1.25vw, 18px);
+            font-weight: 700;
+            color: #111827;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            user-select: none;
+            transition: color 0.2s ease;
+        }
+
+        summary.accordion-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary.accordion-summary:hover {
+            color: var(--primary);
+        }
+
+        details.accordion-item[open] > summary.accordion-summary {
+            color: var(--primary);
+        }
+
+        .accordion-item-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            line-height: 1;
+            color: #111827;
+            width: 20px;
+            flex-shrink: 0;
+            transition: color 0.2s ease;
+        }
+
+        details.accordion-item[open] > summary.accordion-summary .accordion-item-icon {
+            color: var(--primary);
+        }
+
+        .accordion-item-title {
+            flex: 1;
+            line-height: 1.45;
+        }
+
+        /* Open Answer Box matching Image 2 */
+        .accordion-answer-box {
+            margin: 0 0 22px 34px;
+            padding: 18px 24px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background: #fbfdfc;
+            color: #374151;
+            font-size: 15.5px;
+            line-height: 1.7;
+            animation: fadeIn 0.25s ease both;
+        }
+
+        .accordion-answer-box p {
+            margin: 0 0 10px 0;
+        }
+
+        .accordion-answer-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .accordion-phone-link {
+            color: #00876c !important;
+            font-weight: 700;
+            text-decoration: none;
+            transition: color 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .accordion-phone-link:hover {
+            color: #005a48 !important;
+            text-decoration: underline;
+        }
+
+        /* --- RESPONSIVE ADAPTATIONS --- */
+        @media (max-width: 1024px) {
+            .faq-title { font-size: 36px; }
+            .shifting-speech-bubble { width: 56%; }
+            .shifting-speech-bubble.state-answer { left: 42%; }
+            .character-img-wrapper { max-width: 270px; height: 270px; }
+        }
+
+        @media (max-width: 768px) {
+            .faq-title { font-size: 30px; }
+            .faq-subtitle { font-size: 15px; }
+            
+            .speech-bubble-arena { min-height: 250px; margin-bottom: 18px; }
+            .shifting-speech-bubble {
+                position: relative;
+                width: 100%;
+                left: 0 !important;
+                max-width: 100%;
+            }
+            .state-question .bubble-pointer { left: 22%; }
+            .state-answer .bubble-pointer { left: 78%; }
+
+            .characters-stage-grid {
+                grid-template-columns: 1fr 50px 1fr;
+            }
+            .character-img-wrapper { max-width: 180px; height: 180px; }
+
+            .quick-faq-section { padding: 26px 18px; }
+            .accordion-answer-box { margin-left: 0; padding: 14px 16px; }
+        }
+
+        @media (max-width: 480px) {
+            .bubble-body-content { font-size: 14px; }
+            .character-img-wrapper { max-width: 140px; height: 140px; }
+            .badge-role { font-size: 11px; }
+            .badge-state { font-size: 10px; }
+            .quick-faq-header h3 { font-size: 22px; }
+        }
+</style>
+
+<main>
+        <section class="gi-section gi-faq gi-faq-root" id="faqs" aria-labelledby="faq-title" data-home-faq>
+            <div class="faq-page-container">
+
+                <!-- HEADER SECTION: ULTRA PREMIUM TITLE BAR -->
+                <header class="faq-header">
+                    <div class="badge-corporate">
+                        <i class="fa-solid fa-sparkles"></i> Strategic Manpower &amp; Staffing Solutions
+                    </div>
+                    <h1 class="faq-title" id="faq-title">Frequently Asked <span class="title-highlight">Questions</span></h1>
+                    <p class="faq-subtitle">
+                        Explore Growth India's interactive doubt-solver. Watch our strategic recruitment experts clarify client and candidate queries in real time.
+                    </p>
+                </header>
+
+                <!-- MAIN INTERACTIVE 2-PERSON DIALOGUE STAGE -->
+                <div class="dialogue-free-stage">
+
+                    <!-- THE DYNAMIC MOVING SPEECH BUBBLE -->
+                    <div class="speech-bubble-arena">
+                        <div class="shifting-speech-bubble state-question" id="active-speech-bubble">
+                            
+                            <!-- Bubble Pointer Tail -->
+                            <svg class="bubble-pointer" viewBox="0 0 26 15" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M13 15L0 0H26L13 15Z" fill="#ffffff" />
+                                <path d="M13 15L0 0H26L13 15Z" stroke="#f59e0b" stroke-width="2.5" id="pointer-stroke" />
+                            </svg>
+
+                            <!-- Bubble Top Header -->
+                            <div class="bubble-header">
+                                <div class="bubble-tag" id="bubble-speaker-tag">
+                                    <i class="fa-solid fa-circle-question"></i>
+                                    <span>Client Doubt</span>
+                                </div>
+                                <div class="bubble-step-info" id="bubble-step-counter">
+                                    Question 1 of 5
+                                </div>
+                            </div>
+
+                            <!-- Bubble Content (Question or Answer) -->
+                            <div class="bubble-body-content" id="bubble-message-text">
+                                How quickly can Growth India deploy staff?
+                            </div>
+
+                            <!-- Bubble Bottom Actions: Next Button Shifts Focus -->
+                            <div class="bubble-footer-actions">
+                                <button type="button" class="btn-prev-step" id="bubble-btn-prev" disabled>
+                                    <i class="fa-solid fa-arrow-left"></i> Prev
+                                </button>
+                                <button type="button" class="btn-next-step" id="bubble-btn-next">
+                                    <span id="next-btn-text">Next: See Answer</span> 
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- TWO COMMUNICATING CHARACTERS -->
+                    <div class="characters-stage-grid">
+                        
+                        <!-- PERSON 1: CLIENT / CANDIDATE (ASKING DOUBTS) -->
+                        <div class="character-zone zone-questioner active-speaker" id="zone-person-1">
+                            <div class="character-img-wrapper">
+                                <img src="https://images.pexels.com/photos/7580644/pexels-photo-7580644.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Client Asking Question" class="character-portrait" id="client-img" width="310" height="310">
+                            </div>
+                            <div class="character-badge">
+                                <span class="badge-role">Client / Inquirer</span>
+                                <span class="badge-state" id="person-1-status-badge">
+                                    <i class="fa-solid fa-comment-dots"></i> Asking Doubt
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- CENTER STAGE BRIDGE: COMMUNICATION FLOW -->
+                        <div class="stage-center-bridge">
+                            <div class="comm-arrows-wave" id="comm-direction-indicator">
+                                <i class="fa-solid fa-chevron-right comm-arrow-icon"></i>
+                                <i class="fa-solid fa-chevron-right comm-arrow-icon" style="animation-delay: 0.2s"></i>
+                                <i class="fa-solid fa-chevron-right comm-arrow-icon" style="animation-delay: 0.4s"></i>
+                            </div>
+                        </div>
+
+                        <!-- PERSON 2: GROWTH INDIA RECRUITMENT EXPERT (REPLYING WITH SOLUTIONS) -->
+                        <div class="character-zone zone-answerer listening-listener" id="zone-person-2">
+                            <div class="character-img-wrapper">
+                                <img src="https://images.pexels.com/photos/7580648/pexels-photo-7580648.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Growth India Advisor Explaining" class="character-portrait" id="advisor-img" width="310" height="310">
+                            </div>
+                            <div class="character-badge">
+                                <span class="badge-role">Growth India Advisor</span>
+                                <span class="badge-state" id="person-2-status-badge">
+                                    <i class="fa-solid fa-ear-listen"></i> Listening
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Ground Platform Ambience -->
+                    <div class="stage-ground-shadow"></div>
+
+                </div>
+
+                <!-- SECTION 2: ACCORDION QUICK REFERENCE LIST -->
+                <section class="quick-faq-section" id="all-faqs">
+                    <div class="quick-faq-header">
+                        <h3>Frequently Asked Questions Overview</h3>
+                        <p>Click any question below to inspect its detailed answer.</p>
+                    </div>
+                    
+                    <div class="accordion-wrapper" id="accordion-container">
+                        <!-- Injected via JavaScript cleanly without auto-shifting the stage -->
+                    </div>
+                </section>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- JAVASCRIPT CONTROLLER: STRICT MANUAL NEXT MECHANISM -->
+    <script>
+        (function() {
+            var faqData = [
+                {
+                    q: "How quickly can Growth India deploy staff?",
+                    a: "<p>Depending on the role and location, verified staff can typically be deployed within <strong>24–72 hours</strong>.</p><p>📞 Call Us: <a href=\"tel:+911142808403\" class=\"accordion-phone-link\">+91-1142808403</a></p>"
+                },
+                {
+                    q: "What types of Staffing Solutions does Growth India offer?",
+                    a: "<p>We offer a full suite of recruitment and staffing solutions, including specialized professional recruitment and potential <strong>RPO (Recruitment Process Outsourcing)</strong> services. Our goal is to be a one-stop center for all your hiring needs, ensuring we find the right cultural and technical fit.</p>"
+                },
+                {
+                    q: "Which industries and roles do you specialize in placing?",
+                    a: "<p>Growth India specializes in placing talent across numerous key sectors. While we cover a wide range, our focus is on sourcing talent that drives efficiency and profitability, from specialized executives to operational staff in various industries (as detailed on our industry pages).</p>"
+                },
+                {
+                    q: "How do I apply for jobs online through Growth India?",
+                    a: "<p>Applying is simple and entirely online. First, create your free candidate profile and upload your latest resume. You can browse active vacancies by industry, role, or city (such as Delhi, Mumbai, or Bangalore). Once you find a matching role, click <strong>“Apply Now”</strong> to submit your profile directly to the hiring HR manager.</p>"
+                },
+                {
+                    q: "Are there any fees for candidates to find a job on this portal?",
+                    a: "<p>No, registering, creating a profile, and applying for jobs on Growth India is <strong>100% free for job seekers</strong>. We do not charge candidates for placements or interviews. Always beware of fraudulent agencies asking for upfront registration fees.</p>"
+                }
+            ];
+
+            // Initial State: ALWAYS starts on Question 1 asking mode
+            var currentIndex = 0;
+            var isAnswerState = false;
+
+            // DOM Elements
+            var bubble = document.getElementById('active-speech-bubble');
+            var speakerTag = document.getElementById('bubble-speaker-tag');
+            var stepCounter = document.getElementById('bubble-step-counter');
+            var messageText = document.getElementById('bubble-message-text');
+            var btnNext = document.getElementById('bubble-btn-next');
+            var nextBtnText = document.getElementById('next-btn-text');
+            var btnPrev = document.getElementById('bubble-btn-prev');
+            var pointerStroke = document.getElementById('pointer-stroke');
+
+            var person1Zone = document.getElementById('zone-person-1');
+            var person2Zone = document.getElementById('zone-person-2');
+            var person1Status = document.getElementById('person-1-status-badge');
+            var person2Status = document.getElementById('person-2-status-badge');
+            var commDirection = document.getElementById('comm-direction-indicator');
+            var accordionContainer = document.getElementById('accordion-container');
+
+            // Render Accordion matching Image 2
+            function initAccordion() {
+                if (!accordionContainer) return;
+                accordionContainer.innerHTML = '';
+                faqData.forEach(function(item, idx) {
+                    var details = document.createElement('details');
+                    details.className = 'accordion-item';
+                    if (idx === 0) details.open = true;
+
+                    details.innerHTML = 
+                        '<summary class="accordion-summary">' +
+                            '<span class="accordion-item-icon"><i class="fa-solid ' + (idx === 0 ? 'fa-minus' : 'fa-plus') + '"></i></span>' +
+                            '<span class="accordion-item-title">' + item.q + '</span>' +
+                        '</summary>' +
+                        '<div class="accordion-answer-box">' + item.a + '</div>';
+
+                    // Toggle icon on click and close siblings
+                    details.addEventListener('toggle', function() {
+                        var icon = this.querySelector('.accordion-item-icon i');
+                        if (icon) {
+                            icon.className = this.open ? 'fa-solid fa-minus' : 'fa-solid fa-plus';
+                        }
+                        if (this.open) {
+                            var allItems = accordionContainer.querySelectorAll('details.accordion-item');
+                            allItems.forEach(function(other) {
+                                if (other !== details && other.open) {
+                                    other.removeAttribute('open');
+                                    var otherIcon = other.querySelector('.accordion-item-icon i');
+                                    if (otherIcon) otherIcon.className = 'fa-solid fa-plus';
+                                }
+                            });
+                        }
+                    });
+
+                    accordionContainer.appendChild(details);
+                });
+            }
+
+            // Core Function: Update the visual dialogue & speech bubble position
+            function renderDialogue() {
+                var currentItem = faqData[currentIndex];
+                if (!currentItem || !messageText) return;
+
+                messageText.style.opacity = '0';
+                setTimeout(function() {
+                    if (!isAnswerState) {
+                        // --- QUESTION STATE: OVER PERSON 1's HEAD ---
+                        bubble.className = 'shifting-speech-bubble state-question';
+                        pointerStroke.setAttribute('stroke', '#f59e0b');
+
+                        speakerTag.innerHTML = '<i class="fa-solid fa-circle-question"></i> <span>Client Doubt</span>';
+                        stepCounter.textContent = 'Question ' + (currentIndex + 1) + ' of ' + faqData.length;
+                        messageText.innerHTML = currentItem.q;
+                        nextBtnText.textContent = 'Next: See Answer';
+
+                        // Character Highlight States
+                        person1Zone.className = 'character-zone zone-questioner active-speaker';
+                        person2Zone.className = 'character-zone zone-answerer listening-listener';
+
+                        person1Status.innerHTML = '<i class="fa-solid fa-comment-dots"></i> Asking Doubt';
+                        person2Status.innerHTML = '<i class="fa-solid fa-ear-listen"></i> Listening';
+
+                        commDirection.innerHTML = 
+                            '<i class="fa-solid fa-chevron-right comm-arrow-icon"></i>' +
+                            '<i class="fa-solid fa-chevron-right comm-arrow-icon" style="animation-delay: 0.2s"></i>' +
+                            '<i class="fa-solid fa-chevron-right comm-arrow-icon" style="animation-delay: 0.4s"></i>';
+                    } else {
+                        // --- ANSWER STATE: SHIFTS OVER PERSON 2's HEAD ---
+                        bubble.className = 'shifting-speech-bubble state-answer';
+                        pointerStroke.setAttribute('stroke', '#00876c');
+
+                        speakerTag.innerHTML = '<i class="fa-solid fa-circle-check"></i> <span>Growth India Expert</span>';
+                        stepCounter.textContent = 'Answer ' + (currentIndex + 1) + ' of ' + faqData.length;
+                        messageText.innerHTML = currentItem.a;
+                        nextBtnText.textContent = (currentIndex === faqData.length - 1) ? 'Restart Dialogue 🔄' : 'Next Question';
+
+                        // Character Highlight States
+                        person1Zone.className = 'character-zone zone-questioner listening-listener';
+                        person2Zone.className = 'character-zone zone-answerer active-speaker';
+
+                        person1Status.innerHTML = '<i class="fa-solid fa-circle-check"></i> Satisfied';
+                        person2Status.innerHTML = '<i class="fa-solid fa-comment-medical"></i> Explaining';
+
+                        commDirection.innerHTML = 
+                            '<i class="fa-solid fa-chevron-left comm-arrow-icon" style="animation-delay: 0.4s"></i>' +
+                            '<i class="fa-solid fa-chevron-left comm-arrow-icon" style="animation-delay: 0.2s"></i>' +
+                            '<i class="fa-solid fa-chevron-left comm-arrow-icon"></i>';
+                    }
+
+                    messageText.style.opacity = '1';
+                    messageText.style.animation = 'none';
+                    void messageText.offsetWidth;
+                    messageText.style.animation = 'bubblePop 0.32s cubic-bezier(0.16, 1, 0.3, 1) both';
+                }, 100);
+
+                // Prev button status
+                if (btnPrev) {
+                    btnPrev.disabled = (currentIndex === 0 && !isAnswerState);
+                }
+            }
+
+            // Shifts on Next button click
+            function handleNext() {
+                if (!isAnswerState) {
+                    isAnswerState = true;
+                    renderDialogue();
+                } else {
+                    isAnswerState = false;
+                    currentIndex = (currentIndex + 1) % faqData.length;
+                    renderDialogue();
+                }
+            }
+
+            // Moves backwards on Prev button click
+            function handlePrev() {
+                if (isAnswerState) {
+                    isAnswerState = false;
+                    renderDialogue();
+                } else if (currentIndex > 0) {
+                    currentIndex--;
+                    isAnswerState = true;
+                    renderDialogue();
+                }
+            }
+
+            if (btnNext) btnNext.addEventListener('click', handleNext);
+            if (btnPrev) btnPrev.addEventListener('click', handlePrev);
+
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight') handleNext();
+                else if (e.key === 'ArrowLeft') handlePrev();
+            });
+
+            // Initialize
+            initAccordion();
+            renderDialogue();
+
+        })();
+    </script>

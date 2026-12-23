@@ -1,4 +1,5 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { useEffect } from "react";
+import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 
 import { ProtectedRoute } from "@/components/common/ProtectedRoute";
 import { DashboardLayout } from "@/layouts/DashboardLayout";
@@ -19,6 +20,35 @@ import { MyProfilePage } from "@/pages/profile/MyProfilePage";
 import { SettingsPage } from "@/pages/settings/SettingsPage";
 
 export function AppRoutes() {
+  const location = useLocation();
+
+  // Normalize trailing slashes on non-root paths to keep URLs canonical.
+  const hasTrailingSlash =
+    location.pathname.length > 1 && location.pathname.endsWith("/");
+  const canonicalPathname = hasTrailingSlash
+    ? location.pathname.replace(/\/+$/, "") || "/"
+    : location.pathname;
+
+  useEffect(() => {
+    if (location.hash) {
+      return;
+    }
+    try {
+      window.scrollTo?.({ top: 0, left: 0, behavior: "auto" });
+    } catch {
+      // Ignore in non-browser test environments that stub window.scrollTo.
+    }
+  }, [canonicalPathname, location.hash]);
+
+  if (hasTrailingSlash) {
+    return (
+      <Navigate
+        to={`${canonicalPathname}${location.search}${location.hash}`}
+        replace
+      />
+    );
+  }
+
   return (
     <Routes>
       {/* Public Routes */}

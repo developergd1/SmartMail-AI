@@ -13,9 +13,20 @@ export function LoginPage() {
   const { login, isAuthenticated, isSuperAdmin, isInitializing } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
+  const rawFrom = (
+    location.state as {
+      from?: { pathname?: string; search?: string; hash?: string };
+    } | null
+  )?.from;
+  const candidateFrom = rawFrom?.pathname
+    ? `${rawFrom.pathname}${rawFrom.search ?? ""}${rawFrom.hash ?? ""}`
+    : null;
   const fromPath =
-    (location.state as { from?: { pathname?: string } } | null)?.from
-      ?.pathname || null;
+    candidateFrom &&
+    candidateFrom.startsWith("/") &&
+    !candidateFrom.startsWith("//")
+      ? candidateFrom
+      : null;
   const notice = (location.state as { notice?: string } | null)?.notice || null;
 
   const [email, setEmail] = useState("");

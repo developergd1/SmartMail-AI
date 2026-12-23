@@ -121,7 +121,12 @@ class Settings(BaseModel):
         if base_fe and base_fe not in origins:
             origins.append(base_fe)
         if self.app_env == "development":
-            for local_origin in ("http://localhost:5173", "http://127.0.0.1:5173"):
+            for local_origin in (
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+                "http://localhost:4173",
+                "http://127.0.0.1:4173",
+            ):
                 if local_origin not in origins:
                     origins.append(local_origin)
         return origins

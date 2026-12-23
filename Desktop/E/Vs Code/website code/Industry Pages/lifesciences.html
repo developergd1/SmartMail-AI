@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Life Sciences & Biotechnology Recruitment Solutions - Growth India</title>
+    
+    <!-- Google Fonts for Clean Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Modern Life Sciences & Scientific Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Fallback imports in case only <style>...</script> is pasted into WordPress/Elementor */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f3fbf9;
+            color: #1e3a8a;
+            overflow-x: hidden;
+            padding-top: 30px;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        /* --- SMOOTH STARTING KEYFRAME ANIMATIONS --- */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(24px); filter: blur(3px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes subtitleSlide {
+            0% { opacity: 0; transform: translateX(-15px); letter-spacing: 2px; }
+            100% { opacity: 1; transform: translateX(0); letter-spacing: 0.8px; }
+        }
+
+        @keyframes imageReveal {
+            0% { opacity: 0; transform: scale(0.96) rotate(-1deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .corporate-container {
+            max-width: 95%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* --- SECTION 1: ASYMMETRICAL HERO --- */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 130px;
+            padding-bottom: 35px;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge-corporate {
+            color: #00876c;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            animation: subtitleSlide 0.6s ease-out both;
+        }
+
+        .hero-title {
+            color: #0b1c39;
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.8px;
+            margin-bottom: 25px;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+        }
+
+        .hero-title span {
+            color: #00876c;
+        }
+
+        .hero-desc {
+            color: #1e3a8a;
+            font-size: 19px;
+            line-height: 1.65;
+            margin-bottom: 38px;
+            max-width: 720px;
+            text-align: justify;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+        }
+
+        .btn-explore {
+            background-color: #00876c;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(0, 135, 108, 0.2);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn-explore:hover {
+            background-color: #006e57;
+            transform: translateY(-2px);
+        }
+
+        .btn-learn {
+            color: #00876c;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+
+        .btn-learn:hover {
+            gap: 12px;
+        }
+
+        .btn-arrow-svg {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-learn:hover .btn-arrow-svg,
+        .btn-hire-now:hover .btn-arrow-svg {
+            transform: translateX(4px);
+        }
+
+        .hero-right {
+            position: relative;
+            animation: imageReveal 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.25s both;
+        }
+
+        .image-frame-bg {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 40px);
+            height: calc(100% + 40px);
+            background: linear-gradient(135deg, rgba(0, 135, 108, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: 1;
+        }
+
+        .hero-img-wrap {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 135, 108, 0.08);
+            z-index: 2;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* --- SECTION 2: ROLES WE ELEVATE --- */
+        .roles-section {
+            margin-top: 40px;
+            padding-top: 25px;
+            margin-bottom: 90px;
+        }
+
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-header-center .badge-corporate {
+            margin-bottom: 8px;
+        }
+
+        .section-header-center h2 {
+            color: #0b1c39;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            animation: fadeUp 0.7s ease-out both;
+        }
+
+        .section-header-center p {
+            color: #1e3a8a;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 840px;
+            text-align: justify;
+            animation: fadeUp 0.8s ease-out 0.15s both;
+        }
+
+        .roles-asym-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .role-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid #d4ede6;
+            box-shadow: 0 4px 18px rgba(0, 135, 108, 0.03);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .role-card:nth-child(3n-2) { transform: translateY(0); animation-delay: 0.25s; }
+        .role-card:nth-child(3n-1) { transform: translateY(12px); animation-delay: 0.35s; }
+        .role-card:nth-child(3n) { transform: translateY(0); animation-delay: 0.45s; }
+
+        .role-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 10px 25px rgba(0, 135, 108, 0.08);
+            border-color: #00876c;
+        }
+
+        .badge-card {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background-color: #00876c;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(0, 87, 108, 0.15);
+        }
+
+        .role-img-box {
+            width: 100%;
+            height: 310px;
+            aspect-ratio: 3 / 4;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background-color: #e6f6f2;
+        }
+
+        .role-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .role-card:hover .role-img-box img {
+            transform: scale(1.05);
+        }
+
+        .card-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card-icon-circle {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            background-color: #e6f6f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00876c;
+            font-size: 16px;
+        }
+
+        .card-title {
+            color: #0b1c39;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .card-text {
+            color: #1e3a8a;
+            font-size: 15px;
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+        /* --- SECTION 3: LIFE SCIENCES FAQ --- */
+        .faq-section {
+            background-color: #0b1c39;
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 80px 70px;
+            margin-top: 40px;
+            margin-bottom: 90px;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 32px rgba(11, 28, 57, 0.15);
+            animation: fadeUp 0.8s ease-out 0.25s both;
+        }
+
+        .faq-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #00876c 0%, #00ca9a 100%);
+        }
+
+        .faq-left h2 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            color: #ffffff !important;
+        }
+
+        .faq-left p {
+            color: #cbdbe3;
+            font-size: 17px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .faq-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 18px;
+            transition: all 0.3s ease;
+        }
+
+        /* Summary trigger styling (cross-browser reset for details marker) */
+        summary.faq-trigger,
+        .faq-trigger {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 17.5px;
+            font-weight: 700;
+            text-align: left;
+            width: 100%;
+            cursor: pointer;
+            padding: 10px 0;
+            transition: color 0.25s ease;
+            list-style: none;
+            outline: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        summary.faq-trigger::-webkit-details-marker,
+        .faq-trigger::-webkit-details-marker {
+            display: none !important;
+        }
+
+        summary.faq-trigger::marker,
+        .faq-trigger::marker {
+            display: none !important;
+        }
+
+        .faq-question-text {
+            flex: 1;
+            padding-right: 20px;
+            line-height: 1.45;
+        }
+
+        .faq-trigger:hover,
+        summary.faq-trigger:hover {
+            color: #a4e5d7;
+        }
+
+        .faq-icon-arrow {
+            font-size: 14px;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+            color: #00876c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Answers styled with crisp typography and spacing */
+        .faq-content {
+            color: #cbdbe3;
+            font-size: 15.5px;
+            line-height: 1.65;
+            padding-top: 12px;
+            padding-bottom: 6px;
+            text-align: justify;
+        }
+
+        /* Smooth reveal animation */
+        @keyframes faqSlideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Opened State Styles (Active via native details[open] or .active class) */
+        details.faq-item[open] > summary.faq-trigger,
+        .faq-item.active .faq-trigger {
+            color: #00ca9a !important;
+        }
+
+        details.faq-item[open] .faq-icon-arrow,
+        .faq-item.active .faq-icon-arrow {
+            transform: rotate(180deg);
+            color: #00ca9a !important;
+        }
+
+        details.faq-item[open] .faq-content,
+        .faq-item.active .faq-content {
+            display: block !important;
+            animation: faqSlideDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* --- SECTION 4: CALL TO ACTION BANNER --- */
+        .impact-banner {
+            background: linear-gradient(135deg, #0b1c39 0%, #00473a 100%);
+            border-radius: 20px;
+            padding: 60px 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 135, 108, 0.15);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.8s ease-out 0.3s both;
+        }
+
+        .impact-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 50%;
+            background: radial-gradient(circle at right, rgba(0, 135, 108, 0.12) 0%, transparent 80%);
+            pointer-events: none;
+        }
+
+        .banner-text-wrap {
+            max-width: 820px;
+            z-index: 2;
+        }
+
+        .banner-text-wrap h3 {
+            color: #ffffff;
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .banner-text-wrap p {
+            color: #cbdbe3;
+            font-size: 17.5px;
+            font-weight: 400;
+            text-align: justify;
+        }
+
+        .btn-hire-now {
+            background-color: #00876c;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 18px 44px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 135, 108, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .btn-hire-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 135, 108, 0.4);
+            background-color: #006e57;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 48px; }
+            .roles-asym-flow { gap: 25px; }
+        }
+
+        @media (max-width: 992px) {
+            .corporate-container { padding: 0 20px; }
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                margin-bottom: 80px;
+            }
+            .hero-left h1 { font-size: 42px; }
+            .hero-img { height: 380px; }
+            .roles-asym-flow { grid-template-columns: repeat(2, 1fr); }
+            .role-card { transform: none !important; }
+            .faq-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 50px 30px;
+            }
+            .impact-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 25px;
+                padding: 40px 30px;
+            }
+            .btn-hire-now { width: 100%; justify-content: center; }
+        }
+
+        @media (max-width: 600px) {
+            .roles-asym-flow { grid-template-columns: 1fr; }
+            .hero-img { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="corporate-container">
+
+        <!-- SECTION 1: ASYMMETRICAL HERO -->
+        <section class="hero-section">
+            <div class="hero-left">
+                <div class="badge-corporate">Life Sciences &amp; Biotechnology Solutions</div>
+                <h1 class="hero-title">Advancing <span>Life Sciences</span> Innovation</h1>
+                <p class="hero-desc">
+                    The Life Sciences sector is research and development-intensive, covering pharmaceuticals, biotechnology, and medical devices. This pivotal industry is focused on pioneering advancements to improve global health outcomes, from developing new therapeutics and vaccines to creating innovative diagnostic tools and surgical systems. Characterized by long development cycles and rigorous testing, the sector operates under strict regulatory frameworks (like FDA, EMA, and GMP guidelines) that demand an exceptional level of precision, quality, and compliance.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#roles" class="btn-explore">Explore Life Sciences Roles</a>
+                    <a href="https://growthindia.co/contact/" class="btn-learn">
+                        Learn More
+                        <svg class="btn-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="image-frame-bg"></div>
+                <div class="hero-img-wrap">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/Life-Sciences-1024x683.webp" alt="Life Sciences and Biopharma Cleanroom Laboratory" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ROLES SHOWCASE -->
+        <section class="roles-section" id="roles">
+            <div class="section-header-center">
+                <div class="badge-corporate">Research, Quality &amp; Regulatory Talent</div>
+                <h2>High-Impact Life Sciences Roles We Power</h2>
+                <p>At Growth India, we partner with organizations to recruit highly specialized professionals crucial to these critical operations. We source expertise for essential roles across Research, Quality, and Regulatory domains, ensuring our placements accelerate discovery, ensure product integrity, and navigate complex global compliance to bring life-changing innovations to market.</p>
+            </div>
+
+            <div class="roles-asym-flow">
+                <!-- Card 1 -->
+                <div class="role-card">
+                    <span class="badge-card">RESEARCH &amp; R&amp;D</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Research-Scientist.webp" alt="Research Scientist – Life Sciences">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-flask"></i></div>
+                        <h3 class="card-title">Research Scientist</h3>
+                    </div>
+                    <p class="card-text">Highly analytical expert in experimental design, data interpretation, and molecular biology techniques to drive scientific discovery.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="role-card">
+                    <span class="badge-card">CLINICAL LAB</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Hospital-Receptionist.webp" alt="Laboratory Technician">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-vial"></i></div>
+                        <h3 class="card-title">Laboratory Technician</h3>
+                    </div>
+                    <p class="card-text">Skilled in sample preparation, equipment handling, and performing routine tests while maintaining strict safety and quality standards.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="role-card">
+                    <span class="badge-card">CLINICAL TRIALS</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Radiology-Technician.webp" alt="Clinical Research Associate (CRA)">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-clipboard-user"></i></div>
+                        <h3 class="card-title">Clinical Research Associate (CRA)</h3>
+                    </div>
+                    <p class="card-text">Dedicated professional ensuring successful execution of clinical studies through knowledge of protocols, compliance, and site monitoring.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="role-card">
+                    <span class="badge-card">QA &amp; AUDIT</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Pharmacist.webp" alt="Quality Assurance (QA) Specialist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-certificate"></i></div>
+                        <h3 class="card-title">Quality Assurance (QA) Specialist</h3>
+                    </div>
+                    <p class="card-text">Experienced in auditing, documentation, and regulatory compliance to ensure products meet industry and safety standards.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="role-card">
+                    <span class="badge-card">REGULATORY</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Hospital-Administrator.webp" alt="Regulatory Affairs Associate">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-file-contract"></i></div>
+                        <h3 class="card-title">Regulatory Affairs Associate</h3>
+                    </div>
+                    <p class="card-text">Organized professional skilled in preparing submissions, maintaining documentation, and ensuring compliance with global regulations.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="role-card">
+                    <span class="badge-card">BIOTECH</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Biotechnologist.webp" alt="Biotechnologist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-dna"></i></div>
+                        <h3 class="card-title">Biotechnologist</h3>
+                    </div>
+                    <p class="card-text">Innovative expert in cell culture, genetic engineering, and protein expression supporting the development of biotech products.</p>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="role-card">
+                    <span class="badge-card">MICROBIOLOGY</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Medical-Laboratory-Technician.webp" alt="Microbiologist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-bacterium"></i></div>
+                        <h3 class="card-title">Microbiologist</h3>
+                    </div>
+                    <p class="card-text">Proficient in microbial culture techniques, contamination studies, and ensuring product safety in various lab settings.</p>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="role-card">
+                    <span class="badge-card">DIAGNOSTICS</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/General-Physician.webp" alt="Biomedical Scientist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-user-doctor"></i></div>
+                        <h3 class="card-title">Biomedical Scientist</h3>
+                    </div>
+                    <p class="card-text">Experienced in clinical laboratory testing and analyzing biological samples to support accurate diagnosis and patient care.</p>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="role-card">
+                    <span class="badge-card">MANUFACTURING</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Research-Scientist-014.webp" alt="Production Associate – Biopharma / Life Sciences">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-industry"></i></div>
+                        <h3 class="card-title">Production Associate (Biopharma)</h3>
+                    </div>
+                    <p class="card-text">Efficiently manages aseptic operations, batch processing, and documentation while maintaining GMP compliance.</p>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="role-card">
+                    <span class="badge-card">BIOINFORMATICS</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Research-Scientist-011.webp" alt="Life Sciences Data Analyst">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h3 class="card-title">Life Sciences Data Analyst</h3>
+                    </div>
+                    <p class="card-text">Specializes in processing complex clinical trial datasets, genomic sequencing data, and predictive modeling for drug candidate discovery.</p>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="role-card">
+                    <span class="badge-card">DRUG DESIGN</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/9243751/pexels-photo-9243751.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Formulation Scientist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-capsules"></i></div>
+                        <h3 class="card-title">Formulation Scientist</h3>
+                    </div>
+                    <p class="card-text">Develops stable drug formulations, solubility enhancements, and targeted delivery mechanisms for new therapeutics.</p>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="role-card">
+                    <span class="badge-card">BIOPROCESSING</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/3735711/pexels-photo-3735711.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bioprocess Engineer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-gear"></i></div>
+                        <h3 class="card-title">Bioprocess Engineer</h3>
+                    </div>
+                    <p class="card-text">Optimizes upstream and downstream bioreactor systems, cell harvesting, and purification workflows for large-scale biomanufacturing.</p>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="role-card">
+                    <span class="badge-card">DRUG SAFETY</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/8940470/pexels-photo-8940470.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Pharmacovigilance Officer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3 class="card-title">Pharmacovigilance Officer</h3>
+                    </div>
+                    <p class="card-text">Monitors post-market drug safety, evaluates adverse reaction events, and prepares mandatory safety periodic reports for health authorities.</p>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="role-card">
+                    <span class="badge-card">MEDICAL WRITING</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/12904930/pexels-photo-12904930.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Medical Writer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-pen-nib"></i></div>
+                        <h3 class="card-title">Medical Writer</h3>
+                    </div>
+                    <p class="card-text">Authors clinical trial protocols, investigator brochures, clinical study reports, and scientific manuscripts conforming to ICH-GCP guidelines.</p>
+                </div>
+
+                <!-- Card 15 -->
+                <div class="role-card">
+                    <span class="badge-card">MEDTECH</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&crop=faces&w=600&h=750&q=80" alt="Medical Device Engineer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-microchip"></i></div>
+                        <h3 class="card-title">Medical Device Engineer</h3>
+                    </div>
+                    <p class="card-text">Designs and validates diagnostic equipment, implantables, and surgical tools under rigorous ISO 13485 quality standards.</p>
+                </div>
+
+                <!-- Card 16 -->
+                <div class="role-card">
+                    <span class="badge-card">ANALYTICAL</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/11198499/pexels-photo-11198499.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Bioanalytical Scientist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-vials"></i></div>
+                        <h3 class="card-title">Bioanalytical Scientist</h3>
+                    </div>
+                    <p class="card-text">Develops and validates LC-MS/MS and ELISA assays to quantify drug candidates, metabolites, and biomarkers in biological matrices.</p>
+                </div>
+
+                <!-- Card 17 -->
+                <div class="role-card">
+                    <span class="badge-card">MEDICAL AFFAIRS</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/3735786/pexels-photo-3735786.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Medical Science Liaison (MSL)">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-stethoscope"></i></div>
+                        <h3 class="card-title">Medical Science Liaison (MSL)</h3>
+                    </div>
+                    <p class="card-text">Fosters scientific peer-to-peer relationships with Key Opinion Leaders (KOLs), communicating high-level clinical and therapeutic data.</p>
+                </div>
+
+                <!-- Card 18 -->
+                <div class="role-card">
+                    <span class="badge-card">ADVANCED THERAPY</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&crop=faces&w=600&h=750&q=80" alt="Cell & Gene Therapy Specialist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-atom"></i></div>
+                        <h3 class="card-title">Cell &amp; Gene Therapy Specialist</h3>
+                    </div>
+                    <p class="card-text">Executes viral vector manufacturing, CAR-T cell processing, and CRISPR gene editing workflows for next-generation medicine.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LIFE SCIENCES FAQ -->
+        <section class="faq-section">
+            <div class="faq-left">
+                <h2>Life Science FAQ's</h2>
+                <p>Get answers on how we empower pharmaceutical innovators, biotechnology labs, and medical device leaders with certified scientific talent.</p>
+            </div>
+            <div class="faq-accordion">
+                <!-- FAQ Item 1 (Open by default as per design requirement) -->
+                <details class="faq-item" name="lifescience-faq" open>
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">1. How does Growth India support the recruitment needs of the Life Sciences sector?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        Growth India delivers specialized talent acquisition across pharmaceuticals, biotechnology, and medical device enterprises. We source rigorously vetted research scientists, clinical trial managers, quality assurance specialists, and regulatory experts who meet strict global standards like FDA, EMA, and cGMP guidelines.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="faq-item" name="lifescience-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">2. Which Life Sciences professionals can Growth India help recruit?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        We recruit across the complete R&amp;D and commercialization spectrum—including Research Scientists, Clinical Research Associates (CRAs), Quality Assurance Specialists, Regulatory Affairs Associates, Biotechnologists, Microbiologists, Biomedical Scientists, Bioprocess Engineers, and Bioinformaticians.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="faq-item" name="lifescience-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">3. How does specialized recruitment support regulatory compliance in Life Sciences?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        Navigating stringent international regulatory frameworks requires deep compliance knowledge. We rigorously evaluate candidates on their hands-on familiarity with ICH-GCP, GLP, GMP, ISO 13485, and dossier filings (IND/NDA/ANDA), minimizing regulatory audit risks and validation delays.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="faq-item" name="lifescience-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">4. Why is specialized talent acquisition important for bringing Life Sciences innovations to market?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        With high capital investments and lengthy development cycles, securing the right scientific and regulatory minds ensures faster drug discovery, smooth clinical trial transitions, compliant manufacturing scale-up, and timely market entry for life-saving therapeutics.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CALL TO ACTION BANNER -->
+        <section class="impact-banner">
+            <div class="banner-text-wrap">
+                <h3>Ready to Advance Your Life Sciences Breakthroughs?</h3>
+                <p>Partner with Growth India to secure credentialed researchers, regulatory leaders, and bioprocess specialists who elevate scientific rigor, maintain regulatory integrity, and accelerate discovery-to-market timelines.</p>
+            </div>
+            <a href="https://growthindia.co/contact/" target="_blank" rel="noopener noreferrer" class="btn-hire-now">
+                Contact Us
+                <svg class="btn-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </section>
+
+    </div>
+
+    <!-- FAIL-SAFE ACCORDION CONTROLLER -->
+    <script>
+        (function() {
+            function initAccordion() {
+                var faqItems = document.querySelectorAll('details.faq-item');
+                if (!faqItems || faqItems.length === 0) return;
+
+                faqItems.forEach(function(item) {
+                    item.addEventListener('toggle', function() {
+                        if (this.open) {
+                            faqItems.forEach(function(other) {
+                                if (other !== item && other.open) {
+                                    other.removeAttribute('open');
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Execute immediately if DOM is ready, otherwise listen to DOMContentLoaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAccordion);
+            } else {
+                initAccordion();
+            }
+        })();
+    </script>
+
+</body>
+</html>

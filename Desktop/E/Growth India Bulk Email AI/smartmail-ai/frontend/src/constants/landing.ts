@@ -2,7 +2,7 @@ export interface FeatureItem {
   index: string;
   title: string;
   description: string;
-  animationKey: "waveform" | "grid" | "lines" | "ring";
+  animationKey: "assistant" | "composition" | "documents" | "tracking";
 }
 
 export interface CapabilityItem {
@@ -22,28 +22,28 @@ export const PLATFORM_FEATURES: FeatureItem[] = [
     title: "AI Email Assistant",
     description:
       "Generate, rewrite and improve professional emails using AI.",
-    animationKey: "waveform",
+    animationKey: "assistant",
   },
   {
     index: "02",
     title: "Smart Email Composition",
     description:
       "Compose and manage emails with multiple recipients and connected email accounts.",
-    animationKey: "grid",
+    animationKey: "composition",
   },
   {
     index: "03",
     title: "Document Management",
     description:
       "Upload, organize and attach documents to emails from one workspace.",
-    animationKey: "lines",
+    animationKey: "documents",
   },
   {
     index: "04",
     title: "Email Activity Tracking",
     description:
       "Review email activity, sending history and available delivery statuses.",
-    animationKey: "ring",
+    animationKey: "tracking",
   },
 ];
 

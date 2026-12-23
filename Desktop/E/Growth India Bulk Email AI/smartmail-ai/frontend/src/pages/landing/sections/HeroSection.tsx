@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 import { AnimatedHeadline } from "@/components/animations/AnimatedHeadline";
@@ -8,10 +8,12 @@ import { useAuth } from "@/contexts/AuthContext";
 
 export function HeroSection() {
   const { isAuthenticated } = useAuth();
+  const navigate = useNavigate();
 
   const scrollToFeatures = () => {
+    navigate("/#features", { replace: true });
     const el = document.getElementById("features");
-    if (el) {
+    if (el && typeof el.scrollIntoView === "function") {
       el.scrollIntoView({ behavior: "smooth" });
     }
   };

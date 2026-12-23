@@ -4,6 +4,7 @@ from fastapi import APIRouter, Depends, Query, Request, status
 from fastapi.responses import RedirectResponse
 
 from app.api.dependencies.auth import AuthContext, get_current_auth_context
+from app.core.config import get_settings
 from app.middleware.rate_limiter import enforce_rate_limit, get_client_ip
 from app.models.enums import EmailProvider
 from app.schemas.email_account import (
@@ -18,6 +19,15 @@ from app.schemas.email_account import (
 from app.services.email_account_service import EmailAccountService
 
 router = APIRouter(prefix="/email-accounts", tags=["Email Accounts"])
+
+
+def _extract_allowed_frontend_origin(request: Request) -> str | None:
+    """Return request Origin if it matches configured CORS/frontend origins."""
+    origin = (request.headers.get("origin") or "").strip().rstrip("/")
+    if not origin:
+        return None
+    allowed = {o.rstrip("/") for o in get_settings().cors_origins}
+    return origin if origin in allowed else None
 
 
 @router.get(
@@ -35,6 +45,7 @@ def connect_gmail(
         workspace_id=auth.workspace_id,
         owner_user_id=auth.user_id,
         client_ip=get_client_ip(request),
+        frontend_origin=_extract_allowed_frontend_origin(request),
     )
 
 
@@ -76,6 +87,7 @@ def connect_outlook(
         workspace_id=auth.workspace_id,
         owner_user_id=auth.user_id,
         client_ip=get_client_ip(request),
+        frontend_origin=_extract_allowed_frontend_origin(request),
     )
 
 

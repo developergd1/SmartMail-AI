@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why Clients Trust Growth India | Strategic Workforce Solutions</title>
+    <meta name="description" content="Discover why India's leading enterprises trust Growth India for rapid deployment, 48+ cities nationwide reach, and verified leadership hiring.">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* ========================================================
+           GLOBAL RESETS (STANDALONE SAFETY)
+           ======================================================== */
+        html, body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffffff;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #0b1c39;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ========================================================
+           GROWTH INDIA TRUST SECTION — ZERO CSS LEAKAGE
+           Fully isolated for Elementor / WordPress HTML Embeds
+           ======================================================== */
+        .gi-trust-section,
+        .gi-trust-section * {
+            box-sizing: border-box !important;
+        }
+
+        .gi-trust-section {
+            --gi-green: #00876c;
+            --gi-green-dark: #006e57;
+            --gi-green-light: #2ed1a2;
+            --gi-green-soft: #eaf7f3;
+            --gi-navy: #0b1c39;
+            --gi-navy-deep: #10284d;
+            --gi-text-main: #0b1c39;
+            --gi-text-body: #475569;
+            --gi-text-muted: #64748b;
+            --gi-border: #e2ece8;
+            --gi-border-hover: #00876c;
+            --gi-card-bg: #ffffff;
+            --gi-card-subtle: #f8fbf9;
+
+            position: relative;
+            width: 100%;
+            background-color: #ffffff;
+            padding: clamp(60px, 7vw, 100px) clamp(18px, 4vw, 44px);
+            overflow: hidden;
+        }
+
+        /* Subtle Ambient Glow Behind Content */
+        .gi-trust-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -80px;
+            width: 440px;
+            height: 440px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 135, 108, 0.05) 0%, rgba(0, 135, 108, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .gi-trust-container {
+            position: relative;
+            z-index: 1;
+            max-width: 1220px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* ========================================================
+           HEADER SECTION
+           ======================================================== */
+        .gi-trust-header {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 52px;
+        }
+
+        .gi-trust-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 18px;
+            background: #eaf7f3;
+            border: 1px solid #c2e8dc;
+            border-radius: 999px;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+            color: #00876c;
+            margin-bottom: 18px;
+        }
+
+        .gi-badge-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #00876c;
+            display: inline-block;
+        }
+
+        .gi-trust-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(32px, 4.2vw, 48px);
+            font-weight: 800;
+            line-height: 1.2;
+            color: #0b1c39;
+            letter-spacing: -0.025em;
+            margin: 0 0 16px;
+        }
+
+        .gi-trust-title .gi-highlight {
+            color: #00876c;
+            position: relative;
+            display: inline-block;
+        }
+
+        .gi-trust-title .gi-highlight::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 3px;
+            width: 100%;
+            height: 6px;
+            background: rgba(0, 135, 108, 0.15);
+            border-radius: 3px;
+            z-index: -1;
+        }
+
+        .gi-trust-desc {
+            font-family: 'Inter', sans-serif;
+            font-size: clamp(15px, 1.8vw, 17px);
+            line-height: 1.68;
+            color: #475569;
+            margin: 0 auto;
+            max-width: 640px;
+        }
+
+        /* ========================================================
+           EXECUTIVE 2-COLUMN HORIZONTAL CARDS GRID
+           A fresh, modern architectural layout on white background
+           ======================================================== */
+        .gi-trust-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+            margin: 0;
+        }
+
+        /* Horizontal Card Architecture */
+        .gi-card {
+            position: relative;
+            background: #ffffff;
+            border: 1.5px solid #e1eee9;
+            border-left: 4.5px solid #00876c;
+            border-radius: 16px;
+            padding: 28px 28px 26px;
+            display: flex;
+            gap: 22px;
+            align-items: flex-start;
+            box-shadow: 0 4px 18px rgba(11, 28, 57, 0.03);
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .gi-card:hover {
+            transform: translateY(-4px);
+            border-color: #b5ded1;
+            border-left-color: #006e57;
+            box-shadow: 0 14px 34px rgba(0, 135, 108, 0.1);
+        }
+
+        /* Left Number Identifier Block */
+        .gi-card-num-col {
+            flex-shrink: 0;
+        }
+
+        .gi-card-num {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 12px;
+            background: #eaf7f3;
+            border: 1.5px solid #cce9df;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 17px;
+            font-weight: 800;
+            color: #00876c;
+            letter-spacing: -0.02em;
+            transition: all 0.3s ease;
+        }
+
+        .gi-card:hover .gi-card-num {
+            background: #00876c;
+            color: #ffffff;
+            border-color: #00876c;
+            transform: scale(1.05);
+        }
+
+        /* Right Content Area */
+        .gi-card-content {
+            flex-grow: 1;
+            min-width: 0;
+        }
+
+        /* Header Row inside Card: Title + Metric Tag */
+        .gi-card-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .gi-card-title {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 19.5px;
+            font-weight: 700;
+            line-height: 1.35;
+            color: #0b1c39;
+            margin: 0;
+            letter-spacing: -0.015em;
+            transition: color 0.25s ease;
+        }
+
+        .gi-card:hover .gi-card-title {
+            color: #00876c;
+        }
+
+        /* Sleek Status / Metric Tag */
+        .gi-card-tag {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+            color: #006e57;
+            background: #edf8f4;
+            border: 1px solid #c9ebd8;
+            padding: 4px 10px;
+            border-radius: 6px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* High Visibility Body Text */
+        .gi-card-text {
+            font-family: 'Inter', sans-serif;
+            font-size: 14.5px;
+            line-height: 1.68;
+            color: #475569;
+            margin: 0;
+            font-weight: 400;
+        }
+
+        /* ========================================================
+           RESPONSIVE BREAKPOINTS
+           ======================================================== */
+        @media (max-width: 960px) {
+            .gi-trust-grid {
+                grid-template-columns: 1fr;
+                gap: 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gi-trust-section {
+                padding: 48px 16px 56px;
+            }
+            .gi-trust-header {
+                margin-bottom: 34px;
+            }
+            .gi-card {
+                padding: 22px 20px;
+                gap: 16px;
+            }
+            .gi-card-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .gi-card-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========================================================
+         GROWTH INDIA: WHY CLIENTS TRUST US
+         Elementor & WordPress Ready Self-Contained Section
+         ======================================================== -->
+    <section class="gi-trust-section" id="why-trust-growth-india">
+        <div class="gi-trust-container">
+
+            <!-- Section Header -->
+            <div class="gi-trust-header">
+                <div class="gi-trust-badge">
+                    <span class="gi-badge-dot"></span>
+                    <span>Growth India</span>
+                </div>
+                <h2 class="gi-trust-title">Why Clients Trust <span class="gi-highlight">Growth India</span></h2>
+                <p class="gi-trust-desc">
+                    Your dependable corporate workforce partner across India—combining rapid deployment, deep regional reach, and certified operational excellence.
+                </p>
+            </div>
+
+            <!-- 6 Redesigned Horizontal Executive Cards (Zero Cluttered Icons) -->
+            <div class="gi-trust-grid" role="region" aria-label="Why Clients Trust Growth India Pillars">
+
+                <!-- Card 1: Quick Deployment -->
+                <article class="gi-card">
+                    <div class="gi-card-num-col">
+                        <span class="gi-card-num">01</span>
+                    </div>
+                    <div class="gi-card-content">
+                        <div class="gi-card-header">
+                            <h3 class="gi-card-title">Quick Deployment</h3>
+                            <span class="gi-card-tag">24–72h Turnaround</span>
+                        </div>
+                        <p class="gi-card-text">
+                            Whether you need 5 professionals or 100 workers, we can mobilize skilled staff within 24 to 72 hours to ensure your operations start quickly.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 2: Pan-India Network -->
+                <article class="gi-card">
+                    <div class="gi-card-num-col">
+                        <span class="gi-card-num">02</span>
+                    </div>
+                    <div class="gi-card-content">
+                        <div class="gi-card-header">
+                            <h3 class="gi-card-title">Pan-India Network</h3>
+                            <span class="gi-card-tag">48+ Cities & Remote</span>
+                        </div>
+                        <p class="gi-card-text">
+                            We connect qualified candidates with opportunities across all of India, including remote areas, providing you with extensive geographic coverage.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 3: 3,500+ Placements Success -->
+                <article class="gi-card">
+                    <div class="gi-card-num-col">
+                        <span class="gi-card-num">03</span>
+                    </div>
+                    <div class="gi-card-content">
+                        <div class="gi-card-header">
+                            <h3 class="gi-card-title">3,500+ Placements Success</h3>
+                            <span class="gi-card-tag">Swiggy Partner</span>
+                        </div>
+                        <p class="gi-card-text">
+                            We have successfully placed over 3,500 executives with Swiggy, demonstrating our expertise and capability in large-scale professional hiring.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 4: Strategic Partnership -->
+                <article class="gi-card">
+                    <div class="gi-card-num-col">
+                        <span class="gi-card-num">04</span>
+                    </div>
+                    <div class="gi-card-content">
+                        <div class="gi-card-header">
+                            <h3 class="gi-card-title">Strategic Partnership</h3>
+                            <span class="gi-card-tag">Quality Over Volume</span>
+                        </div>
+                        <p class="gi-card-text">
+                            We focus on quality, not just volume—securing employees aligned with your long-term goals through an advanced, customized recruitment scheme.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 5: Specialized Recruitment -->
+                <article class="gi-card">
+                    <div class="gi-card-num-col">
+                        <span class="gi-card-num">05</span>
+                    </div>
+                    <div class="gi-card-content">
+                        <div class="gi-card-header">
+                            <h3 class="gi-card-title">Specialized Recruitment</h3>
+                            <span class="gi-card-tag">100% Pre-Screened</span>
+                        </div>
+                        <p class="gi-card-text">
+                            We provide recruitment and workforce solutions for businesses across India, helping companies hire verified talent efficiently.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Card 6: Visionary Leadership -->
+                <article class="gi-card">
+                    <div class="gi-card-num-col">
+                        <span class="gi-card-num">06</span>
+                    </div>
+                    <div class="gi-card-content">
+                        <div class="gi-card-header">
+                            <h3 class="gi-card-title">Visionary Leadership</h3>
+                            <span class="gi-card-tag">Mr. Praveen Kumar Mishra</span>
+                        </div>
+                        <p class="gi-card-text">
+                            Led by our CEO, Mr. Praveen Kumar Mishra, a dynamic and visionary leader distinguished by his ability to inspire high-performing teams and close key deals.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

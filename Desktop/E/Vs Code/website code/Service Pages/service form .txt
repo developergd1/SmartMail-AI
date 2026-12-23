@@ -1,0 +1,867 @@
+<!-- =======================================================================
+     GROWTH INDIA - UNIVERSAL CORPORATE SERVICE CONSULTATION FORM
+     CONTACT FORM 7 COMPLETE EMBED CODE (FOR ELEMENTOR SHORTCODE WIDGET)
+     
+     HOW TO USE IN WORDPRESS & ELEMENTOR:
+       1. WP Admin -> "Contact" (Contact Form 7) -> "Add New".
+       2. Title: "Corporate Services Consultation Form".
+       3. "Form" tab me purana content delete karke ye pura code paste karein.
+       4. Save karein aur generate hua shortcode copy karein.
+       5. Elementor me kisi bhi Service page par "Shortcode" widget me paste karein!
+     ======================================================================= -->
+
+<div class="gi-service-form-wrap">
+    
+    <style>
+        .gi-service-form-wrap,
+        .gi-service-form-wrap * {
+            box-sizing: border-box !important;
+        }
+        .gi-service-form-wrap {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #0b1c39;
+            line-height: 1.6;
+            width: 100%;
+            position: relative;
+            background-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            clear: both;
+            margin: 10px 0 50px 0;
+        }
+        .gi-service-form-wrap .gi-container {
+            width: 98vw;
+            max-width: 1720px;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .gi-service-form-wrap .mandate-form-card {
+            background: #ffffff;
+            border-radius: 22px;
+            border: 1px solid #d4ede6 !important;
+            box-shadow: 0 10px 36px rgba(11, 28, 57, 0.08);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 3fr 7fr;
+            align-items: stretch;
+            width: 100%;
+        }
+        .gi-service-form-wrap .form-left-col {
+            background: linear-gradient(160deg, #0b1c39 0%, #10284d 100%);
+            color: #ffffff;
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .gi-service-form-wrap .badge-pill-gold {
+            display: inline-block;
+            background: rgba(229, 169, 59, 0.14);
+            color: #efc766;
+            border: 1px solid rgba(229, 169, 59, 0.32);
+            padding: 5px 13px;
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .gi-service-form-wrap .form-left-col h2 {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: 800;
+            line-height: 1.28;
+            margin: 0 0 18px 0;
+            letter-spacing: -0.4px;
+        }
+        .gi-service-form-wrap .guarantees-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-bottom: 18px;
+            padding: 16px 18px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+        }
+        .gi-service-form-wrap .guarantee-card {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 2px 0;
+        }
+        .gi-service-form-wrap .g-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #2ed1a2;
+            flex-shrink: 0;
+        }
+        .gi-service-form-wrap .g-text strong {
+            font-size: 14px;
+            color: #e8f1f8;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .gi-service-form-wrap .authentic-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 12px;
+            padding: 13px 12px;
+            text-align: center;
+        }
+        .gi-service-form-wrap .stat-item h4 {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+        }
+        .gi-service-form-wrap .stat-item h4 span {
+            color: #2ed1a2;
+        }
+        .gi-service-form-wrap .stat-item p {
+            color: #b8c9dc;
+            font-size: 10.5px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin: 3px 0 0 0 !important;
+        }
+        .gi-service-form-wrap .hotline-card-bottom {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 12px;
+            padding: 15px 18px;
+            position: relative;
+            z-index: 2;
+        }
+        .gi-service-form-wrap .hotline-meta h5 {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #efc766;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin: 0 0 6px 0;
+        }
+        .gi-service-form-wrap .hotline-meta a {
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none !important;
+            display: block;
+            line-height: 1.45;
+        }
+        .gi-service-form-wrap .form-right-col {
+            padding: 36px 40px;
+            background: #ffffff;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .gi-service-form-wrap .gi-form-fields-container {
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+        .gi-service-form-wrap .form-heading-block {
+            margin-bottom: 22px;
+        }
+        .gi-service-form-wrap .form-heading-block h1 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 26px;
+            font-weight: 800;
+            color: #0b1c39;
+            line-height: 1.25;
+            margin: 0 0 5px 0;
+            letter-spacing: -0.4px;
+        }
+        .gi-service-form-wrap .gi-title-icon {
+            width: 24px;
+            height: 24px;
+            stroke: #00876c;
+            stroke-width: 2.2;
+            fill: none;
+            flex-shrink: 0;
+        }
+        .gi-service-form-wrap .form-heading-block p {
+            font-size: 14px;
+            color: #5b7396;
+            margin: 0;
+        }
+        .gi-service-form-wrap .mandate-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            row-gap: 16px;
+            column-gap: 20px;
+            align-items: start;
+        }
+        .gi-service-form-wrap .form-group-cell {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            min-width: 0;
+        }
+        .gi-service-form-wrap .form-group-cell.full-width {
+            grid-column: span 2;
+        }
+
+        /* ========================================================
+           ISSUE 1 FIX: CLEAN LABEL-INPUT ALIGNMENT & NO DUPLICATE SELECTS
+           Eliminating Contact Form 7 / WordPress auto-p, br & nice-select/select2
+           ======================================================== */
+        .gi-service-form-wrap p,
+        .gi-service-form-wrap .mandate-form-grid p,
+        .gi-service-form-wrap .form-group-cell p {
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: normal !important;
+        }
+        .gi-service-form-wrap br,
+        .gi-service-form-wrap .mandate-form-grid br,
+        .gi-service-form-wrap .form-group-cell br {
+            display: none !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .gi-service-form-wrap .nice-select,
+        .gi-service-form-wrap .select2,
+        .gi-service-form-wrap .select2-container,
+        .gi-service-form-wrap .chosen-container,
+        .gi-service-form-wrap .select-styled,
+        .gi-service-form-wrap .select-options {
+            display: none !important;
+        }
+        .gi-service-form-wrap .wpcf7-form-control-wrap {
+            display: block !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            line-height: normal !important;
+        }
+        .gi-service-form-wrap .field-label {
+            display: block !important;
+            font-size: 13px !important;
+            font-weight: 700 !important;
+            color: #0b1c39 !important;
+            margin: 0 0 6px 0 !important;
+            padding: 0 !important;
+            line-height: 1.3 !important;
+        }
+        .gi-service-form-wrap .req {
+            color: #dc2626 !important;
+            margin-left: 2px !important;
+        }
+        .gi-service-form-wrap input[type="text"],
+        .gi-service-form-wrap input[type="email"],
+        .gi-service-form-wrap input[type="tel"],
+        .gi-service-form-wrap select {
+            display: block !important;
+            width: 100% !important;
+            height: 44px !important;
+            min-height: 44px !important;
+            margin: 0 !important;
+            background: #ffffff !important;
+            border: 1.5px solid #d4ede6 !important;
+            border-radius: 10px !important;
+            padding: 0 14px !important;
+            font-family: inherit !important;
+            font-size: 14px !important;
+            line-height: 1.4 !important;
+            color: #0b1c39 !important;
+            outline: none !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            position: static !important;
+            transition: all 0.25s ease !important;
+            box-sizing: border-box !important;
+        }
+        .gi-service-form-wrap select {
+            appearance: auto !important;
+            -webkit-appearance: menulist !important;
+        }
+        .gi-service-form-wrap textarea {
+            display: block !important;
+            width: 100% !important;
+            height: 86px !important;
+            margin: 0 !important;
+            background: #ffffff !important;
+            border: 1.5px solid #d4ede6 !important;
+            border-radius: 10px !important;
+            padding: 11px 14px !important;
+            font-family: inherit !important;
+            font-size: 14px !important;
+            line-height: 1.45 !important;
+            color: #0b1c39 !important;
+            outline: none !important;
+            resize: vertical !important;
+            transition: all 0.25s ease !important;
+            box-sizing: border-box !important;
+        }
+        .gi-service-form-wrap input.gi-input-invalid {
+            border-color: #dc2626 !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+        }
+        .gi-service-form-wrap .gi-field-error-msg {
+            display: block;
+            margin-top: 4px;
+            color: #b42318;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+        .gi-service-form-wrap input[type="submit"] {
+            background: linear-gradient(135deg, #e5a93b 0%, #d39527 100%) !important;
+            color: #ffffff !important;
+            border: none !important;
+            width: 100% !important;
+            padding: 14px 24px !important;
+            border-radius: 11px !important;
+            font-size: 15.5px !important;
+            font-weight: 800 !important;
+            cursor: pointer !important;
+            box-shadow: 0 8px 20px rgba(229, 169, 59, 0.35) !important;
+            transition: all 0.25s ease !important;
+            margin-top: 6px !important;
+        }
+        .gi-service-form-wrap input[type="submit"]:hover {
+            transform: translateY(-2px) !important;
+            box-shadow: 0 12px 26px rgba(229, 169, 59, 0.45) !important;
+        }
+
+        /* ========================================================
+           CENTERED THANK YOU POPUP MODAL (ON FORM SUBMIT)
+           ======================================================== */
+        .gi-cf7-popup-backdrop,
+        .gi-cf7-popup-backdrop * {
+            box-sizing: border-box !important;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .gi-cf7-popup-backdrop {
+            position: fixed !important;
+            top: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(11, 28, 57, 0.72) !important;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 20px !important;
+            z-index: 999999 !important;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+        .gi-cf7-popup-backdrop.is-active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+        .gi-cf7-popup-card {
+            position: relative !important;
+            background: #ffffff !important;
+            width: 100% !important;
+            max-width: 500px !important;
+            border-radius: 22px !important;
+            border: 1px solid #d4ede6 !important;
+            border-top: 4px solid #00876c !important;
+            box-shadow: 0 25px 60px rgba(11, 28, 57, 0.28) !important;
+            padding: 42px 32px 34px !important;
+            text-align: center !important;
+            transform: scale(0.92) translateY(16px);
+            opacity: 0;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        }
+        .gi-cf7-popup-backdrop.is-active .gi-cf7-popup-card {
+            transform: scale(1) translateY(0) !important;
+            opacity: 1 !important;
+        }
+        .gi-cf7-popup-close {
+            position: absolute !important;
+            top: 16px !important;
+            right: 16px !important;
+            width: 38px !important;
+            height: 38px !important;
+            border-radius: 50% !important;
+            background: #f4f7fa !important;
+            border: 1.5px solid #dcebe5 !important;
+            color: #0b1c39 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            transition: all 0.25s ease !important;
+            z-index: 5 !important;
+        }
+        .gi-cf7-popup-close svg {
+            width: 18px !important;
+            height: 18px !important;
+            stroke: #0b1c39 !important;
+            stroke-width: 2.4 !important;
+            fill: none !important;
+            transition: stroke 0.2s ease !important;
+        }
+        .gi-cf7-popup-close:hover {
+            background: #0b1c39 !important;
+            border-color: #0b1c39 !important;
+            transform: rotate(90deg) scale(1.06) !important;
+        }
+        .gi-cf7-popup-close:hover svg {
+            stroke: #ffffff !important;
+        }
+        .gi-cf7-popup-backdrop .thankyou-logo-box {
+            margin-bottom: 22px !important;
+        }
+        .gi-cf7-popup-backdrop .thankyou-gi-logo {
+            width: auto !important;
+            max-width: 210px !important;
+            height: auto !important;
+            max-height: 70px !important;
+            object-fit: contain !important;
+            display: block !important;
+            margin: 0 auto !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        .gi-cf7-popup-backdrop .thankyou-success-icon {
+            width: 68px !important;
+            height: 68px !important;
+            border-radius: 50% !important;
+            background: #eaf7f3 !important;
+            border: 2px solid rgba(0, 135, 108, 0.22) !important;
+            color: #00876c !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin: 0 auto 18px !important;
+            box-shadow: 0 8px 22px rgba(0, 135, 108, 0.16) !important;
+        }
+        .gi-cf7-popup-backdrop .thankyou-success-icon svg {
+            width: 34px !important;
+            height: 34px !important;
+            stroke: #00876c !important;
+            stroke-width: 2.6 !important;
+            fill: none !important;
+            display: block !important;
+        }
+        .gi-cf7-popup-backdrop .thankyou-heading {
+            font-size: 25px !important;
+            font-weight: 800 !important;
+            color: #0b1c39 !important;
+            line-height: 1.3 !important;
+            margin: 0 !important;
+            letter-spacing: -0.3px !important;
+        }
+
+        /* Permanently suppress the default ugly CF7 bottom message bar */
+        .gi-service-form-wrap .wpcf7-response-output,
+        form.sent .wpcf7-response-output,
+        .wpcf7-form.sent .wpcf7-response-output,
+        .wpcf7-response-output {
+            display: none !important;
+        }
+
+        @media (max-width: 992px) {
+            .gi-service-form-wrap .mandate-form-card {
+                grid-template-columns: 1fr;
+            }
+            .gi-service-form-wrap .form-left-col {
+                padding: 36px 24px;
+            }
+            .gi-service-form-wrap .form-right-col {
+                padding: 34px 24px;
+            }
+        }
+        @media (max-width: 600px) {
+            .gi-service-form-wrap .mandate-form-grid {
+                grid-template-columns: 1fr;
+            }
+            .gi-service-form-wrap .form-group-cell.full-width {
+                grid-column: span 1;
+            }
+        }
+    </style>
+
+    <div class="gi-container">
+        <main class="mandate-form-card">
+            
+            <!-- LEFT PANEL: CLEAN & CALM TRUST OVERVIEW -->
+            <section class="form-left-col">
+                <div class="left-content-top">
+                    <div class="badge-pill-gold" style="display:inline-flex;align-items:center;gap:7px;"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>Enterprise Business Solutions</div>
+                    <h2>Partner with Growth India for Comprehensive Business Solutions</h2>
+
+                    <div class="guarantees-grid">
+                        <div class="guarantee-card">
+                            <span class="g-dot"></span>
+                            <div class="g-text"><strong>Rapid 24–48h Consultation &amp; Delivery</strong></div>
+                        </div>
+                        <div class="guarantee-card">
+                            <span class="g-dot"></span>
+                            <div class="g-text"><strong>Multi-Tier Quality &amp; Compliance Audits</strong></div>
+                        </div>
+                        <div class="guarantee-card">
+                            <span class="g-dot"></span>
+                            <div class="g-text"><strong>100% Background Verified &amp; Certified</strong></div>
+                        </div>
+                        <div class="guarantee-card">
+                            <span class="g-dot"></span>
+                            <div class="g-text"><strong>Dedicated Enterprise Account Manager</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="authentic-stats-row">
+                        <div class="stat-item">
+                            <h4>4,000<span>+</span></h4>
+                            <p>Mandates</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>48<span>+</span></h4>
+                            <p>Cities</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>68<span>+</span></h4>
+                            <p>Sectors</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hotline-card-bottom">
+                    <div class="hotline-meta">
+                        <h5 style="display:inline-flex;align-items:center;gap:6px;"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Contact Information</h5>
+                        <a href="mailto:service@growthindia.co">service@growthindia.co</a>
+                        <a href="tel:+911142808403">+91-1142808403</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: CONTACT FORM 7 FIELDS -->
+            <section class="form-right-col">
+
+                <!-- FORM FIELDS CONTAINER -->
+                <div class="gi-form-fields-container" id="giFormFieldsContainer">
+                    <div class="form-heading-block">
+                        <h1><svg class="gi-title-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Request Corporate Service Consultation</h1>
+                        <p>Select your required service and complete the request details below. A senior domain specialist will connect within 2 business hours.</p>
+                    </div>
+
+                    <div class="mandate-form-grid">
+                        
+                        <!-- Select Service -->
+                        <div class="form-group-cell full-width">
+                            <label class="field-label">Select Required Service <span class="req">*</span></label>[select* req-service default:1 "Recruitment & Staffing" "Payroll Management" "Facility Management" "Security Services" "Warehouse Operations" "Event Management" "CXO & Executive Search" "Design & Development" "Marketing & Sales Services"]
+                        </div>
+
+                        <!-- Full Name -->
+                        <div class="form-group-cell">
+                            <label class="field-label">Your Full Name <span class="req">*</span></label>[text* req-name]
+                        </div>
+
+                        <!-- Work Email -->
+                        <div class="form-group-cell">
+                            <label class="field-label">Work Email <span class="req">*</span></label>[email* req-email autocomplete:email]
+                        </div>
+
+                        <!-- Contact Number -->
+                        <div class="form-group-cell">
+                            <label class="field-label">Contact Number <span class="req">*</span></label>[tel* req-phone maxlength:10 autocomplete:tel-national]
+                        </div>
+
+                        <!-- Company Name -->
+                        <div class="form-group-cell">
+                            <label class="field-label">Company Name <span class="req">*</span></label>[text* req-company]
+                        </div>
+
+                        <!-- Designation -->
+                        <div class="form-group-cell">
+                            <label class="field-label">Your Designation <span class="req">*</span></label>[text* req-designation]
+                        </div>
+
+                        <!-- Industry Sector -->
+                        <div class="form-group-cell">
+                            <label class="field-label">Industry Sector <span class="req">*</span></label>[select* req-industry first_as_label "— Please choose an option —" "Information Technology & SaaS" "Manufacturing & Engineering" "Banking & Financial Services (BFSI)" "Logistics, Supply Chain & Warehousing" "FMCG, Consumer Goods & Retail" "Healthcare & Pharmaceuticals" "Infrastructure & Commercial Real Estate" "Other Specialized Sector"]
+                        </div>
+
+                        <!-- City -->
+                        <div class="form-group-cell">
+                            <label class="field-label">City <span class="req">*</span></label>[text* req-city]
+                        </div>
+
+                        <!-- State / UT -->
+                        <div class="form-group-cell">
+                            <label class="field-label">State / UT <span class="req">*</span></label>[select* req-state first_as_label "Please choose State/UT" "Andaman and Nicobar Islands" "Andhra Pradesh" "Arunachal Pradesh" "Assam" "Bihar" "Chandigarh" "Chhattisgarh" "Dadra and Nagar Haveli and Daman and Diu" "Delhi" "Goa" "Gujarat" "Haryana" "Himachal Pradesh" "Jammu and Kashmir" "Jharkhand" "Karnataka" "Kerala" "Ladakh" "Lakshadweep" "Madhya Pradesh" "Maharashtra" "Manipur" "Meghalaya" "Mizoram" "Nagaland" "Odisha" "Puducherry" "Punjab" "Rajasthan" "Sikkim" "Tamil Nadu" "Telangana" "Tripura" "Uttar Pradesh" "Uttarakhand" "West Bengal"]
+                        </div>
+
+                        <!-- Scope / Volume -->
+                        <div class="form-group-cell full-width">
+                            <label class="field-label">Requirement Scope / Team Size / Volume</label>[select req-count default:1 "1 – 5 Personnel / Single Project" "6 – 20 Personnel / Mid-size Mandate" "21 – 50 Personnel / Department Scale" "50+ Personnel / Enterprise Turnkey Deployment" "Comprehensive Ongoing Retainer / Monthly AMC"]
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group-cell full-width">
+                            <label class="field-label">Mandate Details &amp; Specific Requirements (Optional)</label>[textarea req-message]
+                        </div>
+
+                        <!-- Submit -->
+                        <div class="form-group-cell full-width">
+                            [submit "Submit Service Mandate →"]
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- CENTERED THANK YOU POPUP MODAL -->
+    <div class="gi-cf7-popup-backdrop" id="giThankYouPopup" role="dialog" aria-modal="true" aria-labelledby="giThankYouTitle">
+        <div class="gi-cf7-popup-card">
+            <button type="button" class="gi-cf7-popup-close" id="giThankYouCloseBtn" aria-label="Close Thank You Popup" title="Close">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="thankyou-logo-box">
+                <img src="https://growthindia.co/wp-content/uploads/2025/11/grothindia.png" onerror="this.onerror=null; this.src='https://growthindia.co/wp-content/uploads/2025/12/GROWTH_INDIA-png.png';" alt="Growth India Logo" class="thankyou-gi-logo">
+            </div>
+            <div class="thankyou-success-icon">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="8.5 12.5 11 15 15.5 9.5"></polyline></svg>
+            </div>
+            <h2 class="thankyou-heading" id="giThankYouTitle">Thank You! Response Submitted</h2>
+        </div>
+    </div>
+
+    <!-- BULLETPROOF SCRIPT: SHOWS CENTERED THANK YOU POPUP ON SUBMIT + PHONE/EMAIL VALIDATION -->
+    <script>
+    (function() {
+        var FAKE_NUMS = {'6666666666':1,'7777777777':1,'8888888888':1,'9999999999':1,'6789012345':1,'7890123456':1,'8901234567':1,'9012345678':1,'9876543210':1,'9876543211':1,'9988776655':1,'6543210987':1,'9000000000':1,'8000000000':1,'7000000000':1,'6000000000':1};
+        var BAD_DOMAINS = {'example.com':1,'example.org':1,'example.net':1,'test.com':1,'test.in':1,'abc.com':1,'xyz.com':1,'invalid.com':1,'domain.com':1,'email.com':1,'none.com':1,'na.com':1,'noemail.com':1,'mailinator.com':1,'tempmail.com':1,'temp-mail.org':1,'temp-mail.io':1,'guerrillamail.com':1,'guerrillamail.org':1,'guerrillamail.net':1,'sharklasers.com':1,'grr.la':1,'yopmail.com':1,'yopmail.fr':1,'yopmail.net':1,'10minutemail.com':1,'10minutemail.net':1,'trashmail.com':1,'trashmail.net':1,'throwawaymail.com':1,'fakeinbox.com':1,'getnada.com':1,'maildrop.cc':1,'dispostable.com':1,'mintemail.com':1,'mohmal.com':1,'tempail.com':1,'emailondeck.com':1,'burnermail.io':1,'mailnesia.com':1,'mytemp.email':1,'tempr.email':1,'discard.email':1};
+        var EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+        function cleanPhone(v) {
+            var d = String(v || '').replace(/\D+/g, '');
+            if (d.length === 12 && d.indexOf('91') === 0 && /^[6-9]/.test(d.slice(2))) d = d.slice(2);
+            else if (d.length === 11 && d.indexOf('0') === 0 && /^[6-9]/.test(d.slice(1))) d = d.slice(1);
+            return d.slice(0, 10);
+        }
+        function phoneErr(v) {
+            v = String(v || '').trim();
+            if (!v) return 'Phone number is required.';
+            if (!/^[6-9]\d{9}$/.test(v)) return 'Enter a valid 10-digit Indian mobile number (starting with 6-9).';
+            if (/^(\d)\1{9}$/.test(v) || FAKE_NUMS[v]) return 'Please enter a real, active 10-digit mobile number.';
+            return '';
+        }
+        function emailErr(v) {
+            v = String(v || '').trim().toLowerCase();
+            if (!v) return 'Email address is required.';
+            if (v.length > 254 || v.indexOf('..') !== -1 || !EMAIL_RE.test(v)) return 'Please enter a valid email address (e.g. name@company.com).';
+            var p = v.split('@'), l = p[0] || '', d = p[1] || '', parts = d.split('.'), tld = parts[parts.length - 1] || '';
+            if (!l || l.length > 64 || l[0] === '.' || l[l.length - 1] === '.' || parts.length < 2 || !/^[a-z]{2,}$/.test(tld)) return 'Please enter a valid email with a proper domain (e.g. .com, .co, .in).';
+            if (BAD_DOMAINS[d]) return 'Temporary or test email addresses are not allowed.';
+            return '';
+        }
+        function setErr(el, msg) {
+            var cell = el.closest('.form-group-cell');
+            if (cell) cell.querySelectorAll('.gi-field-error-msg').forEach(function(n) { n.remove(); });
+            if (!msg) { el.classList.remove('gi-input-invalid'); el.removeAttribute('aria-invalid'); return true; }
+            el.classList.add('gi-input-invalid'); el.setAttribute('aria-invalid', 'true');
+            var s = document.createElement('span'); s.className = 'gi-field-error-msg'; s.textContent = msg;
+            var anchor = el.closest('.wpcf7-form-control-wrap') || el;
+            anchor.parentNode.insertBefore(s, anchor.nextSibling);
+            return false;
+        }
+        function validateServiceForm(f) {
+            var bad = null;
+            f.querySelectorAll('input[type="tel"], input[type="email"]').forEach(function(el) {
+                if (el.type === 'tel') el.value = cleanPhone(el.value);
+                var ok = setErr(el, el.type === 'tel' ? phoneErr(el.value) : emailErr(el.value));
+                if (!ok && !bad) bad = el;
+            });
+            if (bad) { bad.focus(); return false; }
+            return true;
+        }
+        document.querySelectorAll('.gi-service-form-wrap input[type="tel"]').forEach(function(t) {
+            t.setAttribute('maxlength', '10'); t.setAttribute('inputmode', 'numeric'); t.setAttribute('pattern', '[6-9][0-9]{9}');
+        });
+        document.addEventListener('input', function(e) {
+            var el = e.target;
+            if (!el || !el.closest || !el.closest('.gi-service-form-wrap')) return;
+            if (el.type === 'tel') {
+                var c = cleanPhone(el.value);
+                if (el.value !== c) el.value = c;
+                setErr(el, c.length === 10 ? phoneErr(c) : '');
+            } else if (el.type === 'email' && el.classList.contains('gi-input-invalid')) {
+                setErr(el, emailErr(el.value));
+            }
+        }, true);
+        document.addEventListener('blur', function(e) {
+            var el = e.target;
+            if (!el || !el.closest || !el.closest('.gi-service-form-wrap') || !String(el.value || '').trim()) return;
+            if (el.type === 'tel') setErr(el, phoneErr(el.value));
+            if (el.type === 'email') setErr(el, emailErr(el.value));
+        }, true);
+        document.addEventListener('submit', function(e) {
+            var f = e.target;
+            if (!f || !f.closest || (!f.closest('.gi-service-form-wrap') && !f.querySelector('.gi-service-form-wrap'))) return;
+            if (!validateServiceForm(f)) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+
+        var popup = document.getElementById('giThankYouPopup');
+        var closeBtn = document.getElementById('giThankYouCloseBtn');
+
+        // Remove theme-injected duplicate select wrappers (nice-select / select2 / chosen)
+        function cleanDuplicateSelects() {
+            document.querySelectorAll('.gi-service-form-wrap .nice-select, .gi-service-form-wrap .select2, .gi-service-form-wrap .select2-container, .gi-service-form-wrap .chosen-container').forEach(function(el) {
+                el.remove();
+            });
+        }
+        cleanDuplicateSelects();
+        setTimeout(cleanDuplicateSelects, 400);
+        setTimeout(cleanDuplicateSelects, 1200);
+
+        // Mount popup to document.body so Elementor/WP container overflow or transform cannot clip it
+        if (popup) {
+            document.querySelectorAll('#giThankYouPopup').forEach(function(el) {
+                if (el !== popup) el.remove();
+            });
+            if (popup.parentElement && popup.parentElement !== document.body) {
+                document.body.appendChild(popup);
+            }
+        }
+
+        function resetServiceForm() {
+            document.querySelectorAll('.gi-service-form-wrap').forEach(function(wrap) {
+                var form = wrap.querySelector('form') || wrap.closest('form');
+                if (form && typeof form.reset === 'function') {
+                    form.reset();
+                }
+                wrap.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach(function(field) {
+                    field.value = '';
+                    field.classList.remove('gi-input-invalid');
+                });
+                wrap.querySelectorAll('.gi-field-error-msg').forEach(function(n) { n.remove(); });
+                wrap.querySelectorAll('select').forEach(function(sel) {
+                    sel.selectedIndex = 0;
+                });
+            });
+        }
+
+        function openThankYouPopup() {
+            resetServiceForm();
+            var activePopup = document.getElementById('giThankYouPopup');
+            if (activePopup) {
+                activePopup.classList.add('is-active');
+                document.body.style.overflow = 'hidden';
+            }
+            document.querySelectorAll('.gi-service-form-wrap .wpcf7-response-output').forEach(function(out) {
+                out.style.setProperty('display', 'none', 'important');
+            });
+        }
+
+        function closeThankYouPopup() {
+            var activePopup = document.getElementById('giThankYouPopup');
+            if (activePopup) {
+                activePopup.classList.remove('is-active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (closeBtn && !closeBtn.dataset.giBound) {
+            closeBtn.dataset.giBound = '1';
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeThankYouPopup();
+            });
+        }
+
+        if (popup && !popup.dataset.giBound) {
+            popup.dataset.giBound = '1';
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) {
+                    closeThankYouPopup();
+                }
+            });
+        }
+
+        if (!window.__giCf7PopupEscBound) {
+            window.__giCf7PopupEscBound = true;
+            window.addEventListener('keydown', function(e) {
+                var activePopup = document.getElementById('giThankYouPopup');
+                if (e.key === 'Escape' && activePopup && activePopup.classList.contains('is-active')) {
+                    closeThankYouPopup();
+                }
+            });
+        }
+
+        // 1. CF7 mail sent event (modern Contact Form 7)
+        document.addEventListener('wpcf7mailsent', function() {
+            openThankYouPopup();
+        }, false);
+
+        // 2. CF7 submit event check
+        document.addEventListener('wpcf7submit', function(e) {
+            if (e.detail && (e.detail.status === 'mail_sent' || (e.detail.apiResponse && e.detail.apiResponse.status === 'mail_sent'))) {
+                openThankYouPopup();
+            }
+        }, false);
+
+        // 3. WordPress jQuery event fallback
+        if (window.jQuery) {
+            jQuery(document).on('wpcf7mailsent', function() {
+                openThankYouPopup();
+            });
+            jQuery(document).on('wpcf7submit', function(e, detail) {
+                if (detail && detail.status === 'mail_sent') {
+                    openThankYouPopup();
+                }
+            });
+        }
+
+        // 4. Standalone submit fallback
+        document.addEventListener('submit', function(e) {
+            var form = e.target;
+            if (form && form.closest && form.closest('.gi-service-form-wrap')) {
+                if (!window.wpcf7 && validateServiceForm(form)) {
+                    e.preventDefault();
+                    openThankYouPopup();
+                }
+            }
+        }, false);
+
+        // 5. Observer fallback watching for CF7 .sent class
+        try {
+            var observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(m) {
+                    if (m.target && m.target.classList && m.target.classList.contains('sent')) {
+                        openThankYouPopup();
+                    }
+                });
+            });
+            document.querySelectorAll('.gi-service-form-wrap form, form.wpcf7-form').forEach(function(f) {
+                observer.observe(f, { attributes: true, attributeFilter: ['class'] });
+            });
+        } catch(err) {}
+    })();
+    </script>
+
+</div>

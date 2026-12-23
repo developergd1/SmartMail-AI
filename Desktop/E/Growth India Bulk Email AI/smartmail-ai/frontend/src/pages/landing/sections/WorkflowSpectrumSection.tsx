@@ -1,5 +1,5 @@
+import { EmailWorkflowAnimation } from "@/components/animations/EmailWorkflowAnimation";
 import { RevealBlock } from "@/components/animations/RevealBlock";
-import { WorkflowSpectrumCanvas } from "@/components/animations/WorkflowSpectrumCanvas";
 
 export function WorkflowSpectrumSection() {
   return (
@@ -19,15 +19,14 @@ export function WorkflowSpectrumSection() {
               </h2>
             </div>
             <p className="max-w-md text-sm font-light text-[#71717A]">
-              An illustrative signal representation of how SmartMail AI aligns
-              drafting, refinement, document attachments, and multi-recipient
-              delivery inside one sequence.
+              See how SmartMail AI brings drafting, refinement, document
+              attachments and multi-recipient delivery together in one workflow.
             </p>
           </div>
         </RevealBlock>
 
         <RevealBlock>
-          <WorkflowSpectrumCanvas />
+          <EmailWorkflowAnimation />
         </RevealBlock>
       </div>
     </section>

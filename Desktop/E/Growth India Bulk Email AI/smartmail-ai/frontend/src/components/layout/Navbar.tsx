@@ -20,14 +20,16 @@ export function Navbar() {
       return;
     }
 
+    const normalizedHash = href.startsWith("#") ? href : `#${href}`;
     if (location.pathname !== "/") {
-      navigate(`/${href}`);
+      navigate(`/${normalizedHash}`);
       return;
     }
 
-    const targetId = href.replace("#", "");
+    navigate(`/${normalizedHash}`, { replace: true });
+    const targetId = normalizedHash.replace(/^#/, "");
     const target = document.getElementById(targetId);
-    if (target) {
+    if (target && typeof target.scrollIntoView === "function") {
       target.scrollIntoView({ behavior: "smooth" });
     }
   };

@@ -9,7 +9,7 @@ import {
 } from "react";
 import { useLocation } from "react-router-dom";
 
-import { registerAuthHooks } from "@/services/api";
+import { ApiError, registerAuthHooks } from "@/services/api";
 import {
   getCurrentMe,
   loginUser,
@@ -36,7 +36,54 @@ const PUBLIC_PATHS = new Set([
   "/admin/login",
 ]);
 
-let inFlightBootstrapRefresh: Promise<AuthResponse> | null = null;
+let inFlightRefreshPromise: Promise<AuthResponse> | null = null;
+
+function isAuthRejectedError(error: unknown): boolean {
+  return (
+    error instanceof ApiError && (error.status === 401 || error.status === 403)
+  );
+}
+
+function isTransientRefreshError(error: unknown): boolean {
+  if (!(error instanceof ApiError)) {
+    return false;
+  }
+  return (
+    error.status === 0 ||
+    error.status === 408 ||
+    error.status === 502 ||
+    error.status === 503 ||
+    error.status === 504
+  );
+}
+
+async function runLockedRefresh(): Promise<AuthResponse> {
+  const execute = async (): Promise<AuthResponse> => {
+    try {
+      return await refreshAuthSession();
+    } catch (error) {
+      if (isTransientRefreshError(error)) {
+        await new Promise((resolve) => window.setTimeout(resolve, 900));
+        return refreshAuthSession();
+      }
+      throw error;
+    }
+  };
+
+  if (typeof navigator !== "undefined" && navigator.locks?.request) {
+    return navigator.locks.request("smartmail_auth_refresh", execute);
+  }
+  return execute();
+}
+
+function getOrStartSharedRefresh(): Promise<AuthResponse> {
+  if (!inFlightRefreshPromise) {
+    inFlightRefreshPromise = runLockedRefresh().finally(() => {
+      inFlightRefreshPromise = null;
+    });
+  }
+  return inFlightRefreshPromise;
+}
 
 function readSessionHint(): boolean {
   try {
@@ -75,36 +122,87 @@ const AuthContext = createContext<AuthContextValue | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const accessTokenRef = useRef<string | null>(null);
+  const proactiveTimerRef = useRef<number | null>(null);
   const [user, setUser] = useState<UserPublic | null>(null);
   const [workspace, setWorkspace] = useState<WorkspacePublic | null>(null);
   const [isInitializing, setIsInitializing] = useState<boolean>(true);
   const location = useLocation();
   const initialPathRef = useRef<string>(location.pathname);
 
-  const applyAuthResponse = useCallback((res: AuthResponse) => {
-    if (res.access_token) {
-      accessTokenRef.current = res.access_token;
+  const clearProactiveTimer = useCallback(() => {
+    if (proactiveTimerRef.current !== null) {
+      window.clearTimeout(proactiveTimerRef.current);
+      proactiveTimerRef.current = null;
     }
-    writeSessionHint(true);
-    setUser(res.user);
-    setWorkspace(res.workspace);
   }, []);
 
   const clearAuth = useCallback(() => {
+    clearProactiveTimer();
     accessTokenRef.current = null;
     writeSessionHint(false);
     setUser(null);
     setWorkspace(null);
-  }, []);
+  }, [clearProactiveTimer]);
+
+  const scheduleProactiveRefresh = useCallback(
+    (expiresInSeconds?: number | null) => {
+      clearProactiveTimer();
+      if (!expiresInSeconds || expiresInSeconds <= 90) {
+        return;
+      }
+      // Refresh ~60s before JWT access token expires so active sessions never lapse.
+      const delayMs = Math.max(30_000, (expiresInSeconds - 60) * 1000);
+      proactiveTimerRef.current = window.setTimeout(() => {
+        void (async () => {
+          try {
+            const res = await getOrStartSharedRefresh();
+            if (res.access_token) {
+              accessTokenRef.current = res.access_token;
+            }
+            writeSessionHint(true);
+            setUser(res.user);
+            setWorkspace(res.workspace);
+            scheduleProactiveRefresh(res.expires_in);
+          } catch (error) {
+            if (isAuthRejectedError(error)) {
+              clearAuth();
+            } else {
+              // Retry silently later on transient connectivity issues.
+              scheduleProactiveRefresh(120);
+            }
+          }
+        })();
+      }, delayMs);
+    },
+    [clearAuth, clearProactiveTimer]
+  );
+
+  const applyAuthResponse = useCallback(
+    (res: AuthResponse) => {
+      if (res.access_token) {
+        accessTokenRef.current = res.access_token;
+      }
+      writeSessionHint(true);
+      setUser(res.user);
+      setWorkspace(res.workspace);
+      if (res.expires_in) {
+        scheduleProactiveRefresh(res.expires_in);
+      }
+    },
+    [scheduleProactiveRefresh]
+  );
 
   const refreshSession = useCallback(async (): Promise<string | null> => {
     try {
-      const res = await refreshAuthSession();
+      const res = await getOrStartSharedRefresh();
       applyAuthResponse(res);
       return res.access_token;
-    } catch {
-      clearAuth();
-      return null;
+    } catch (error) {
+      if (isAuthRejectedError(error)) {
+        clearAuth();
+        return null;
+      }
+      throw error;
     }
   }, [applyAuthResponse, clearAuth]);
 
@@ -115,6 +213,22 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       onAuthFailure: clearAuth,
     });
   }, [refreshSession, clearAuth]);
+
+  useEffect(() => {
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === SESSION_HINT_KEY && event.newValue === null) {
+        clearProactiveTimer();
+        accessTokenRef.current = null;
+        setUser(null);
+        setWorkspace(null);
+      }
+    };
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener("storage", handleStorage);
+      clearProactiveTimer();
+    };
+  }, [clearProactiveTimer]);
 
   useEffect(() => {
     let active = true;
@@ -128,20 +242,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       };
     }
 
-    if (!inFlightBootstrapRefresh) {
-      inFlightBootstrapRefresh = refreshAuthSession().finally(() => {
-        inFlightBootstrapRefresh = null;
-      });
-    }
-
     (async () => {
       try {
-        const res = await inFlightBootstrapRefresh!;
+        const res = await getOrStartSharedRefresh();
         if (active) {
           applyAuthResponse(res);
         }
-      } catch {
-        if (active) {
+      } catch (error) {
+        if (active && isAuthRejectedError(error)) {
           clearAuth();
         }
       } finally {

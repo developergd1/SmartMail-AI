@@ -96,6 +96,7 @@ class EmailAccountService:
         workspace_id: str,
         owner_user_id: str,
         client_ip: str | None,
+        frontend_origin: str | None = None,
     ) -> OAuthConnectResponse:
         settings = get_settings()
         raw_state = generate_secure_token()
@@ -119,6 +120,7 @@ class EmailAccountService:
             code_verifier=code_verifier,
             redirect_uri=redirect_uri,
             expires_at=utc_now() + timedelta(minutes=settings.oauth_state_expire_minutes),
+            frontend_origin=frontend_origin,
         )
 
         log_security_event(
@@ -135,12 +137,14 @@ class EmailAccountService:
         workspace_id: str,
         owner_user_id: str,
         client_ip: str | None = None,
+        frontend_origin: str | None = None,
     ) -> OAuthConnectResponse:
         return self._start_oauth(
             provider=EmailProvider.GMAIL,
             workspace_id=workspace_id,
             owner_user_id=owner_user_id,
             client_ip=client_ip,
+            frontend_origin=frontend_origin,
         )
 
     def start_outlook_connect(
@@ -149,12 +153,14 @@ class EmailAccountService:
         workspace_id: str,
         owner_user_id: str,
         client_ip: str | None = None,
+        frontend_origin: str | None = None,
     ) -> OAuthConnectResponse:
         return self._start_oauth(
             provider=EmailProvider.OUTLOOK,
             workspace_id=workspace_id,
             owner_user_id=owner_user_id,
             client_ip=client_ip,
+            frontend_origin=frontend_origin,
         )
 
     def _frontend_callback_redirect(
@@ -164,14 +170,22 @@ class EmailAccountService:
         status_value: str,
         email: str | None = None,
         error: str | None = None,
+        frontend_origin: str | None = None,
     ) -> str:
         settings = get_settings()
+        base_url = settings.frontend_base_url
+        if frontend_origin:
+            allowed = {o.rstrip("/") for o in settings.cors_origins}
+            normalized = frontend_origin.rstrip("/")
+            if normalized in allowed:
+                base_url = normalized
+
         params: dict[str, str] = {"provider": str(provider), "status": status_value}
         if email:
             params["email"] = email
         if error:
             params["error"] = error
-        return f"{settings.frontend_base_url}/settings?{urlencode(params)}"
+        return f"{base_url}/settings?{urlencode(params)}"
 
     def handle_oauth_callback(
         self,
@@ -204,6 +218,7 @@ class EmailAccountService:
 
         workspace_id = state_record["workspace_id"]
         owner_user_id = state_record["owner_user_id"]
+        origin_override = state_record.get("frontend_origin")
 
         if error:
             safe_reason = (
@@ -223,6 +238,7 @@ class EmailAccountService:
                 provider=provider,
                 status_value="error",
                 error=safe_reason,
+                frontend_origin=origin_override,
             )
 
         if not code:
@@ -230,6 +246,7 @@ class EmailAccountService:
                 provider=provider,
                 status_value="error",
                 error="Authorization code missing from provider callback.",
+                frontend_origin=origin_override,
             )
 
         workspace = self.workspace_repo.find_by_id_owned(workspace_id, owner_user_id)
@@ -238,6 +255,7 @@ class EmailAccountService:
                 provider=provider,
                 status_value="error",
                 error="Workspace is inactive or unavailable.",
+                frontend_origin=origin_override,
             )
 
         client = (
@@ -266,6 +284,7 @@ class EmailAccountService:
                 provider=provider,
                 status_value="error",
                 error=str(exc),
+                frontend_origin=origin_override,
             )
 
         # Ensure a refresh token exists either from this exchange or a prior connection.
@@ -281,6 +300,7 @@ class EmailAccountService:
                 provider=provider,
                 status_value="error",
                 error="Provider did not return an offline refresh token. Please grant offline access and try again.",
+                frontend_origin=origin_override,
             )
 
         try:
@@ -304,6 +324,7 @@ class EmailAccountService:
                 provider=provider,
                 status_value="error",
                 error="Server encryption key is not configured.",
+                frontend_origin=origin_override,
             )
 
         expires_at = (
@@ -342,6 +363,7 @@ class EmailAccountService:
             provider=provider,
             status_value="connected",
             email=identity.email_address,
+            frontend_origin=origin_override,
         )
 
     def test_smtp(self, payload: SmtpTestRequest) -> SmtpTestResponse:

@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Job &amp; Hire Top Talent — Growth India Employer Portal</title>
+    <meta name="description"
+        content="Post job openings and hire verified candidates across India on Growth India's intelligent recruitment platform. Connect with 50,000+ pre-vetted professionals, interns, and executive leaders in 24 hours.">
+
+    <!-- Google Fonts for Corporate Elegance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ========================================================
+           GROWTH INDIA POST-JOB PAGE — 100% LEAK-PROOF STYLES
+           Scoped strictly under .gi-postjob-page to protect WordPress & Elementor
+           ======================================================== */
+        :root {
+            --gi-green: #00876c;
+            --gi-green-dark: #006e57;
+            --gi-green-light: #2ed1a2;
+            --gi-green-soft: #eaf7f3;
+            --gi-navy: #0b1c39;
+            --gi-navy-deep: #10284d;
+            --gi-gold: #efc766;
+            --gi-gold-dark: #dca835;
+            --gi-text-dark: #0b1c39;
+            --gi-text-muted: #576b82;
+            --gi-surface: #ffffff;
+            --gi-border-soft: #e2ece8;
+            --gi-radius-md: 14px;
+            --gi-radius-lg: 20px;
+            --gi-radius-xl: 26px;
+            --gi-shadow-subtle: 0 8px 24px rgba(11, 28, 57, 0.05);
+            --gi-shadow-hover: 0 16px 36px rgba(0, 135, 108, 0.12);
+            --gi-transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Scoped Container Reset */
+        .gi-postjob-page,
+        .gi-postjob-page * {
+            box-sizing: border-box !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gi-postjob-page {
+            font-family: 'Inter', sans-serif;
+            color: var(--gi-text-dark);
+            background-color: #f7fbf9;
+            line-height: 1.6;
+            width: 100%;
+            position: relative;
+            overflow-x: clip;
+            padding-bottom: 60px !important;
+            margin-bottom: 0 !important;
+        }
+
+        .gi-postjob-page h1,
+        .gi-postjob-page h2,
+        .gi-postjob-page h3,
+        .gi-postjob-page h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            margin: 0;
+            color: var(--gi-navy);
+            letter-spacing: -0.5px;
+        }
+
+        .gi-postjob-page a {
+            text-decoration: none !important;
+            color: inherit;
+        }
+
+        .gi-container {
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ========================================================
+           SECTION 1: HERO (EMPLOYER VALUE PROPOSITION)
+           ======================================================== */
+        .gi-pj-hero-wrap {
+            position: relative;
+            background: linear-gradient(135deg, #0b1c39 0%, #10284d 55%, #004d3e 100%);
+            color: #ffffff;
+            padding: 85px 0 95px 0;
+            overflow: hidden;
+        }
+
+        .gi-pj-hero-wrap::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -80px;
+            width: 420px;
+            height: 420px;
+            background: radial-gradient(circle, rgba(46, 209, 162, 0.22) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .gi-pj-hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.95fr;
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .gi-pj-badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(239, 199, 102, 0.2);
+            border: 1px solid rgba(239, 199, 102, 0.4);
+            color: var(--gi-gold);
+            padding: 7px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .gi-pj-hero-title {
+            color: #ffffff !important;
+            font-size: 50px;
+            line-height: 1.18;
+            letter-spacing: -1.2px;
+            margin-bottom: 22px;
+        }
+
+        .gi-pj-hero-title .highlight-green {
+            color: #2ed1a2;
+        }
+
+        .gi-pj-hero-desc {
+            color: #d1e3f0;
+            font-size: 17px;
+            line-height: 1.68;
+            margin: 0 0 32px 0;
+            max-width: 620px;
+        }
+
+        .gi-pj-dock {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: var(--gi-radius-md);
+            padding: 16px 20px;
+            margin-bottom: 34px;
+        }
+
+        .gi-pj-dock-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .gi-pj-dock-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(46, 209, 162, 0.2);
+            color: #2ed1a2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .gi-pj-dock-text strong {
+            display: block;
+            font-size: 14px;
+            color: #ffffff;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .gi-pj-dock-text span {
+            font-size: 12.5px;
+            color: #a7c5db;
+        }
+
+        .gi-pj-hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .gi-btn-gold {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--gi-gold), var(--gi-gold-dark));
+            color: #0b1c39 !important;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 16px;
+            font-weight: 800;
+            box-shadow: 0 10px 25px rgba(239, 199, 102, 0.35);
+            transition: var(--gi-transition);
+        }
+
+        .gi-btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 32px rgba(239, 199, 102, 0.48);
+        }
+
+        .gi-btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff !important;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            padding: 16px 30px;
+            border-radius: 50px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            backdrop-filter: blur(6px);
+            transition: var(--gi-transition);
+        }
+
+        .gi-btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.22);
+            border-color: #2ed1a2;
+            color: #2ed1a2 !important;
+        }
+
+        .gi-pj-hero-img-card {
+            border-radius: var(--gi-radius-xl);
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .gi-pj-hero-img-card img {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 3;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* ========================================================
+           SECTION 2: EMPLOYER METRICS RIBBON
+           ======================================================== */
+        .gi-pj-stats-ribbon {
+            background: #ffffff;
+            border-bottom: 1px solid var(--gi-border-soft);
+            padding: 38px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gi-pj-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            text-align: center;
+        }
+
+        .gi-pj-stat-number {
+            font-size: 38px;
+            font-weight: 800;
+            color: var(--gi-green);
+            line-height: 1;
+            margin-bottom: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .gi-pj-stat-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gi-text-muted);
+            line-height: 1.4;
+        }
+
+        /* ========================================================
+           SECTION 3: HOW IT WORKS (4 STEPS TO POST & HIRE)
+           ======================================================== */
+        .gi-pj-steps-sec {
+            padding: 95px 0 85px 0;
+        }
+
+        .gi-sec-header {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 55px auto;
+        }
+
+        .gi-sec-badge {
+            display: inline-block;
+            color: var(--gi-green);
+            font-size: 13.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .gi-sec-title {
+            font-size: 38px;
+            line-height: 1.22;
+            margin-bottom: 16px;
+            color: var(--gi-navy);
+        }
+
+        .gi-sec-desc {
+            font-size: 16px;
+            color: var(--gi-text-muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .gi-pj-steps-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .gi-pj-step-card {
+            background: #ffffff;
+            border-radius: var(--gi-radius-md);
+            padding: 32px 24px;
+            box-shadow: var(--gi-shadow-subtle);
+            border: 1px solid #edf5f2;
+            transition: var(--gi-transition);
+        }
+
+        .gi-pj-step-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--gi-shadow-hover);
+            border-color: var(--gi-green);
+        }
+
+        .gi-pj-step-num {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--gi-green-soft);
+            color: var(--gi-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .gi-pj-step-title {
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .gi-pj-step-desc {
+            font-size: 13.5px;
+            color: var(--gi-text-muted);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* ========================================================
+           SECTION 4: KEY ADVANTAGES FOR EMPLOYERS (6 PILLARS)
+           ======================================================== */
+        .gi-pj-advantages-sec {
+            background: #ffffff;
+            padding: 95px 0;
+            border-top: 1px solid var(--gi-border-soft);
+            border-bottom: 1px solid var(--gi-border-soft);
+        }
+
+        .gi-pj-adv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .gi-pj-adv-card {
+            background: #f8fbf9;
+            border: 1px solid #e5f2ec;
+            border-radius: var(--gi-radius-md);
+            padding: 30px 24px;
+            transition: var(--gi-transition);
+        }
+
+        .gi-pj-adv-card:hover {
+            background: #ffffff;
+            border-color: var(--gi-green);
+            transform: translateY(-6px);
+            box-shadow: 0 12px 30px rgba(0, 135, 108, 0.1);
+        }
+
+        .gi-pj-adv-icon {
+            font-size: 26px;
+            color: var(--gi-green);
+            margin-bottom: 16px;
+        }
+
+        .gi-pj-adv-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .gi-pj-adv-desc {
+            font-size: 14px;
+            color: var(--gi-text-muted);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* ========================================================
+           SECTION 5: BOTTOM CTA BANNER (TASK 1 COMPLIANT: NO BOX BORDER)
+           ======================================================== */
+        .gi-pj-cta-sec {
+            padding: 85px 0 60px 0;
+        }
+
+        .gi-pj-cta-banner {
+            background: linear-gradient(135deg, #0b1c39 0%, #004d3e 100%);
+            border-radius: 14px;
+            border: none !important;
+            padding: 60px 65px;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            box-shadow: 0 16px 40px rgba(0, 77, 62, 0.22);
+            margin-bottom: 60px !important;
+        }
+
+        .gi-pj-cta-text h3 {
+            color: #ffffff !important;
+            font-size: 34px;
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .gi-pj-cta-text p {
+            color: #d1e3f0;
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0;
+            max-width: 650px;
+        }
+
+        .gi-pj-cta-btns {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .gi-pj-steps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gi-pj-adv-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .gi-pj-hero-wrap {
+                padding: 60px 0 70px 0;
+            }
+
+            .gi-pj-hero-grid {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .gi-pj-hero-title {
+                font-size: 34px;
+            }
+
+            .gi-pj-stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .gi-pj-steps-grid,
+            .gi-pj-adv-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gi-pj-cta-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 40px 24px;
+                gap: 26px;
+            }
+
+            .gi-pj-cta-btns {
+                width: 100%;
+                flex-direction: column;
+            }
+
+            .gi-btn-gold,
+            .gi-btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="gi-postjob-page">
+
+        <!-- ========================================================
+             SECTION 1: HERO (EMPLOYER VALUE PROPOSITION)
+             ======================================================== -->
+        <section class="gi-pj-hero-wrap">
+            <div class="gi-container">
+                <div class="gi-pj-hero-grid">
+
+                    <div class="gi-pj-hero-left">
+                        <div class="gi-pj-badge-pill">
+                            <i class="fa-solid fa-briefcase"></i> EMPLOYER &amp; RECRUITER TALENT GATEWAY
+                        </div>
+                        <h1 class="gi-pj-hero-title">
+                            Hire Top Talent &amp; Post Jobs Across India in <span class="highlight-green">Minutes</span>
+                        </h1>
+                        <p class="gi-pj-hero-desc">
+                            Connect with over 50,000+ pre-assessed professionals, interns, and executive leaders. Post
+                            your job openings seamlessly on Growth India's intelligent hiring platform and receive
+                            verified, interview-ready candidate shortlists within 24 to 48 hours.
+                        </p>
+
+                        <!-- Key Pillars Quick Dock -->
+                        <div class="gi-pj-dock">
+                            <div class="gi-pj-dock-item">
+                                <div class="gi-pj-dock-icon"><i class="fa-solid fa-bolt"></i></div>
+                                <div class="gi-pj-dock-text">
+                                    <strong>24–48h Shortlists</strong>
+                                    <span>Fast-Track Candidate Sourcing</span>
+                                </div>
+                            </div>
+                            <div class="gi-pj-dock-item">
+                                <div class="gi-pj-dock-icon"><i class="fa-solid fa-user-check"></i></div>
+                                <div class="gi-pj-dock-text">
+                                    <strong>100% Background Checked</strong>
+                                    <span>Verified Experience &amp; Credentials</span>
+                                </div>
+                            </div>
+                            <div class="gi-pj-dock-item">
+                                <div class="gi-pj-dock-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                                <div class="gi-pj-dock-text">
+                                    <strong>Zero Upfront Cost</strong>
+                                    <span>100% Free Internship &amp; Job Posting</span>
+                                </div>
+                            </div>
+                            <div class="gi-pj-dock-item">
+                                <div class="gi-pj-dock-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                                <div class="gi-pj-dock-text">
+                                    <strong>48+ Pan-India Hubs</strong>
+                                    <span>On-Site, Remote &amp; Hybrid Staff</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="gi-pj-hero-actions">
+                            <a href="https://growthindia.co/portal/employers-login" target="_blank"
+                                rel="noopener noreferrer" class="gi-btn-gold">
+                                Post a Job Now <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <a href="internship.html" class="gi-btn-secondary">
+                                View Internship Talent <i class="fa-solid fa-graduation-cap"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Visual with Watermarked Logo -->
+                    <div class="gi-pj-hero-visual">
+                        <div class="gi-pj-hero-img-card">
+                            <img src="assets/post_job/hero.webp"
+                                alt="Growth India Corporate Recruitment and Talent Sourcing Meeting">
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             SECTION 2: EMPLOYER METRICS RIBBON
+             ======================================================== -->
+        <section class="gi-pj-stats-ribbon">
+            <div class="gi-container">
+                <div class="gi-pj-stats-grid">
+                    <div>
+                        <div class="gi-pj-stat-number">50,000+</div>
+                        <div class="gi-pj-stat-label">Active Verified Job Seekers &amp; Interns</div>
+                    </div>
+                    <div>
+                        <div class="gi-pj-stat-number">24 Hours</div>
+                        <div class="gi-pj-stat-label">Average Time to First Candidate Shortlist</div>
+                    </div>
+                    <div>
+                        <div class="gi-pj-stat-number">48+</div>
+                        <div class="gi-pj-stat-label">Cities Covered Across Metro &amp; Tier-2 India</div>
+                    </div>
+                    <div>
+                        <div class="gi-pj-stat-number">98%</div>
+                        <div class="gi-pj-stat-label">Employer Retention &amp; SLA Compliance</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             SECTION 3: HOW IT WORKS (4 EASY STEPS)
+             ======================================================== -->
+        <section class="gi-pj-steps-sec">
+            <div class="gi-container">
+                <div class="gi-sec-header">
+                    <span class="gi-sec-badge"><i class="fa-solid fa-wand-magic-sparkles"></i> Effortless Process</span>
+                    <h2 class="gi-sec-title">How to Post a Job &amp; Hire on Growth India</h2>
+                    <p class="gi-sec-desc">
+                        Post requirements in minutes, review curated profiles, and onboard top-tier talent with zero
+                        administrative friction.
+                    </p>
+                </div>
+
+                <div class="gi-pj-steps-grid">
+                    <div class="gi-pj-step-card">
+                        <div class="gi-pj-step-num">1</div>
+                        <h3 class="gi-pj-step-title">Create Employer Account</h3>
+                        <p class="gi-pj-step-desc">
+                            Register your organization with business credentials in 60 seconds on our secure employer
+                            portal.
+                        </p>
+                    </div>
+
+                    <div class="gi-pj-step-card">
+                        <div class="gi-pj-step-num">2</div>
+                        <h3 class="gi-pj-step-title">Publish Job Details</h3>
+                        <p class="gi-pj-step-desc">
+                            Specify role title, key skill prerequisites, compensation brackets, and preferred
+                            locations (on-site, hybrid, or remote).
+                        </p>
+                    </div>
+
+                    <div class="gi-pj-step-card">
+                        <div class="gi-pj-step-num">3</div>
+                        <h3 class="gi-pj-step-title">Instant AI Matchmaking</h3>
+                        <p class="gi-pj-step-desc">
+                            Our proprietary algorithm scans our 50,000+ active database and delivers pre-vetted
+                            shortlists to your dashboard within 24h.
+                        </p>
+                    </div>
+
+                    <div class="gi-pj-step-card">
+                        <div class="gi-pj-step-num">4</div>
+                        <h3 class="gi-pj-step-title">Interview &amp; Onboard</h3>
+                        <p class="gi-pj-step-desc">
+                            Schedule candidate interviews directly, make offers, and deploy vetted professionals with
+                            Growth India's complete support.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             SECTION 4: KEY ADVANTAGES FOR EMPLOYERS (6 PILLARS)
+             ======================================================== -->
+        <section class="gi-pj-advantages-sec">
+            <div class="gi-container">
+                <div class="gi-sec-header">
+                    <span class="gi-sec-badge"><i class="fa-solid fa-shield-halved"></i> Enterprise Edge</span>
+                    <h2 class="gi-sec-title">Why Leading Brands Hire Through Growth India</h2>
+                    <p class="gi-sec-desc">
+                        Designed to solve India's toughest recruitment challenges with verified profiles, rapid turnaround,
+                        and end-to-end statutory governance.
+                    </p>
+                </div>
+
+                <div class="gi-pj-adv-grid">
+                    <div class="gi-pj-adv-card">
+                        <div class="gi-pj-adv-icon"><i class="fa-solid fa-users-line"></i></div>
+                        <h3 class="gi-pj-adv-title">Pre-Screened Candidates</h3>
+                        <p class="gi-pj-adv-desc">
+                            No spam applications. Every candidate is pre-evaluated on communication, technical
+                            aptitude, and cultural alignment.
+                        </p>
+                    </div>
+
+                    <div class="gi-pj-adv-card">
+                        <div class="gi-pj-adv-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+                        <h3 class="gi-pj-adv-title">Thorough Background Verification</h3>
+                        <p class="gi-pj-adv-desc">
+                            Comprehensive verification including degree checks, Aadhaar/PAN authentication, and past
+                            employment references.
+                        </p>
+                    </div>
+
+                    <div class="gi-pj-adv-card">
+                        <div class="gi-pj-adv-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                        <h3 class="gi-pj-adv-title">Flexible Hiring Models</h3>
+                        <p class="gi-pj-adv-desc">
+                            Hire for full-time direct payroll, contract workforce, seasonal gig talent, student interns,
+                            or CXO leadership.
+                        </p>
+                    </div>
+
+                    <div class="gi-pj-adv-card">
+                        <div class="gi-pj-adv-icon"><i class="fa-solid fa-headset"></i></div>
+                        <h3 class="gi-pj-adv-title">Dedicated Account Manager</h3>
+                        <p class="gi-pj-adv-desc">
+                            A seasoned Growth India recruitment specialist assigned to your company to manage
+                            sourcing, scheduling, and follow-ups.
+                        </p>
+                    </div>
+
+                    <div class="gi-pj-adv-card">
+                        <div class="gi-pj-adv-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3 class="gi-pj-adv-title">100% Statutory Compliance</h3>
+                        <p class="gi-pj-adv-desc">
+                            Seamless payroll processing, PF, ESIC, and labor law compliance managed for contract and
+                            temporary workforce deployments.
+                        </p>
+                    </div>
+
+                    <div class="gi-pj-adv-card">
+                        <div class="gi-pj-adv-icon"><i class="fa-solid fa-rotate-left"></i></div>
+                        <h3 class="gi-pj-adv-title">Free Replacement Guarantee</h3>
+                        <p class="gi-pj-adv-desc">
+                            Complete hiring confidence. If a candidate leaves within 90 days, we provide an immediate
+                            pre-screened replacement at zero extra cost.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             SECTION 5: BOTTOM CTA BANNER (TASK 1 COMPLIANT: NO BOX BORDER, FOOTER-SAFE)
+             ======================================================== -->
+        <section class="gi-pj-cta-sec">
+            <div class="gi-container">
+                <div class="gi-pj-cta-banner">
+                    <div class="gi-pj-cta-text">
+                        <h3>Ready to Hire Top Talent for Your Company?</h3>
+                        <p>
+                            Join over 500+ enterprises, startups, and institutions hiring through Growth India. Post
+                            your job opening now and start interviewing verified candidates tomorrow.
+                        </p>
+                    </div>
+                    <div class="gi-pj-cta-btns">
+                        <a href="https://growthindia.co/portal/employers-login" target="_blank"
+                            rel="noopener noreferrer" class="gi-btn-gold">
+                            Post Job Free <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                        <a href="Contactus.html" class="gi-btn-secondary">
+                            Contact Employer Desk <i class="fa-solid fa-envelope"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+
+</html>

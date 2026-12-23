@@ -50,7 +50,7 @@ export function validateEmailAccount(
   accountId: string
 ): Promise<EmailAccountActionResponse> {
   return apiRequest<EmailAccountActionResponse>(
-    `/email-accounts/${accountId}/validate`,
+    `/email-accounts/${encodeURIComponent(accountId)}/validate`,
     { method: "POST", timeoutMs: 15000 }
   );
 }
@@ -59,7 +59,7 @@ export function disconnectEmailAccount(
   accountId: string
 ): Promise<EmailAccountActionResponse> {
   return apiRequest<EmailAccountActionResponse>(
-    `/email-accounts/${accountId}`,
+    `/email-accounts/${encodeURIComponent(accountId)}`,
     { method: "DELETE" }
   );
 }

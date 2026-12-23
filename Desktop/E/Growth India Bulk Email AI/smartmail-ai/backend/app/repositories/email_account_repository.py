@@ -40,6 +40,7 @@ class OAuthStateRepository:
         code_verifier: str,
         redirect_uri: str,
         expires_at: datetime,
+        frontend_origin: str | None = None,
     ) -> dict[str, Any]:
         doc = {
             "_id": str(uuid4()),
@@ -49,6 +50,7 @@ class OAuthStateRepository:
             "owner_user_id": owner_user_id,
             "code_verifier": code_verifier,
             "redirect_uri": redirect_uri,
+            "frontend_origin": frontend_origin,
             "expires_at": expires_at,
             "created_at": utc_now(),
         }

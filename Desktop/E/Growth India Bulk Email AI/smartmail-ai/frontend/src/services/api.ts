@@ -1,8 +1,23 @@
 const DEFAULT_API_BASE_URL = "http://localhost:8000/api/v1";
 
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || DEFAULT_API_BASE_URL
-).replace(/\/+$/, "");
+function resolveApiBaseUrl(): string {
+  const configured = (import.meta.env.VITE_API_BASE_URL || "").trim();
+  const isLocalTarget =
+    !configured ||
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(configured);
+
+  if (
+    typeof window !== "undefined" &&
+    isLocalTarget &&
+    (window.location.port === "5173" || window.location.port === "4173")
+  ) {
+    return "/api/v1";
+  }
+
+  return (configured || DEFAULT_API_BASE_URL).replace(/\/+$/, "");
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 export class ApiError extends Error {
   public readonly status: number;
@@ -63,7 +78,7 @@ export async function apiRequest<T>(
   options: RequestOptions = {}
 ): Promise<T> {
   const {
-    timeoutMs = 8000,
+    timeoutMs = 20000,
     headers,
     skipAuth = false,
     _retried = false,
@@ -119,18 +134,28 @@ export async function apiRequest<T>(
           });
       }
 
-      const refreshedToken = await pendingRefreshPromise;
-      if (refreshedToken) {
-        return apiRequest<T>(path, {
-          ...options,
-          _retried: true,
-          headers: {
-            ...(headers as Record<string, string> | undefined),
-            Authorization: `Bearer ${refreshedToken}`,
-          },
-        });
+      try {
+        const refreshedToken = await pendingRefreshPromise;
+        if (refreshedToken) {
+          return apiRequest<T>(path, {
+            ...options,
+            _retried: true,
+            headers: {
+              ...(headers as Record<string, string> | undefined),
+              Authorization: `Bearer ${refreshedToken}`,
+            },
+          });
+        }
+        authHooks.onAuthFailure();
+      } catch (refreshError) {
+        if (
+          refreshError instanceof ApiError &&
+          (refreshError.status === 401 || refreshError.status === 403)
+        ) {
+          authHooks.onAuthFailure();
+        }
+        throw refreshError;
       }
-      authHooks.onAuthFailure();
     }
 
     if (!response.ok) {

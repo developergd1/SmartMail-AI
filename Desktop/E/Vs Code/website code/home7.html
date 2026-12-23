@@ -1,0 +1,966 @@
+<style>
+.gi-industries-root,
+        .gi-industries,
+        .gi-home.gi-industries-root,
+        .gi-industries-root {
+            --gi-green: #07866d;
+            --gi-green-dark: #056b59;
+            --gi-green-soft: #e8f6f1;
+            --gi-navy: #102441;
+            --gi-ink: #21364b;
+            --gi-muted: #536579;
+            --gi-gold: #efc766;
+            --gi-paper: #f5faf8;
+            --gi-line: #dcebe5;
+        }
+
+        .gi-industries-root,
+        .gi-industries-root * {
+            box-sizing: border-box !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gi-industries-root a {
+            text-decoration: none !important;
+            color: inherit;
+        }
+
+        section.gi-industries,
+        .gi-section.gi-industries,
+        .gi-industries {
+            position: relative !important;
+            width: 100vw !important;
+            max-width: 100vw !important;
+            left: 50% !important;
+            right: 50% !important;
+            margin-left: -50vw !important;
+            margin-right: -50vw !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            font-family: "Plus Jakarta Sans", "Inter", Arial, sans-serif !important;
+            background-color: #f7faf8 !important;
+            background: linear-gradient(180deg, #fbfdfc 0%, #f4faf7 50%, #f9fbf9 100%) !important;
+            color: #102441 !important;
+            box-sizing: border-box !important;
+        }
+
+        .gi-industries {
+            position: relative;
+            padding: clamp(64px, 7vw, 96px) 0 clamp(72px, 8vw, 108px);
+            background: transparent;
+            overflow: hidden;
+        }
+
+        /* Subtle ambient lighting */
+        .gi-industries::before {
+            position: absolute;
+            top: 25%;
+            left: 50%;
+            width: min(900px, 95vw);
+            height: 480px;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(7, 134, 109, 0.05) 0%, rgba(232, 246, 241, 0) 70%);
+            pointer-events: none;
+            content: "";
+            z-index: 0;
+        }
+
+        .gi-industries-root .gi-wrap,
+        .gi-industries .gi-wrap,
+        .gi-wrap {
+            position: relative;
+            z-index: 1;
+            width: 100% !important;
+            max-width: 1360px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            padding-left: clamp(16px, 2.5vw, 32px) !important;
+            padding-right: clamp(16px, 2.5vw, 32px) !important;
+            box-sizing: border-box !important;
+        }
+
+        /* Section Header - Centered & Balanced */
+        .gi-industries-root .gi-section-head,
+        .gi-industries .gi-section-head,
+        .gi-section-head {
+            width: 100% !important;
+            max-width: 860px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            margin-top: 0 !important;
+            margin-bottom: 34px !important;
+            text-align: center !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            box-sizing: border-box !important;
+        }
+
+        .gi-industries-root .gi-eyebrow,
+        .gi-industries .gi-eyebrow,
+        .gi-eyebrow {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px;
+            padding: 7px 18px;
+            border-radius: 999px;
+            background: #e8f6f1;
+            color: #07866d;
+            font-size: 11.5px;
+            font-weight: 800;
+            letter-spacing: 1.1px;
+            text-transform: uppercase;
+            box-shadow: 0 4px 14px rgba(7, 134, 109, 0.08);
+            margin-left: auto !important;
+            margin-right: auto !important;
+            margin-bottom: 14px !important;
+        }
+
+        .gi-industries-root .gi-eyebrow-dot,
+        .gi-industries .gi-eyebrow-dot,
+        .gi-eyebrow-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #07866d;
+            box-shadow: 0 0 6px rgba(7, 134, 109, 0.6);
+        }
+
+        .gi-industries-root .gi-section-head h1,
+        .gi-industries .gi-section-head h1,
+        .gi-section-head h1 {
+            width: 100% !important;
+            margin: 0 auto 14px auto !important;
+            color: #102441 !important;
+            font-size: clamp(34px, 4vw, 50px) !important;
+            font-weight: 800 !important;
+            line-height: 1.15 !important;
+            letter-spacing: -1.5px !important;
+            text-align: center !important;
+        }
+
+        .gi-industries-root .gi-accent,
+        .gi-industries .gi-accent,
+        .gi-accent {
+            color: #07866d;
+        }
+
+        .gi-industries-root .gi-section-head p,
+        .gi-industries .gi-section-head p,
+        .gi-section-head p {
+            width: 100% !important;
+            max-width: 720px !important;
+            margin-left: auto !important;
+            margin-right: auto !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            color: #536579 !important;
+            font-size: clamp(15px, 1.2vw, 17px) !important;
+            line-height: 1.65 !important;
+            text-align: center !important;
+        }
+
+        /* --- STRUCTURED SECTOR NAV BAR --- */
+        .gi-industry-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 0 auto 34px;
+            padding: 8px 12px;
+            background: #ffffff;
+            border: 1px solid #dcece6;
+            border-radius: 999px;
+            box-shadow: 0 6px 20px rgba(16, 36, 65, 0.06);
+            max-width: 1140px;
+        }
+
+        .gi-nav-tab {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 20px;
+            border-radius: 999px;
+            background: transparent;
+            border: none;
+            color: #536579;
+            font-family: inherit;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .24s cubic-bezier(.2, .8, .2, 1);
+            white-space: nowrap;
+        }
+
+        .gi-nav-tab:hover {
+            color: #07866d;
+            background: #e8f6f1;
+        }
+
+        .gi-nav-tab.is-active {
+            color: #ffffff;
+            background: #07866d;
+            box-shadow: 0 6px 18px rgba(7, 134, 109, 0.32);
+        }
+
+        .gi-nav-tab.is-active i {
+            color: #efc766;
+        }
+
+        /* --- GRAND STRUCTURED SHOWCASE STAGE --- */
+        .gi-showcase-stage {
+            position: relative;
+            width: 100%;
+            max-width: 1320px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 28px;
+            border: 1.5px solid #dcece6;
+            box-shadow: 0 24px 64px rgba(16, 36, 65, 0.08), 0 4px 16px rgba(16, 36, 65, 0.03);
+            overflow: hidden;
+        }
+
+        .gi-stage-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+            gap: clamp(32px, 4vw, 56px);
+            align-items: center;
+            padding: clamp(32px, 3.8vw, 52px);
+        }
+
+        /* Left Column: High-Definition Large Visual */
+        .gi-stage-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 11;
+            min-height: 420px;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #e8f6f1;
+            border: 1px solid #dbeae4;
+            box-shadow: 0 16px 40px rgba(16, 36, 65, 0.12);
+        }
+
+        .gi-stage-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform .6s cubic-bezier(.2, .8, .2, 1);
+        }
+
+        .gi-stage-media:hover .gi-stage-img {
+            transform: scale(1.04);
+        }
+
+        .gi-stage-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(16, 36, 65, 0) 65%,
+                rgba(16, 36, 65, 0.45) 100%
+            );
+            pointer-events: none;
+        }
+
+        .gi-stage-badge {
+            position: absolute;
+            top: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            color: #07866d;
+            font-size: 12px;
+            font-weight: 800;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            z-index: 2;
+        }
+
+        .gi-stage-counter {
+            position: absolute;
+            bottom: 18px;
+            left: 18px;
+            display: inline-flex;
+            align-items: baseline;
+            gap: 4px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(16, 36, 65, 0.85);
+            backdrop-filter: blur(6px);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 14.5px;
+            z-index: 2;
+        }
+
+        .gi-counter-sep {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 12px;
+        }
+
+        /* Right Column: Structured Layout */
+        .gi-stage-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Top Header Row of the Content */
+        .gi-stage-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .gi-live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: #e8f6f1;
+            color: #07866d;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+
+        .gi-live-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #07866d;
+            box-shadow: 0 0 6px rgba(7, 134, 109, 0.6);
+            animation: gi-pulse-glow 1.8s infinite ease-in-out;
+        }
+
+        @keyframes gi-pulse-glow {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(7, 134, 109, 0.6);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 0 8px rgba(7, 134, 109, 0);
+                transform: scale(1.15);
+            }
+        }
+
+        /* Navigation Arrows */
+        .gi-nav-arrows {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gi-arrow-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid #dcece6;
+            background: #ffffff;
+            color: #102441;
+            display: grid;
+            place-items: center;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all .2s ease;
+        }
+
+        .gi-arrow-btn:hover {
+            background: #e8f6f1;
+            color: #07866d;
+            border-color: #9bd5c5;
+            transform: scale(1.08);
+        }
+
+        /* Structured Typography Hierarchy */
+        .gi-stage-title {
+            margin: 0 0 12px;
+            color: #102441;
+            font-size: clamp(30px, 2.8vw, 42px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.4px;
+        }
+
+        /* Structured Callout Tagline Box */
+        .gi-tagline-box {
+            display: flex;
+            align-items: stretch;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f4faf7;
+            border: 1px solid #dcece6;
+            border-left: 4px solid #07866d;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .gi-stage-tagline {
+            margin: 0;
+            color: #076d58;
+            font-size: clamp(14.5px, 1.15vw, 16.5px);
+            font-weight: 700;
+            line-height: 1.45;
+        }
+
+        .gi-stage-desc {
+            margin: 0 0 24px;
+            color: #4b6175;
+            font-size: clamp(14.5px, 1.05vw, 15.5px);
+            line-height: 1.7;
+        }
+
+        /* Structured 3-Column Highlights Grid (Clean & Balanced) */
+        .gi-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 26px;
+        }
+
+        .gi-spec-card {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 14px;
+            background: #ffffff;
+            border: 1px solid #e1ede8;
+            border-radius: 12px;
+            box-shadow: 0 2px 6px rgba(16, 36, 65, 0.03);
+            transition: border-color .2s ease, transform .2s ease;
+        }
+
+        .gi-spec-card:hover {
+            border-color: #9bd5c5;
+            transform: translateY(-2px);
+        }
+
+        .gi-spec-icon {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            border-radius: 10px;
+            background: #e8f6f1;
+            color: #07866d;
+            display: grid;
+            place-items: center;
+            font-size: 13.5px;
+        }
+
+        .gi-spec-text {
+            min-width: 0;
+            line-height: 1.25;
+        }
+
+        .gi-spec-text strong {
+            display: block;
+            font-size: 13px;
+            font-weight: 800;
+            color: #102441;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .gi-spec-text span {
+            display: block;
+            font-size: 11px;
+            color: #6c8296;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* Action Row */
+        .gi-stage-actions {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .gi-stage-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 52px;
+            padding: 0 32px;
+            border-radius: 999px;
+            background: #07866d;
+            color: #ffffff !important;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 22px rgba(7, 134, 109, 0.26);
+            transition: all .25s ease;
+        }
+
+        .gi-stage-cta:hover {
+            background: #056b59;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(7, 134, 109, 0.36);
+        }
+
+        .gi-auto-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: #8da1b3;
+            font-weight: 500;
+        }
+
+        /* Realtime Auto-Slide Progress Bar */
+        .gi-stage-progress-track {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 4px;
+            width: 100%;
+            background: rgba(7, 134, 109, 0.08);
+        }
+
+        .gi-stage-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #07866d;
+            transition: width 0.08s linear;
+        }
+
+        /* Smooth Slide Animation */
+        .anim-slide-enter {
+            animation: gi-showcase-enter .42s cubic-bezier(.16, 1, .3, 1) both;
+        }
+
+        @keyframes gi-showcase-enter {
+            0% {
+                opacity: 0.35;
+                transform: translateY(12px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 991px) {
+            .gi-stage-grid {
+                grid-template-columns: 1fr;
+                gap: 26px;
+                padding: 24px;
+            }
+
+            .gi-industry-nav {
+                border-radius: 20px;
+                padding: 8px;
+            }
+
+            .gi-specs-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .gi-industries-root .gi-section-head h1,
+            .gi-industries .gi-section-head h1,
+            .gi-section-head h1 {
+                font-size: clamp(28px, 8vw, 38px) !important;
+                letter-spacing: -1.2px !important;
+            }
+
+            .gi-specs-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .gi-stage-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .gi-stage-cta {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .gi-auto-hint {
+                justify-content: center;
+            }
+
+            .gi-stage-media {
+                aspect-ratio: 16 / 10;
+            }
+        }
+</style>
+
+<main><section class="gi-section gi-industries gi-industries-root" id="industries" aria-labelledby="industries-title">
+        <div class="gi-wrap">
+            <!-- Header -->
+            <div class="gi-section-head gi-reveal is-visible">
+                <span class="gi-eyebrow"><span class="gi-eyebrow-dot" aria-hidden="true"></span>Industries we serve</span>
+                <h1 id="industries-title">Talent for the work <span class="gi-accent">that moves India.</span></h1>
+                <p>Industry context matters. Our specialized teams connect high-growth enterprises to vetted talent with domain-specific skills and verified experience.</p>
+            </div>
+
+            <!-- Structured Sector Navigation Bar (8 Industries visible & interactive) -->
+            <div class="gi-industry-nav" id="industry-nav" role="tablist" aria-label="Select an industry to explore">
+                <!-- Dynamically populated via JS -->
+            </div>
+
+            <!-- Grand Central Showcase Stage -->
+            <div class="gi-showcase-stage" id="showcase-stage">
+                <div class="gi-stage-grid">
+                    <!-- Left: Large High-Definition Image -->
+                    <div class="gi-stage-media">
+                        <img src="" alt="" class="gi-stage-img" id="stage-img" referrerpolicy="no-referrer">
+                        <div class="gi-stage-overlay" aria-hidden="true"></div>
+                        <div class="gi-stage-badge" id="stage-badge">
+                            <i class="fa-solid fa-building-columns" id="stage-icon"></i>
+                            <span id="stage-badge-text">Sector Showcase</span>
+                        </div>
+                        <div class="gi-stage-counter">
+                            <span id="stage-cur">01</span><span class="gi-counter-sep">/</span><span id="stage-tot">08</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Structured Industry Details -->
+                    <div class="gi-stage-content" id="stage-content">
+                        <!-- Top Bar: Indicator & Arrow Navigation -->
+                        <div class="gi-stage-topbar">
+                            <span class="gi-live-indicator"><span class="gi-live-dot" aria-hidden="true"></span> Live Spotlight</span>
+                            <div class="gi-nav-arrows">
+                                <button type="button" class="gi-arrow-btn" id="btn-prev" aria-label="Previous industry">
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </button>
+                                <button type="button" class="gi-arrow-btn" id="btn-next" aria-label="Next industry">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Industry Title -->
+                        <h2 class="gi-stage-title" id="stage-title">Corporate &amp; Enterprise Services</h2>
+
+                        <!-- Structured Tagline Callout Box -->
+                        <div class="gi-tagline-box">
+                            <p class="gi-stage-tagline" id="stage-tagline">Strategic Leadership, Governance &amp; Executive Workforce Solutions</p>
+                        </div>
+
+                        <!-- Industry Description -->
+                        <p class="gi-stage-desc" id="stage-desc">Empowering corporate enterprises with high-caliber executive leadership, regulatory compliance, and cross-functional management talent built for sustainable scale.</p>
+
+                        <!-- Structured 3-Column Highlights Grid -->
+                        <div class="gi-specs-grid">
+                            <div class="gi-spec-card">
+                                <div class="gi-spec-icon"><i class="fa-solid fa-earth-asia"></i></div>
+                                <div class="gi-spec-text">
+                                    <strong>Pan-India</strong>
+                                    <span>Operating Reach</span>
+                                </div>
+                            </div>
+                            <div class="gi-spec-card">
+                                <div class="gi-spec-icon"><i class="fa-solid fa-user-check"></i></div>
+                                <div class="gi-spec-text">
+                                    <strong>Pre-Screened</strong>
+                                    <span>Domain Verified</span>
+                                </div>
+                            </div>
+                            <div class="gi-spec-card">
+                                <div class="gi-spec-icon"><i class="fa-solid fa-bolt"></i></div>
+                                <div class="gi-spec-text">
+                                    <strong>24–72 Hours</strong>
+                                    <span>Mobilisation</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions Row (Pause Button removed as requested) -->
+                        <div class="gi-stage-actions">
+                            <a href="https://growthindia.co/corporate/" target="_blank" rel="noopener noreferrer" class="gi-stage-cta" id="stage-link">
+                                Explore Industry Roles <i class="fa-solid fa-arrow-right"></i>
+                            </a>
+                            <span class="gi-auto-hint"><i class="fa-regular fa-clock"></i> Hover to pause slide</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Continuous Slide Progress Bar -->
+                <div class="gi-stage-progress-track">
+                    <div class="gi-stage-progress-fill" id="stage-progress"></div>
+                </div>
+            </div>
+        </div>
+    </section></main>
+
+    <script>
+        (() => {
+            // 8 Core Industries with verified high-definition imagery & reliable fallbacks
+            const industries = [
+                {
+                    id: "corporate",
+                    shortName: "Corporate",
+                    name: "Corporate & Enterprise Services",
+                    tagline: "Strategic Leadership, Governance & Executive Workforce Solutions",
+                    desc: "Empowering corporate enterprises with high-caliber executive leadership, regulatory compliance, and cross-functional management talent built for sustainable scale.",
+                    largeImage: "https://images.pexels.com/photos/7414050/pexels-photo-7414050.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
+                    fallbackImage: "https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=1024&q=80",
+                    link: "https://growthindia.co/corporate/",
+                    badge: "Corporate & Enterprise",
+                    icon: "fa-solid fa-building-columns"
+                },
+                {
+                    id: "hospitality",
+                    shortName: "Hospitality",
+                    name: "Hospitality & Guest Services",
+                    tagline: "Elevating Guest Experience, Operational Rigor & Brand Loyalty",
+                    desc: "Connecting premier hotels, luxury resorts, and event management leaders with high-touch professionals who deliver exceptional service and operational excellence.",
+                    largeImage: "https://growthindia.co/wp-content/uploads/2025/11/Hospitality-1024x683.webp",
+                    fallbackImage: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1024&q=80",
+                    link: "https://growthindia.co/hospitality/",
+                    badge: "Hospitality & Tourism",
+                    icon: "fa-solid fa-bell-concierge"
+                },
+                {
+                    id: "healthcare",
+                    shortName: "Healthcare",
+                    name: "Healthcare & Medical Services",
+                    tagline: "Elevating Clinical Healthcare Excellence & Therapeutic Precision",
+                    desc: "Providing hospitals, diagnostic networks, and healthtech innovators with verified medical personnel, clinical specialists, and hospital administration talent.",
+                    largeImage: "https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1024&q=80",
+                    fallbackImage: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1024&q=80",
+                    link: "https://growthindia.co/healthcare/",
+                    badge: "Healthcare & Clinical",
+                    icon: "fa-solid fa-heart-pulse"
+                },
+                {
+                    id: "it",
+                    shortName: "IT & Tech",
+                    name: "IT & Software Engineering",
+                    tagline: "Empowering Digital Transformation & Scalable Cloud Architecture",
+                    desc: "Connecting technology leaders with top-tier software engineers, cybersecurity specialists, and DevOps architects building resilient digital foundations.",
+                    largeImage: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1024&q=80",
+                    fallbackImage: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1024&q=80",
+                    link: "https://growthindia.co/it/",
+                    badge: "Technology & Software",
+                    icon: "fa-solid fa-laptop-code"
+                },
+                {
+                    id: "fmcg",
+                    shortName: "FMCG",
+                    name: "FMCG & Consumer Goods",
+                    tagline: "Accelerating Retail Velocity, Brand Growth & Consumer Demand",
+                    desc: "Powering high-velocity food, beverage, personal care, and retail distribution with agile sales, trade marketing, and inventory operations professionals.",
+                    largeImage: "https://growthindia.co/wp-content/uploads/2025/11/Fmcg-1024x682.webp",
+                    fallbackImage: "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1024&q=80",
+                    link: "https://growthindia.co/fmcg/",
+                    badge: "Retail & Consumer Goods",
+                    icon: "fa-solid fa-basket-shopping"
+                },
+                {
+                    id: "lifesciences",
+                    shortName: "Life Sciences",
+                    name: "Life Sciences & Biotechnology",
+                    tagline: "Advancing Pharmaceutical R&D, Clinical Trials & Quality Assurance",
+                    desc: "Supplying biopharma, clinical research, and medical device organizations with regulatory, lab, and research specialists operating under strict GMP and FDA standards.",
+                    largeImage: "https://growthindia.co/wp-content/uploads/2025/11/Life-Sciences-1024x683.webp",
+                    fallbackImage: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=1024&q=80",
+                    link: "https://growthindia.co/life-sciences/",
+                    badge: "Biotech & Life Sciences",
+                    icon: "fa-solid fa-flask-vial"
+                },
+                {
+                    id: "legal",
+                    shortName: "Legal",
+                    name: "Legal & Corporate Governance",
+                    tagline: "Fortifying Legal Integrity, Regulatory Compliance & Risk Mitigation",
+                    desc: "Supplying corporate legal departments and law firms with meticulous counsel, contract managers, and compliance officers safeguarding business integrity.",
+                    largeImage: "https://growthindia.co/wp-content/uploads/2025/11/Legal-01-1024x682.webp",
+                    fallbackImage: "https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1024&q=80",
+                    link: "https://growthindia.co/legal/",
+                    badge: "Legal & Regulatory",
+                    icon: "fa-solid fa-scale-balanced"
+                },
+                {
+                    id: "logistics",
+                    shortName: "Logistics",
+                    name: "Logistics & Supply Chain",
+                    tagline: "Optimizing Global Supply Chain Velocity, Fleet & Warehousing",
+                    desc: "Strengthening freight operations, inventory warehousing, multi-modal transportation, and last-mile dispatch networks with dependable operational leaders.",
+                    largeImage: "https://growthindia.co/wp-content/uploads/2025/11/logicstics-1024x683.webp",
+                    fallbackImage: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1024&q=80",
+                    link: "https://growthindia.co/logistics/",
+                    badge: "Logistics & Supply Chain",
+                    icon: "fa-solid fa-truck-fast"
+                }
+            ];
+
+            const total = industries.length;
+            let currentIndex = 0;
+            let isPaused = false;
+            let timerStartTime = 0;
+            let timerRequestId = null;
+            const SLIDE_DURATION = 4000; // 4 seconds per slide for comfortable reading
+
+            // DOM Elements
+            const stageImg = document.getElementById("stage-img");
+            const stageBadgeText = document.getElementById("stage-badge-text");
+            const stageIcon = document.getElementById("stage-icon");
+            const stageCur = document.getElementById("stage-cur");
+            const stageTot = document.getElementById("stage-tot");
+            const stageTitle = document.getElementById("stage-title");
+            const stageTagline = document.getElementById("stage-tagline");
+            const stageDesc = document.getElementById("stage-desc");
+            const stageLink = document.getElementById("stage-link");
+            const stageProgress = document.getElementById("stage-progress");
+            const stageContent = document.getElementById("stage-content");
+            const showcaseStage = document.getElementById("showcase-stage");
+            const industryNav = document.getElementById("industry-nav");
+            const btnPrev = document.getElementById("btn-prev");
+            const btnNext = document.getElementById("btn-next");
+
+            // Safe image loader
+            const loadImage = (imgEl, src, fallback, alt) => {
+                imgEl.alt = alt || "";
+                imgEl.onerror = function() {
+                    if (fallback && this.src !== fallback) {
+                        this.src = fallback;
+                    }
+                };
+                imgEl.src = src || fallback;
+            };
+
+            // Build Navigation Tabs
+            industries.forEach((item, idx) => {
+                const tab = document.createElement("button");
+                tab.type = "button";
+                tab.className = `gi-nav-tab ${idx === 0 ? "is-active" : ""}`;
+                tab.innerHTML = `<i class="${item.icon}" aria-hidden="true"></i> <span>${item.shortName}</span>`;
+                tab.setAttribute("aria-label", `Switch to ${item.name}`);
+                tab.addEventListener("click", () => goToIndex(idx));
+                industryNav.appendChild(tab);
+            });
+
+            const updateNavTabs = (activeIdx) => {
+                const tabs = industryNav.querySelectorAll(".gi-nav-tab");
+                tabs.forEach((tab, i) => {
+                    tab.classList.toggle("is-active", i === activeIdx);
+                });
+            };
+
+            // Render Current Slide
+            const renderSlide = (index) => {
+                const cur = industries[index];
+
+                // Load High-Definition Large Image
+                loadImage(stageImg, cur.largeImage, cur.fallbackImage, cur.name);
+                stageBadgeText.textContent = cur.badge;
+                stageIcon.className = cur.icon;
+                stageCur.textContent = String(index + 1).padStart(2, "0");
+                stageTot.textContent = String(total).padStart(2, "0");
+                stageTitle.textContent = cur.name;
+                stageTagline.textContent = cur.tagline;
+                stageDesc.textContent = cur.desc;
+                stageLink.href = cur.link;
+
+                // Subtle smooth entry animation
+                stageContent.classList.remove("anim-slide-enter");
+                void stageContent.offsetWidth; // trigger reflow
+                stageContent.classList.add("anim-slide-enter");
+
+                updateNavTabs(index);
+                resetProgress();
+            };
+
+            const goToIndex = (newIdx) => {
+                currentIndex = (newIdx + total) % total;
+                renderSlide(currentIndex);
+            };
+
+            const nextSlide = () => {
+                goToIndex(currentIndex + 1);
+            };
+
+            const prevSlide = () => {
+                goToIndex(currentIndex - 1);
+            };
+
+            // Timer Loop for Auto-Slide
+            const startProgress = () => {
+                timerStartTime = performance.now();
+
+                const tick = (currentTime) => {
+                    if (!isPaused) {
+                        const elapsed = currentTime - timerStartTime;
+                        const progress = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
+                        if (stageProgress) {
+                            stageProgress.style.width = `${progress}%`;
+                        }
+
+                        if (elapsed >= SLIDE_DURATION) {
+                            nextSlide();
+                            return;
+                        }
+                    } else {
+                        timerStartTime = currentTime - (parseFloat(stageProgress.style.width || "0") / 100) * SLIDE_DURATION;
+                    }
+                    timerRequestId = requestAnimationFrame(tick);
+                };
+
+                cancelAnimationFrame(timerRequestId);
+                timerRequestId = requestAnimationFrame(tick);
+            };
+
+            const resetProgress = () => {
+                if (stageProgress) {
+                    stageProgress.style.width = "0%";
+                }
+                startProgress();
+            };
+
+            // Event Listeners
+            btnPrev.addEventListener("click", prevSlide);
+            btnNext.addEventListener("click", nextSlide);
+
+            // Pause on hover over showcase stage so user can read comfortably
+            showcaseStage.addEventListener("mouseenter", () => { isPaused = true; });
+            showcaseStage.addEventListener("mouseleave", () => { isPaused = false; });
+
+            // Keyboard navigation (Left / Right arrow keys)
+            window.addEventListener("keydown", (e) => {
+                if (e.key === "ArrowLeft") prevSlide();
+                if (e.key === "ArrowRight") nextSlide();
+            });
+
+            // Touch swipe support on mobile
+            let touchStartX = 0;
+            showcaseStage.addEventListener("touchstart", (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            showcaseStage.addEventListener("touchend", (e) => {
+                const diffX = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diffX) > 40) {
+                    if (diffX < 0) nextSlide();
+                    else prevSlide();
+                }
+            }, { passive: true });
+
+            // Initialize
+            renderSlide(currentIndex);
+        })();
+    </script>

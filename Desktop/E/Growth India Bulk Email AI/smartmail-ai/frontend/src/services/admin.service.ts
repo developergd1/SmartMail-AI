@@ -6,17 +6,23 @@ export function listPlatformUsers(): Promise<AdminUserRecord[]> {
 }
 
 export function getPlatformUser(userId: string): Promise<AdminUserRecord> {
-  return apiRequest<AdminUserRecord>(`/admin/users/${userId}`, {
-    method: "GET",
-  });
+  return apiRequest<AdminUserRecord>(
+    `/admin/users/${encodeURIComponent(userId)}`,
+    {
+      method: "GET",
+    }
+  );
 }
 
 export function updatePlatformUserStatus(
   userId: string,
   status: AccountStatus
 ): Promise<AdminUserRecord> {
-  return apiRequest<AdminUserRecord>(`/admin/users/${userId}/status`, {
-    method: "PATCH",
-    body: JSON.stringify({ status }),
-  });
+  return apiRequest<AdminUserRecord>(
+    `/admin/users/${encodeURIComponent(userId)}/status`,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ status }),
+    }
+  );
 }

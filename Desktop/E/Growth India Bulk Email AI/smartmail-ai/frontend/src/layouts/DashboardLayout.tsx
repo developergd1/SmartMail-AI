@@ -66,7 +66,11 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const pageTitle = ROUTE_TITLES[location.pathname] ?? "Workspace";
+  const normalizedPath =
+    location.pathname.length > 1
+      ? location.pathname.replace(/\/+$/, "") || "/"
+      : location.pathname;
+  const pageTitle = ROUTE_TITLES[normalizedPath] ?? "Workspace";
 
   const visibleNavItems = WORKSPACE_NAV_ITEMS.filter(
     (item) => !item.superAdminOnly || isSuperAdmin

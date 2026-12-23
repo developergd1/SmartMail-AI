@@ -1,0 +1,672 @@
+<style>
+/* ========================================================
+           GROWTH INDIA WHO WE ARE & TRUSTED BRANDS
+           100% SELF-CONTAINED FOR WORDPRESS & ELEMENTOR
+           ======================================================== */
+
+        .gi-about-section-root,
+        .gi-home.gi-home--about-page,
+        .gi-home--about-page {
+            --gi-green: #07866d;
+            --gi-green-dark: #056b59;
+            --gi-green-soft: #e8f6f1;
+            --gi-navy: #102441;
+            --gi-ink: #21364b;
+            --gi-muted: #647789;
+            --gi-gold: #efc766;
+            --gi-paper: #f5faf8;
+            --gi-line: #dcebe5;
+            --gi-shadow: 0 18px 55px rgba(17, 53, 65, .09);
+        }
+
+        /* Scoped Resets */
+        .gi-about-section-root,
+        .gi-about-section-root * {
+            box-sizing: border-box !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gi-about-section-root a {
+            text-decoration: none !important;
+            color: inherit;
+        }
+
+        /* Root Container */
+        .gi-about-section-root {
+            position: relative !important;
+            width: 100% !important;
+            font-family: "Inter", "Plus Jakarta Sans", Arial, sans-serif !important;
+            color: #102441 !important;
+            background: #ffffff !important;
+            line-height: 1.65 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: visible !important;
+        }
+
+        /* Wrap Container */
+        .gi-about-section-root .gi-wrap {
+            width: min(1200px, calc(100% - 48px)) !important;
+            margin-inline: auto !important;
+        }
+
+        /* ========================================================
+           SECTION 2: WHO WE ARE
+           ======================================================== */
+        .gi-about-section-root .gi-section--about {
+            width: 100% !important;
+            position: relative !important;
+            padding: clamp(64px, 7vw, 104px) 0 !important;
+            background: #ffffff !important;
+        }
+
+        .gi-about-section-root .gi-about-grid {
+            --about-gutter: clamp(28px, 6vw, 96px);
+            width: 100% !important;
+            max-width: none !important;
+            margin-inline: 0 !important;
+            padding-inline: var(--about-gutter) !important;
+            display: grid !important;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr) !important;
+            gap: clamp(44px, 5vw, 80px) !important;
+            align-items: center !important;
+        }
+
+        .gi-about-section-root .gi-about-copy {
+            max-width: 680px !important;
+        }
+
+        .gi-about-section-root .gi-eyebrow {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            padding: 8px 18px !important;
+            border: 1px solid #b8e3d6 !important;
+            border-radius: 999px !important;
+            color: #07866d !important;
+            background: #edf9f5 !important;
+            font-size: 12px !important;
+            font-weight: 800 !important;
+            letter-spacing: .9px !important;
+            text-transform: uppercase !important;
+            animation: giBadgePop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both !important;
+        }
+
+        .gi-about-section-root .gi-about-copy h1 {
+            max-width: 680px !important;
+            margin: 20px 0 24px !important;
+            color: #102441 !important;
+            font-family: "Inter", "Plus Jakarta Sans", Arial, sans-serif !important;
+            font-size: clamp(38px, 4vw, 64px) !important;
+            font-weight: 800 !important;
+            line-height: 1.08 !important;
+            letter-spacing: -.045em !important;
+            animation: giFadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both !important;
+        }
+
+        .gi-about-section-root .gi-about-title-intro {
+            display: block !important;
+            margin-bottom: 6px !important;
+            color: #102441 !important;
+            font-size: .58em !important;
+            line-height: 1.15 !important;
+            letter-spacing: -.035em !important;
+        }
+
+        .gi-about-section-root .gi-about-title-name {
+            display: block !important;
+            color: #07866d !important;
+        }
+
+        .gi-about-section-root .gi-about-copy > p {
+            max-width: 650px !important;
+            margin: 0 0 20px !important;
+            color: #53697c !important;
+            font-size: clamp(16px, 1.05vw, 18px) !important;
+            font-weight: 400 !important;
+            line-height: 1.72 !important;
+            text-align: justify !important;
+            text-align-last: left !important;
+            animation: giFadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both !important;
+        }
+
+        .gi-about-section-root .gi-about-points {
+            display: grid !important;
+            grid-template-columns: 1fr 1fr !important;
+            gap: 22px 24px !important;
+            margin: 30px 0 32px !important;
+        }
+
+        .gi-about-section-root .gi-about-point {
+            display: flex !important;
+            align-items: flex-start !important;
+            gap: 14px !important;
+        }
+
+        .gi-about-section-root .gi-about-point:nth-child(1) {
+            animation: giCardPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.38s both !important;
+        }
+        .gi-about-section-root .gi-about-point:nth-child(2) {
+            animation: giCardPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.46s both !important;
+        }
+        .gi-about-section-root .gi-about-point:nth-child(3) {
+            animation: giCardPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.54s both !important;
+        }
+        .gi-about-section-root .gi-about-point:nth-child(4) {
+            animation: giCardPop 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.62s both !important;
+        }
+
+        .gi-about-section-root .gi-about-point i {
+            width: 44px !important;
+            height: 44px !important;
+            flex: 0 0 44px !important;
+            border-radius: 14px !important;
+            display: grid !important;
+            place-items: center !important;
+            background: #e8f6f1 !important;
+            color: #07866d !important;
+            font-size: 17px !important;
+            animation: giIconPulse 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s both !important;
+        }
+
+        .gi-about-section-root .gi-about-point strong {
+            display: block !important;
+            margin: 1px 0 4px !important;
+            color: #102441 !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            line-height: 1.4 !important;
+        }
+
+        .gi-about-section-root .gi-about-point span {
+            display: block !important;
+            color: #5d7183 !important;
+            font-size: 13px !important;
+            line-height: 1.55 !important;
+        }
+
+        .gi-about-section-root .gi-link {
+            min-height: 48px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 11px !important;
+            color: #07866d !important;
+            font-size: 15px !important;
+            font-weight: 700 !important;
+            transition: color .2s ease, gap .2s ease !important;
+            animation: giFadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.7s both !important;
+        }
+
+        .gi-about-section-root .gi-link:hover,
+        .gi-about-section-root .gi-link:focus-visible {
+            gap: 14px !important;
+            color: #056b59 !important;
+        }
+
+        /* Visual Slideshow */
+        .gi-about-section-root .gi-about-visual {
+            position: relative !important;
+            min-height: clamp(440px, 38vw, 560px) !important;
+            height: clamp(440px, 38vw, 560px) !important;
+            border: 0 !important;
+            border-radius: 28px !important;
+            background: linear-gradient(145deg, #e8f6f1, #dceee8) !important;
+            overflow: hidden !important;
+            box-shadow: 0 20px 48px rgba(7, 134, 109, 0.12) !important;
+            animation: giVisualEntrance 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.25s both !important;
+        }
+
+        .gi-about-section-root .gi-about-slideshow {
+            position: absolute !important;
+            inset: 0 !important;
+            overflow: hidden !important;
+            border-radius: inherit !important;
+        }
+
+        .gi-about-section-root .gi-about-slideshow__image {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            max-height: none !important;
+            object-fit: contain !important;
+            object-position: center !important;
+            filter: none !important;
+            opacity: 0 !important;
+            transition: opacity .7s ease !important;
+            display: block !important;
+        }
+
+        .gi-about-section-root .gi-about-slideshow__image.is-active {
+            opacity: 1 !important;
+        }
+
+        /* ========================================================
+           STARTING ANIMATION KEYFRAMES
+           ======================================================== */
+        @keyframes giBadgePop {
+            0% { opacity: 0; transform: translateY(-16px) scale(0.92); }
+            70% { transform: translateY(2px) scale(1.02); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes giFadeSlideUp {
+            0% { opacity: 0; transform: translateY(26px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes giCardPop {
+            0% { opacity: 0; transform: translateY(20px) scale(0.96); }
+            65% { transform: translateY(-2px) scale(1.02); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes giIconPulse {
+            0% { transform: scale(0.65) rotate(-10deg); opacity: 0; }
+            60% { transform: scale(1.15) rotate(4deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes giVisualEntrance {
+            0% { opacity: 0; transform: translateY(32px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ========================================================
+           SECTION 3: BRANDS MARQUEE (100% FULL-WIDTH EDGE-TO-EDGE)
+           ======================================================== */
+        .gi-about-section-root .gi-brands {
+            position: relative !important;
+            width: 100vw !important;
+            max-width: 100vw !important;
+            left: 50% !important;
+            right: 50% !important;
+            margin-left: -50vw !important;
+            margin-right: -50vw !important;
+            padding: 68px 0 74px !important;
+            overflow: hidden !important;
+            border-top: 1px solid #edf3f0 !important;
+            border-bottom: 1px solid #edf3f0 !important;
+            background: #fbfdfc !important;
+        }
+
+        .gi-about-section-root .gi-brands__heading {
+            margin: 0 0 32px !important;
+            color: #102441 !important;
+            text-align: center !important;
+            font-size: clamp(22px, 2.5vw, 28px) !important;
+            font-weight: 800 !important;
+            letter-spacing: -.7px !important;
+            animation: giFadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both !important;
+        }
+
+        /* 100% Full-Width Marquee Track */
+        .gi-about-section-root .gi-brand-wall--marquee {
+            display: block !important;
+            width: 100vw !important;
+            max-width: 100vw !important;
+            overflow: hidden !important;
+            margin: 0 !important;
+            padding: 6px 0 !important;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 64px, #000 calc(100% - 64px), transparent 100%) !important;
+            mask-image: linear-gradient(90deg, transparent 0%, #000 64px, #000 calc(100% - 64px), transparent 100%) !important;
+            animation: giFadeSlideUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both !important;
+        }
+
+        .gi-about-section-root .gi-brand-track {
+            display: flex !important;
+            width: max-content !important;
+            animation: gi-brand-marquee 42s linear infinite !important;
+        }
+
+        .gi-about-section-root .gi-brand-wall--marquee:hover .gi-brand-track {
+            animation-play-state: paused !important;
+        }
+
+        .gi-about-section-root .gi-brand-group {
+            display: flex !important;
+            flex: 0 0 auto !important;
+            gap: 20px !important;
+            padding-right: 20px !important;
+            align-items: center !important;
+        }
+
+        /* Clean, Perfectly Centered Brand Cards (Zero Cutting) */
+        .gi-about-section-root .gi-brand-tile {
+            width: clamp(200px, 18vw, 240px) !important;
+            height: 96px !important;
+            min-height: 96px !important;
+            max-height: 96px !important;
+            flex: 0 0 auto !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            padding: 16px 24px !important;
+            border: 1px solid #edf2ef !important;
+            border-radius: 18px !important;
+            background: #ffffff !important;
+            box-shadow: 0 6px 20px rgba(17, 53, 65, .04) !important;
+            overflow: hidden !important;
+            transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease !important;
+        }
+
+        .gi-about-section-root .gi-brand-tile:hover {
+            border-color: #07866d !important;
+            box-shadow: 0 12px 28px rgba(7, 134, 109, .12) !important;
+            transform: translateY(-4px) !important;
+        }
+
+        /* Crisp, Non-Cropped Logo Image */
+        .gi-about-section-root .gi-brand-tile img {
+            width: auto !important;
+            height: auto !important;
+            max-width: 100% !important;
+            max-height: 48px !important;
+            object-fit: contain !important;
+            object-position: center !important;
+            margin: auto !important;
+            display: block !important;
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.04)) !important;
+            transition: transform .22s ease !important;
+        }
+
+        .gi-about-section-root .gi-brand-tile:hover img {
+            transform: scale(1.08) !important;
+        }
+
+        @keyframes gi-brand-marquee {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* ========================================================
+           RESPONSIVE BREAKPOINTS
+           ======================================================== */
+        @media (max-width: 1024px) {
+            .gi-about-section-root .gi-about-grid {
+                gap: 42px !important;
+            }
+
+            .gi-about-section-root .gi-about-copy h1 {
+                font-size: clamp(36px, 4.8vw, 54px) !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .gi-about-section-root .gi-about-grid {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 38px !important;
+            }
+
+            .gi-about-section-root .gi-about-grid .gi-about-visual {
+                grid-row: 1 !important;
+                min-height: clamp(380px, 58vw, 500px) !important;
+                height: clamp(380px, 58vw, 500px) !important;
+            }
+
+            .gi-about-section-root .gi-about-copy {
+                max-width: 720px !important;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .gi-about-section-root .gi-section--about {
+                padding: 48px 0 56px !important;
+            }
+
+            .gi-about-section-root .gi-about-grid {
+                width: 100% !important;
+                padding-inline: 20px !important;
+                gap: 32px !important;
+            }
+
+            .gi-about-section-root .gi-about-copy h1 {
+                margin: 18px 0 20px !important;
+                font-size: clamp(32px, 8.5vw, 46px) !important;
+            }
+
+            .gi-about-section-root .gi-about-copy > p {
+                margin-bottom: 18px !important;
+                font-size: 15px !important;
+                line-height: 1.7 !important;
+            }
+
+            .gi-about-section-root .gi-about-points {
+                gap: 18px 12px !important;
+                margin: 24px 0 26px !important;
+            }
+
+            .gi-about-section-root .gi-about-point {
+                gap: 11px !important;
+            }
+
+            .gi-about-section-root .gi-about-point i {
+                width: 38px !important;
+                height: 38px !important;
+                flex-basis: 38px !important;
+                font-size: 15px !important;
+            }
+
+            .gi-about-section-root .gi-about-point strong {
+                font-size: 14px !important;
+            }
+
+            .gi-about-section-root .gi-about-point span {
+                font-size: 12px !important;
+            }
+
+            .gi-about-section-root .gi-about-visual {
+                min-height: clamp(300px, 80vw, 400px) !important;
+                height: clamp(300px, 80vw, 400px) !important;
+                border-radius: 20px !important;
+            }
+
+            .gi-about-section-root .gi-brands {
+                padding: 50px 0 56px !important;
+            }
+
+            .gi-about-section-root .gi-brand-tile {
+                width: 190px !important;
+                height: 86px !important;
+                min-height: 86px !important;
+                padding: 12px 18px !important;
+            }
+
+            .gi-about-section-root .gi-brand-tile img {
+                max-height: 40px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gi-about-section-root .gi-about-points {
+                grid-template-columns: minmax(0, 1fr) !important;
+                gap: 14px !important;
+            }
+
+            .gi-about-section-root .gi-about-visual {
+                min-height: 290px !important;
+                height: 290px !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gi-about-section-root *,
+            .gi-about-section-root .gi-eyebrow,
+            .gi-about-section-root .gi-about-copy h1,
+            .gi-about-section-root .gi-about-copy > p,
+            .gi-about-section-root .gi-about-point,
+            .gi-about-section-root .gi-about-visual,
+            .gi-about-section-root .gi-brands__heading {
+                animation: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+
+            .gi-about-section-root .gi-brand-wall--marquee {
+                overflow-x: auto !important;
+            }
+
+            .gi-about-section-root .gi-brand-track {
+                animation: none !important;
+            }
+
+            .gi-about-section-root .gi-brand-group[aria-hidden="true"] {
+                display: none !important;
+            }
+        }
+</style>
+
+<div class="gi-about-section-root gi-home gi-home--about-page">
+      <!-- Section 2: Who We Are -->
+      <section class="gi-section gi-section--about" id="about" aria-labelledby="about-title">
+        <div class="gi-wrap gi-about-grid">
+            <div class="gi-about-copy">
+                <span class="gi-eyebrow"><i class="fa-solid fa-sparkles" aria-hidden="true"></i> Who we are</span>
+                <h1 id="about-title" aria-label="We are Growth India"><span class="gi-about-title-intro">We are</span><span class="gi-about-title-name">Growth India</span></h1>
+                <p>Growth India is a Delhi-based manpower consulting firm providing recruitment, payroll, facility and security staffing services to companies across 48+ cities in India. We help businesses deploy verified talent quickly while maintaining compliance, operational efficiency and workforce quality.</p>
+                <div class="gi-about-points">
+                    <div class="gi-about-point"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><div><strong>Quality-led hiring</strong><span>Focused screening for the right fit</span></div></div>
+                    <div class="gi-about-point"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i><div><strong>Pan-India reach</strong><span>Talent access across 48+ cities</span></div></div>
+                    <div class="gi-about-point"><i class="fa-solid fa-people-group" aria-hidden="true"></i><div><strong>People-first support</strong><span>Clear guidance at each step</span></div></div>
+                    <div class="gi-about-point"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i><div><strong>Workforce expertise</strong><span>Recruitment and operations together</span></div></div>
+                </div>
+                <a class="gi-link" href="https://growthindia.co/about-us/">Discover our story <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="gi-about-visual">
+                <div class="gi-about-slideshow" data-about-slideshow aria-label="Growth India team and client meetings" aria-roledescription="carousel">
+                    <img class="gi-about-slideshow__image is-active" src="https://growthindia.co/wp-content/uploads/2026/12/Pasted-image.png" alt="Growth India consultant discussing a business plan with a client" loading="eager" fetchpriority="high">
+                    <img class="gi-about-slideshow__image" src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-028.webp" alt="Growth India team member meeting with clients in the office" loading="eager" aria-hidden="true">
+                </div>
+            </div>
+        </div>
+      </section>
+
+      <!-- Section 3: Brands Marquee (100% Full-Width Edge-to-Edge) -->
+      <section class="gi-brands gi-brands--marquee" id="trusted-brands" aria-labelledby="brands-title">
+        <div class="gi-wrap">
+            <h2 class="gi-brands__heading" id="brands-title">Trusted by 15+ Leading Brands Across India</h2>
+        </div>
+        <div class="gi-brand-wall gi-brand-wall--marquee" aria-label="Selected Growth India partners">
+            <div class="gi-brand-track">
+                <div class="gi-brand-group" role="list" aria-label="Partner logos">
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_39_logo-swiggy.webp" alt="Swiggy" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_45_logo-5.png" alt="Delhivery" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_44_logo-4.png" alt="Blue Dart" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_43_logo-3.png" alt="Blinkit" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_42_logo-2.png" alt="BigBasket" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_41_logo-1.png" alt="Bajaj" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_40_logo-12.png" alt="Partner 12" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_39_logo-11.png" alt="Partner 11" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_37_logo-9.png" alt="Partner 9" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_36_logo-8.png" alt="Partner 8" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_35_logo-7.png" alt="Partner 7" loading="lazy">
+                    </div>
+                </div>
+                <div class="gi-brand-group" aria-hidden="true">
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_39_logo-swiggy.webp" alt="Swiggy" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_45_logo-5.png" alt="Delhivery" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_44_logo-4.png" alt="Blue Dart" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_43_logo-3.png" alt="Blinkit" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_42_logo-2.png" alt="BigBasket" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_41_logo-1.png" alt="Bajaj" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_40_logo-12.png" alt="Partner 12" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_39_logo-11.png" alt="Partner 11" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_37_logo-9.png" alt="Partner 9" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_36_logo-8.png" alt="Partner 8" loading="lazy">
+                    </div>
+                    <div class="gi-brand-tile" role="listitem">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/11/imgi_35_logo-7.png" alt="Partner 7" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+        (function() {
+            // Visual Slideshow logic
+            var slideshow = document.querySelector("[data-about-slideshow]");
+            if (!slideshow) return;
+
+            var slides = Array.prototype.slice.call(slideshow.querySelectorAll(".gi-about-slideshow__image"));
+            var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+            var currentIndex = 0;
+            var timer;
+
+            function renderSlide(index) {
+                currentIndex = (index + slides.length) % slides.length;
+                slides.forEach(function(slide, slideIndex) {
+                    var active = slideIndex === currentIndex;
+                    slide.classList.toggle("is-active", active);
+                    slide.setAttribute("aria-hidden", String(!active));
+                });
+            }
+
+            function stopTimer() {
+                if (timer) {
+                    window.clearInterval(timer);
+                    timer = undefined;
+                }
+            }
+
+            function startTimer() {
+                stopTimer();
+                if (!reduceMotion.matches) {
+                    timer = window.setInterval(function() {
+                        renderSlide(currentIndex + 1);
+                    }, 5000);
+                }
+            }
+
+            slideshow.addEventListener("mouseenter", stopTimer);
+            slideshow.addEventListener("mouseleave", startTimer);
+            if (reduceMotion.addEventListener) {
+                reduceMotion.addEventListener("change", startTimer);
+            }
+
+            renderSlide(0);
+            startTimer();
+        })();
+    </script>

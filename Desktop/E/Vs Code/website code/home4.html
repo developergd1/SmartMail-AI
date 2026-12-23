@@ -1,0 +1,540 @@
+<style>
+/* ========================================================
+           GROWTH INDIA SERVICES ORBIT
+           SELF-CONTAINED FOR WORDPRESS & ELEMENTOR
+           ======================================================== */
+        .gi-services-root,
+        .gi-home.gi-home--services-page,
+        .gi-home--services-page {
+            --gi-green: #07866d;
+            --gi-green-dark: #056b59;
+            --gi-green-soft: #e8f6f1;
+            --gi-navy: #102441;
+            --gi-ink: #21364b;
+            --gi-muted: #536579;
+            --gi-line: #d5e9e2;
+        }
+
+        .gi-services-root,
+        .gi-services-root * {
+            box-sizing: border-box !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gi-services-root a {
+            text-decoration: none !important;
+            color: inherit;
+        }
+
+        .gi-services-root {
+            position: relative !important;
+            width: 100vw !important;
+            max-width: 100vw !important;
+            left: 50% !important;
+            right: 50% !important;
+            margin-left: -50vw !important;
+            margin-right: -50vw !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            padding: 78px 0 88px !important;
+            overflow-x: clip !important;
+            overflow-y: visible !important;
+            background-color: #f7faf8 !important;
+            background: linear-gradient(180deg, #fbfdfc 0%, #f6faf8 50%, #f9fbf9 100%) !important;
+            font-family: "Plus Jakarta Sans", Arial, sans-serif !important;
+            color: #102441 !important;
+            line-height: 1.65 !important;
+        }
+
+        .gi-services-root .gi-wrap {
+            width: min(1280px, calc(100% - 48px)) !important;
+            margin-inline: auto !important;
+        }
+
+        .gi-services-root .gi-section-head {
+            max-width: 820px !important;
+            margin: 0 auto 16px !important;
+            text-align: center !important;
+        }
+
+        .gi-services-root .gi-section-head h1 {
+            margin: 0 0 10px !important;
+            color: #102441 !important;
+            font-size: clamp(38px, 5vw, 60px) !important;
+            font-weight: 800 !important;
+            line-height: 1.08 !important;
+            letter-spacing: -2px !important;
+        }
+
+        .gi-services-root .gi-accent {
+            color: #07866d !important;
+        }
+
+        .gi-services-root .gi-section-head p {
+            max-width: 760px !important;
+            margin-inline: auto !important;
+            color: #536579 !important;
+            font-size: clamp(15px, 1.3vw, 17px) !important;
+            line-height: 1.65 !important;
+        }
+
+        .gi-services-root .gi-service-layout {
+            display: grid !important;
+            grid-template-columns: minmax(0, 1fr) !important;
+            width: 100% !important;
+        }
+
+        /* Orbit Canvas Stage */
+        .gi-services-root .gi-orbit {
+            position: relative !important;
+            left: 50% !important;
+            width: min(calc(100vw - 64px), 1240px) !important;
+            max-width: none !important;
+            margin-inline: 0 !important;
+            aspect-ratio: 1.55 !important;
+            transform: translateX(-50%) !important;
+        }
+
+        .gi-services-root .gi-orbit__lines {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            pointer-events: none !important;
+            z-index: 1 !important;
+        }
+
+        .gi-services-root .gi-orbit__lines line {
+            stroke: #07866d !important;
+            stroke-width: .28 !important;
+            stroke-dasharray: 1 !important;
+            stroke-dashoffset: 1 !important;
+            marker-end: url(#service-arrow) !important;
+            transition: stroke-dashoffset .8s ease !important;
+        }
+
+        .gi-services-root .gi-orbit__lines line.is-visible {
+            stroke-dashoffset: 0 !important;
+        }
+
+        .gi-services-root .gi-orbit__lines marker path {
+            fill: #07866d !important;
+        }
+
+        /* Center Hub */
+        .gi-services-root .gi-orbit__center {
+            position: absolute !important;
+            top: 50% !important;
+            left: 50% !important;
+            width: 204px !important;
+            border: 2px solid #d5e9e2 !important;
+            border-radius: 999px !important;
+            color: #102441 !important;
+            background: #ffffff !important;
+            box-shadow: 0 14px 34px rgba(16, 36, 65, .14) !important;
+            transform: translate(-50%, -50%) !important;
+            opacity: 0;
+            transition: opacity .65s ease !important;
+            z-index: 3 !important;
+            padding: 14px 20px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        .gi-services-root .gi-orbit__center::before {
+            position: absolute !important;
+            inset: -15px !important;
+            border: 1px solid #dcece6 !important;
+            border-radius: 999px !important;
+            content: "" !important;
+            pointer-events: none !important;
+        }
+
+        .gi-services-root .gi-orbit__center.is-visible {
+            opacity: 1 !important;
+        }
+
+        .gi-services-root .gi-orbit__center-logo {
+            display: block !important;
+            width: min(168px, 100%) !important;
+            height: auto !important;
+            max-height: 48px !important;
+            object-fit: contain !important;
+        }
+
+        /* Service Orbit Nodes */
+        .gi-services-root .gi-orbit__nodes {
+            position: absolute !important;
+            inset: 0 !important;
+            pointer-events: none !important;
+            z-index: 2 !important;
+        }
+
+        .gi-services-root .gi-orbit__node {
+            position: absolute !important;
+            pointer-events: auto !important;
+            width: clamp(190px, 15vw, 210px) !important;
+            min-height: 0 !important;
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 8px !important;
+            padding: 10px !important;
+            border: 1px solid #d9e9e3 !important;
+            border-radius: 18px !important;
+            background: #ffffff !important;
+            box-shadow: 0 14px 34px rgba(17, 53, 65, .1) !important;
+            transform: translate(-50%, -50%) !important;
+            opacity: 0;
+            filter: blur(5px);
+            transition: opacity .5s ease, filter .5s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+            text-decoration: none !important;
+        }
+
+        .gi-services-root .gi-orbit__node.is-visible {
+            opacity: 1 !important;
+            filter: blur(0) !important;
+        }
+
+        .gi-services-root .gi-orbit__node:hover {
+            border-color: #07866d !important;
+            box-shadow: 0 16px 38px rgba(7, 134, 109, .18) !important;
+        }
+
+        .gi-services-root .gi-orbit__node-image {
+            display: block !important;
+            width: 100% !important;
+            height: 90px !important;
+            flex: 0 0 90px !important;
+            border-radius: 10px !important;
+            background: #e8f6f1 !important;
+            object-fit: cover !important;
+            object-position: center !important;
+        }
+
+        .gi-services-root .gi-orbit__node strong {
+            min-height: 2.8em !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #102441 !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            line-height: 1.4 !important;
+            text-align: center !important;
+            margin: 0 !important;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1120px) and (min-width: 761px) {
+            .gi-services-root .gi-orbit {
+                left: auto !important;
+                width: 100% !important;
+                aspect-ratio: auto !important;
+                margin-inline: auto !important;
+                transform: none !important;
+            }
+
+            .gi-services-root .gi-orbit__lines,
+            .gi-services-root .gi-orbit__center {
+                display: none !important;
+            }
+
+            .gi-services-root .gi-orbit__nodes {
+                position: relative !important;
+                display: grid !important;
+                grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+                gap: 18px !important;
+            }
+
+            .gi-services-root .gi-orbit__node,
+            .gi-services-root .gi-orbit__node:nth-child(n) {
+                position: static !important;
+                width: auto !important;
+                min-height: 0 !important;
+                transform: none !important;
+                opacity: 1 !important;
+                filter: none !important;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .gi-services-root {
+                padding: 60px 0 68px !important;
+            }
+
+            .gi-services-root .gi-section-head {
+                margin-bottom: 24px !important;
+            }
+
+            .gi-services-root .gi-section-head h1 {
+                font-size: clamp(34px, 9vw, 46px) !important;
+                letter-spacing: -1.5px !important;
+            }
+
+            .gi-services-root .gi-section-head p {
+                max-width: 520px !important;
+                font-size: 15px !important;
+                line-height: 1.6 !important;
+            }
+
+            .gi-services-root .gi-orbit {
+                left: auto !important;
+                width: 100% !important;
+                aspect-ratio: auto !important;
+                margin-inline: auto !important;
+                transform: none !important;
+            }
+
+            .gi-services-root .gi-orbit__lines,
+            .gi-services-root .gi-orbit__center {
+                display: none !important;
+            }
+
+            .gi-services-root .gi-orbit__nodes {
+                position: relative !important;
+                display: grid !important;
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 14px !important;
+            }
+
+            .gi-services-root .gi-orbit__node,
+            .gi-services-root .gi-orbit__node:nth-child(n) {
+                position: static !important;
+                align-items: stretch !important;
+                width: auto !important;
+                gap: 10px !important;
+                padding: 12px !important;
+                transform: none !important;
+                opacity: 1 !important;
+                filter: none !important;
+            }
+
+            .gi-services-root .gi-orbit__node-image {
+                height: 110px !important;
+                flex-basis: 110px !important;
+            }
+
+            .gi-services-root .gi-orbit__node strong {
+                font-size: 13px !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gi-services-root .gi-orbit__nodes {
+                grid-template-columns: 1fr !important;
+                gap: 12px !important;
+            }
+
+            .gi-services-root .gi-orbit__node {
+                flex-direction: row !important;
+                align-items: center !important;
+                gap: 14px !important;
+            }
+
+            .gi-services-root .gi-orbit__node-image {
+                width: 70px !important;
+                height: 70px !important;
+                flex: 0 0 70px !important;
+            }
+
+            .gi-services-root .gi-orbit__node strong {
+                min-height: 0 !important;
+                text-align: left !important;
+            }
+        }
+</style>
+
+<section class="gi-services-root gi-home gi-home--services-page gi-section gi-network-section" id="services" aria-labelledby="services-title">
+        <div class="gi-wrap">
+            <div class="gi-section-head">
+                <h1 id="services-title">Our <span class="gi-accent">Services</span></h1>
+                <p>Explore recruitment, payroll, facility, security, and more—all with one people-first partner.</p>
+            </div>
+            <div class="gi-service-layout">
+                <div class="gi-orbit" data-service-orbit aria-label="Growth India workforce services">
+                    <svg class="gi-orbit__lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <marker id="service-arrow" viewBox="0 0 2 2" refX="1.8" refY="1" markerWidth="1.4" markerHeight="1.4" markerUnits="userSpaceOnUse" orient="auto">
+                                <path d="M 0 0 L 2 1 L 0 2 z"></path>
+                            </marker>
+                        </defs>
+                        <line pathLength="1" data-service-connector></line>
+                        <line pathLength="1" data-service-connector></line>
+                        <line pathLength="1" data-service-connector></line>
+                        <line pathLength="1" data-service-connector></line>
+                        <line pathLength="1" data-service-connector></line>
+                        <line pathLength="1" data-service-connector></line>
+                        <line pathLength="1" data-service-connector></line>
+                        <line pathLength="1" data-service-connector></line>
+                        <line pathLength="1" data-service-connector></line>
+                    </svg>
+                    <div class="gi-orbit__center">
+                        <img class="gi-orbit__center-logo" src="https://growthindia.co/wp-content/uploads/2025/11/grothindia.png" onerror="this.onerror=null; this.src='https://growthindia.co/wp-content/uploads/2025/12/GROWTH_INDIA-png.png';" alt="Growth India logo" width="168" height="48">
+                    </div>
+                    <div class="gi-orbit__nodes">
+                        <a class="gi-orbit__node" href="https://growthindia.co/services-recruitment-services/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/11/Recruitment-services.webp" alt="Recruitment services" loading="lazy">
+                            <strong>Recruitment Services</strong>
+                        </a>
+                        <a class="gi-orbit__node" href="https://growthindia.co/payroll-management/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/11/payroll-management-1.webp" alt="Payroll management" loading="lazy">
+                            <strong>Payroll Management</strong>
+                        </a>
+                        <a class="gi-orbit__node" href="https://growthindia.co/service/facility-management/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/11/facility-management-1.webp" alt="Facility management" loading="lazy">
+                            <strong>Facility Management</strong>
+                        </a>
+                        <a class="gi-orbit__node" href="https://growthindia.co/event-management/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/11/event-management-1.webp" alt="Event management" loading="lazy">
+                            <strong>Event Management</strong>
+                        </a>
+                        <a class="gi-orbit__node" href="https://growthindia.co/security-management/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/11/security-management.webp" alt="Security management" loading="lazy">
+                            <strong>Security Management</strong>
+                        </a>
+                        <a class="gi-orbit__node" href="https://growthindia.co/warehouse-management/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/12/warehouse-management-cat.webp" alt="Warehouse management" loading="lazy">
+                            <strong>Warehouse Management</strong>
+                        </a>
+                        <a class="gi-orbit__node" href="https://growthindia.co/marketing-services/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/12/marketing-services.webp" alt="Marketing management" loading="lazy">
+                            <strong>Marketing Management</strong>
+                        </a>
+                        <a class="gi-orbit__node" href="https://growthindia.co/design-and-development-services/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/12/design-and-development.webp" alt="Design and development" loading="lazy">
+                            <strong>Design &amp; Development</strong>
+                        </a>
+                        <a class="gi-orbit__node" href="https://growthindia.co/cxo-executive-search-services/">
+                            <img class="gi-orbit__node-image" src="https://growthindia.co/wp-content/uploads/2025/12/CXO-Executive-Search.webp" alt="CXO and executive management" loading="lazy">
+                            <strong>CXO &amp; Executive Management</strong>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script>
+        (function() {
+            var orbit = document.querySelector("[data-service-orbit]");
+            if (!orbit) return;
+
+            var svg = orbit.querySelector(".gi-orbit__lines");
+            var center = orbit.querySelector(".gi-orbit__center");
+            if (!svg || !center) return;
+
+            var nodes = Array.prototype.slice.call(orbit.querySelectorAll(".gi-orbit__node"));
+            var connectors = Array.prototype.slice.call(svg.querySelectorAll("[data-service-connector]"));
+            var viewBox = svg.viewBox.baseVal;
+            var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            var animationTimers = [];
+            var visibilityThreshold = 0.25;
+
+            function positionNodes() {
+                if (window.innerWidth <= 1120) return;
+
+                var orbitRect = orbit.getBoundingClientRect();
+                var maxWidth = Math.max.apply(Math, nodes.map(function(n) { return n.offsetWidth; }));
+                var maxHeight = Math.max.apply(Math, nodes.map(function(n) { return n.offsetHeight; }));
+                var radiusX = Math.max(0, Math.min((orbitRect.width - maxWidth) / 2 - 28, 410));
+                var radiusY = Math.max(0, Math.min((orbitRect.height - maxHeight) / 2 - 16, 285));
+
+                nodes.forEach(function(node, index) {
+                    var angle = (-90 + index * 360 / nodes.length) * Math.PI / 180;
+                    node.style.left = (50 + Math.cos(angle) * radiusX / orbitRect.width * 100) + "%";
+                    node.style.top = (50 + Math.sin(angle) * radiusY / orbitRect.height * 100) + "%";
+                });
+            }
+
+            function positionConnectors() {
+                if (window.innerWidth <= 1120) return;
+                positionNodes();
+                var svgRect = svg.getBoundingClientRect();
+                var centerRect = center.getBoundingClientRect();
+                if (!svgRect.width || !svgRect.height || !centerRect.width || !centerRect.height) return;
+
+                var centerX = centerRect.left + centerRect.width / 2;
+                var centerY = centerRect.top + centerRect.height / 2;
+                var scaleX = viewBox.width / svgRect.width;
+                var scaleY = viewBox.height / svgRect.height;
+
+                connectors.forEach(function(connector, index) {
+                    if (!nodes[index]) return;
+                    var nodeRect = nodes[index].getBoundingClientRect();
+                    var targetX = nodeRect.left + nodeRect.width / 2;
+                    var targetY = nodeRect.top + nodeRect.height / 2;
+                    var dx = targetX - centerX;
+                    var dy = targetY - centerY;
+                    var distance = Math.hypot(dx, dy);
+                    if (distance === 0) return;
+
+                    var edgeRatio = Math.min(
+                        dx === 0 ? Infinity : nodeRect.width / 2 / Math.abs(dx),
+                        dy === 0 ? Infinity : nodeRect.height / 2 / Math.abs(dy),
+                        1
+                    );
+                    var endRatio = 1 - edgeRatio;
+                    var startX = centerX + dx * (centerRect.width / 2 + 5) / distance;
+                    var startY = centerY + dy * (centerRect.height / 2 + 5) / distance;
+                    var endX = centerX + dx * endRatio;
+                    var endY = centerY + dy * endRatio;
+
+                    connector.setAttribute("x1", String((startX - svgRect.left) * scaleX));
+                    connector.setAttribute("y1", String((startY - svgRect.top) * scaleY));
+                    connector.setAttribute("x2", String((endX - svgRect.left) * scaleX));
+                    connector.setAttribute("y2", String((endY - svgRect.top) * scaleY));
+                });
+            }
+
+            function clearAnimation() {
+                animationTimers.forEach(window.clearTimeout);
+                animationTimers.length = 0;
+                center.classList.remove("is-visible");
+                nodes.forEach(function(node) { node.classList.remove("is-visible"); });
+                connectors.forEach(function(connector) { connector.classList.remove("is-visible"); });
+            }
+
+            function revealDiagram() {
+                clearAnimation();
+                center.classList.add("is-visible");
+
+                if (reduceMotion || window.innerWidth <= 1120) {
+                    nodes.forEach(function(node) { node.classList.add("is-visible"); });
+                    connectors.forEach(function(connector) { connector.classList.add("is-visible"); });
+                    return;
+                }
+
+                nodes.forEach(function(node, index) {
+                    var timer = window.setTimeout(function() {
+                        if (connectors[index]) connectors[index].classList.add("is-visible");
+                        node.classList.add("is-visible");
+                    }, 300 + index * 160);
+                    animationTimers.push(timer);
+                });
+            }
+
+            if ("ResizeObserver" in window) {
+                var observer = new ResizeObserver(positionConnectors);
+                observer.observe(orbit);
+                nodes.forEach(function(node) { observer.observe(node); });
+            }
+            window.addEventListener("resize", positionConnectors);
+            positionConnectors();
+
+            if ("IntersectionObserver" in window) {
+                var visObserver = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting && entry.intersectionRatio >= visibilityThreshold) {
+                            revealDiagram();
+                        } else if (!entry.isIntersecting) {
+                            clearAnimation();
+                        }
+                    });
+                }, { threshold: visibilityThreshold });
+                visObserver.observe(orbit);
+            } else {
+                revealDiagram();
+            }
+        })();
+    </script>

@@ -1,0 +1,340 @@
+<div class="gi-service-part2 gi-service-taxation">
+    <style>
+        .gi-service-part2, .gi-service-part2 * {
+            box-sizing:border-box !important;
+        }
+        .gi-service-part2 p:empty, .gi-service-part2 br {
+            display:none !important;
+        }
+        .gi-service-part2 {
+            overflow-x:clip;
+            font-family:'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color:#0b1c39;
+            line-height:1.6;
+            width:100vw !important;
+            max-width:100vw !important;
+            margin:0 !important;
+            margin-left:calc(50% - 50vw) !important;
+            margin-right:calc(50% - 50vw) !important;
+            position:relative;
+            background-color:transparent;
+            -webkit-font-smoothing:antialiased;
+            padding:0 0 24px 0 !important;
+            clear:both;
+        }
+        .gi-service-part2 .gi-container {
+            width:100%;
+            max-width:100%;
+            margin:0 auto;
+            padding-left:clamp(20px, 3.5vw, 56px);
+            padding-right:clamp(20px, 3.5vw, 56px);
+            box-sizing:border-box;
+            position:relative;
+        }
+        .gi-service-part2 .faq-section {
+            background:#ffffff;
+            border:1px solid #d4ede6;
+            border-radius:24px;
+            padding:50px 44px;
+            box-shadow:0 4px 18px rgba(0, 135, 108, 0.04);
+            display:grid;
+            grid-template-columns:4fr 6fr;
+            gap:40px;
+            margin-bottom:28px;
+        }
+        .gi-service-part2 .faq-left h2 {
+            color:#0b1c39;
+            font-size:34px;
+            font-weight:800;
+            line-height:1.25;
+            margin:10px 0 14px 0;
+            letter-spacing:-0.5px;
+        }
+        .gi-service-part2 .faq-left p {
+            color:#4b627f;
+            font-size:16.5px;
+            line-height:1.6;
+            margin-bottom:24px;
+        }
+        .gi-service-part2 .badge-corporate {
+            color:#00876c;
+            font-size:14px;
+            font-weight:700;
+            letter-spacing:0.8px;
+            text-transform:uppercase;
+            display:inline-block;
+        }
+        .gi-service-part2 .faq-direct-card {
+            background:#f0faf7;
+            border:1px solid #ccece2;
+            border-radius:16px;
+            padding:20px;
+        }
+        .gi-service-part2 .faq-direct-card h4 {
+            font-size:16.5px;
+            font-weight:700;
+            color:#0b1c39;
+            margin:0 0 6px 0;
+            display:flex;
+            align-items:center;
+            gap:8px;
+        }
+        .gi-service-part2 .faq-direct-card h4 i {
+            color:#00876c;
+        }
+        .gi-service-part2 .faq-direct-card p {
+            font-size:14.5px;
+            color:#5b7396;
+            margin:0 0 12px 0;
+        }
+        .gi-service-part2 .faq-direct-card a {
+            color:#00876c !important;
+            font-weight:700;
+            font-size:15px;
+            text-decoration:none !important;
+            display:inline-flex;
+            align-items:center;
+            gap:6px;
+        }
+        .gi-service-part2 .faq-direct-card a:hover {
+            text-decoration:underline !important;
+        }
+        .gi-service-part2 .faq-accordion {
+            display:flex;
+            flex-direction:column;
+            gap:14px;
+        }
+        .gi-service-part2 .faq-item {
+            background:#ffffff;
+            border:1px solid #e1efe9;
+            border-radius:16px;
+            overflow:hidden;
+            transition:all 0.25s ease;
+        }
+        .gi-service-part2 .faq-item:hover {
+            border-color:#00876c;
+        }
+        .gi-service-part2 .faq-item[open] {
+            border-color:#00876c;
+            box-shadow:0 6px 20px rgba(0, 135, 108, 0.08);
+        }
+        .gi-service-part2 summary.faq-trigger {
+            padding:18px 22px;
+            font-size:17.5px;
+            font-weight:700;
+            color:#0b1c39;
+            cursor:pointer;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:16px;
+            list-style:none;
+            user-select:none;
+        }
+        .gi-service-part2 summary.faq-trigger::-webkit-details-marker {
+            display:none;
+        }
+        .gi-service-part2 .faq-icon-arrow {
+            width:32px;
+            height:32px;
+            border-radius:50%;
+            background:#f0faf7;
+            color:#00876c;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:13px;
+            flex-shrink:0;
+            transition:transform 0.3s ease, background-color 0.3s ease;
+        }
+        .gi-service-part2 .faq-item[open] .faq-icon-arrow {
+            transform:rotate(180deg);
+            background-color:#00876c;
+            color:#ffffff;
+        }
+        .gi-service-part2 .faq-content {
+            padding:0 22px 20px 22px;
+            color:#4b627f;
+            font-size:16px;
+            line-height:1.6;
+            border-top:1px solid #f0f7f5;
+            padding-top:14px;
+        }
+        .gi-service-part2 .impact-banner {
+            background:linear-gradient(135deg, #00876c 0%, #006853 50%, #0b1c39 100%);
+            border-radius:24px;
+            border:1px solid #d4ede6;
+            padding:50px 44px;
+            display:flex;
+            align-items:center;
+            justify-content:space-between;
+            gap:32px;
+            box-shadow:0 16px 36px rgba(0, 135, 108, 0.22);
+            position:relative;
+            overflow:hidden;
+        }
+        .gi-service-part2 .banner-text-wrap {
+            width:100%;
+            max-width:100%;
+            flex:1;
+            position:relative;
+            z-index:2;
+        }
+        .gi-service-part2 .banner-text-wrap h3 {
+            color:#ffffff;
+            font-size:34px;
+            font-weight:800;
+            line-height:1.25;
+            margin:0 0 10px 0;
+            letter-spacing:-0.5px;
+        }
+        .gi-service-part2 .banner-text-wrap p {
+            color:#e0f2ed;
+            font-size:17.5px;
+            line-height:1.6;
+            margin:0;
+        }
+        .gi-service-part2 .btn-hire-now {
+            background-color:#ffffff;
+            color:#00876c !important;
+            text-decoration:none !important;
+            padding:16px 36px;
+            border-radius:50px;
+            font-size:16.5px;
+            font-weight:800;
+            white-space:nowrap;
+            display:inline-flex;
+            align-items:center;
+            gap:10px;
+            box-shadow:0 8px 24px rgba(0, 0, 0, 0.12);
+            transition:all 0.3s ease;
+            position:relative;
+            z-index:2;
+            flex-shrink:0;
+        }
+        .gi-service-part2 .btn-hire-now:hover {
+            transform:translateY(-2px);
+            box-shadow:0 12px 28px rgba(0, 0, 0, 0.2);
+            background-color:#f7faf9;
+        }
+        @media (max-width:992px) {
+            .gi-service-part2 .faq-section {
+                grid-template-columns:1fr;
+                gap:30px;
+                padding:36px 24px;
+            }
+            .gi-service-part2 .impact-banner {
+                flex-direction:column;
+                align-items:flex-start;
+                padding:36px 24px;
+                gap:24px;
+            }
+        }
+    </style>
+    <div class="gi-container">
+        <section class="faq-section" id="taxation-faq">
+            <div class="faq-left">
+                <span class="badge-corporate">
+                    Frequently Asked Questions
+                </span>
+                <h2>
+                    Got Questions About Our Taxation Services?
+                </h2>
+                <p>
+                    Clear answers regarding GST reconciliations, TDS return timelines, corporate ITRs, and tax notice handling.
+                </p>
+                <div class="faq-direct-card">
+                    <h4>
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#00876c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg> Need Direct Consultation?
+                    </h4>
+                    <p>
+                        Speak directly with our senior corporate practice leads for tailored scoping.
+                    </p>
+                    <a href="https://growthindia.co/contact/">
+                        Contact Enterprise Desk <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="faq-accordion">
+                <details class="faq-item" name="gi-taxation-faq" open>
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">
+                            1. How do you ensure zero GST input tax credit (ITC) mismatch or penalties?
+                        </span>
+                        <span class="faq-icon-arrow">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                    </summary>
+                    <div class="faq-content">
+                        Every month before filing GSTR-3B, our tax team performs a 100% invoice-level reconciliation against GSTR-2B, flags non-compliant vendors, and ensures accurate GSTR-1 reporting.
+                    </div>
+                </details>
+                <details class="faq-item" name="gi-taxation-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">
+                            2. Do you manage both monthly TDS payments and quarterly TDS return filings?
+                        </span>
+                        <span class="faq-icon-arrow">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                    </summary>
+                    <div class="faq-content">
+                        Yes, we compute monthly TDS deductions under all applicable sections, generate challans before the 7th of each month, file quarterly 24Q/26Q/27Q returns, and issue Form 16/16A.
+                    </div>
+                </details>
+                <details class="faq-item" name="gi-taxation-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">
+                            3. Can you handle multi-state GSTIN registrations and filings?
+                        </span>
+                        <span class="faq-icon-arrow">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                    </summary>
+                    <div class="faq-content">
+                        Yes, we manage consolidated and state-wise GST filings across multiple states, including branch transfers, ISD/cross-charge, and e-invoicing workflows.
+                    </div>
+                </details>
+                <details class="faq-item" name="gi-taxation-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">
+                            4. Do you assist with Income Tax and GST department notices?
+                        </span>
+                        <span class="faq-icon-arrow">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                    </summary>
+                    <div class="faq-content">
+                        Yes, our tax specialists draft data-backed replies for ASMT-10, DRC-01, TRACES defaults, and Income Tax scrutiny or defective return notices.
+                    </div>
+                </details>
+                <details class="faq-item" name="gi-taxation-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">
+                            5. How do you help optimize corporate tax liability legally?
+                        </span>
+                        <span class="faq-icon-arrow">
+                            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                        </span>
+                    </summary>
+                    <div class="faq-content">
+                        We review quarterly advance tax estimates, allowable deductions, depreciation schedules, and MSME/43B(h) compliance so there are no year-end tax surprises.
+                    </div>
+                </details>
+            </div>
+        </section>
+        <section class="impact-banner">
+            <div class="banner-text-wrap">
+                <h3>
+                    Eliminate Tax Penalties &amp; Protect Your Input Tax Credit
+                </h3>
+                <p>
+                    Consult our taxation specialists for a GST, TDS, and direct tax compliance health check.
+                </p>
+            </div>
+            <a href="https://growthindia.co/contact/" class="btn-hire-now">
+                Initiate Consultation <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+            </a>
+        </section>
+    </div>
+</div>

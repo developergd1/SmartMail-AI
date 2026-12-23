@@ -10,16 +10,18 @@ import { HeroSection } from "@/pages/landing/sections/HeroSection";
 import { WorkflowSpectrumSection } from "@/pages/landing/sections/WorkflowSpectrumSection";
 
 export function LandingPage() {
-  const { hash } = useLocation();
+  const { hash, key } = useLocation();
 
   useEffect(() => {
-    if (!hash) return;
-    const id = hash.replace("#", "");
+    if (!hash) {
+      return;
+    }
+    const id = hash.replace(/^#/, "");
     const el = document.getElementById(id);
-    if (el) {
+    if (el && typeof el.scrollIntoView === "function") {
       el.scrollIntoView({ behavior: "smooth" });
     }
-  }, [hash]);
+  }, [hash, key]);
 
   return (
     <>

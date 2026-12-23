@@ -20,6 +20,16 @@ class DatabaseManager:
     def __init__(self) -> None:
         self._client: MongoClient | None = None
         self._database: Database | None = None
+        self._initialized: bool = False
+
+    def _ensure_initialized(self) -> None:
+        if self._initialized or self._database is None:
+            return
+        ensure_indexes(self._database)
+        from app.core.bootstrap import bootstrap_super_admin
+
+        bootstrap_super_admin(self._database)
+        self._initialized = True
 
     def connect(self) -> bool:
         """Initialize the MongoDB client, verify connectivity, ensure indexes, and bootstrap Super Admin."""
@@ -38,11 +48,7 @@ class DatabaseManager:
                 self._database = self._client[settings.database_name]
 
             self._client.admin.command("ping")
-            if self._database is not None:
-                ensure_indexes(self._database)
-                from app.core.bootstrap import bootstrap_super_admin
-
-                bootstrap_super_admin(self._database)
+            self._ensure_initialized()
             logger.info("Connected to MongoDB database '%s'.", settings.database_name)
             return True
         except PyMongoError as exc:
@@ -56,6 +62,7 @@ class DatabaseManager:
         """Inject an explicit Database instance (e.g. mongomock) and ensure indexes."""
         self._database = database
         ensure_indexes(database)
+        self._initialized = True
 
     def close(self) -> None:
         """Close the MongoDB client cleanly on application shutdown."""
@@ -63,6 +70,7 @@ class DatabaseManager:
             self._client.close()
         self._client = None
         self._database = None
+        self._initialized = False
         logger.info("Closed MongoDB client connection.")
 
     def get_database(self) -> Database | None:
@@ -75,6 +83,7 @@ class DatabaseManager:
             return False
         try:
             self._client.admin.command("ping")
+            self._ensure_initialized()
             return True
         except PyMongoError as exc:
             logger.warning("MongoDB ping failed (%s).", type(exc).__name__)
@@ -104,4 +113,6 @@ def require_database() -> Database:
     db = db_manager.get_database()
     if db is None:
         raise RuntimeError("Database connection is not initialized.")
+    if not db_manager._initialized and db_manager._client is not None:
+        db_manager._ensure_initialized()
     return db

@@ -13,6 +13,7 @@ export function registerAccount(payload: RegisterPayload): Promise<AuthResponse>
     method: "POST",
     body: JSON.stringify(payload),
     skipAuth: true,
+    timeoutMs: 25000,
   });
 }
 
@@ -21,6 +22,7 @@ export function loginUser(payload: LoginPayload): Promise<AuthResponse> {
     method: "POST",
     body: JSON.stringify(payload),
     skipAuth: true,
+    timeoutMs: 25000,
   });
 }
 
@@ -28,6 +30,7 @@ export function refreshAuthSession(): Promise<AuthResponse> {
   return apiRequest<AuthResponse>("/auth/refresh", {
     method: "POST",
     skipAuth: true,
+    timeoutMs: 25000,
   });
 }
 

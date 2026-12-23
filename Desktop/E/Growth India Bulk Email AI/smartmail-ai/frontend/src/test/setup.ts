@@ -21,6 +21,7 @@ class MockResizeObserver implements ResizeObserver {
 if (typeof window !== "undefined") {
   window.IntersectionObserver = MockIntersectionObserver;
   window.ResizeObserver = MockResizeObserver;
+  window.scrollTo = () => {};
   if (!window.matchMedia) {
     window.matchMedia = () =>
       ({
