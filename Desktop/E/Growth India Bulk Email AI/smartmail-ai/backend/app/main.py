@@ -1,10 +1,12 @@
 """FastAPI application entrypoint for SmartMail AI."""
 
 from contextlib import asynccontextmanager
+from pathlib import Path
 
-from fastapi import FastAPI, Request, status
+from fastapi import FastAPI, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pymongo.errors import PyMongoError
 
 from app.api.router import api_router
@@ -12,6 +14,8 @@ from app.core.config import get_settings
 from app.core.database import close_mongo_connection, connect_to_mongo
 from app.core.logging import configure_logging, logger
 from app.middleware.request_logging import RequestLoggingMiddleware
+
+FRONTEND_DIST_DIR = Path(__file__).resolve().parents[2] / "frontend" / "dist"
 
 
 @asynccontextmanager
@@ -33,6 +37,54 @@ async def lifespan(_: FastAPI):
     yield
     close_mongo_connection()
     logger.info("Stopped %s.", settings.app_name)
+
+
+def _mount_frontend_spa(application: FastAPI, settings) -> None:
+    """Serve built Vite SPA assets when frontend/dist exists (single-service Render mode)."""
+    dist_root = FRONTEND_DIST_DIR.resolve()
+    index_file = dist_root / "index.html"
+    api_prefix_stripped = settings.api_v1_prefix.strip("/")
+
+    if not index_file.is_file():
+        @application.get("/", include_in_schema=False)
+        def root_status() -> dict[str, str]:
+            return {
+                "service": settings.app_name,
+                "status": "ok",
+                "health": f"{settings.api_v1_prefix}/health",
+            }
+        return
+
+    assets_dir = dist_root / "assets"
+    if assets_dir.is_dir():
+        application.mount(
+            "/assets",
+            StaticFiles(directory=assets_dir),
+            name="frontend-assets",
+        )
+
+    @application.get("/", include_in_schema=False)
+    def serve_spa_root() -> FileResponse:
+        return FileResponse(index_file, headers={"Cache-Control": "no-cache"})
+
+    @application.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa_routes(full_path: str) -> FileResponse:
+        normalized = full_path.lstrip("/")
+        if (
+            normalized == "api"
+            or normalized.startswith("api/")
+            or (api_prefix_stripped and normalized.startswith(api_prefix_stripped))
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Not Found",
+            )
+
+        candidate = (dist_root / normalized).resolve()
+        if candidate.is_relative_to(dist_root) and candidate.is_file():
+            return FileResponse(candidate)
+
+        return FileResponse(index_file, headers={"Cache-Control": "no-cache"})
 
 
 def create_application() -> FastAPI:
@@ -64,6 +116,7 @@ def create_application() -> FastAPI:
     application.add_middleware(RequestLoggingMiddleware)
 
     application.include_router(api_router, prefix=settings.api_v1_prefix)
+    _mount_frontend_spa(application, settings)
     return application
 
 

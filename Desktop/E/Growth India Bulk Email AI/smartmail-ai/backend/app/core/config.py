@@ -42,6 +42,7 @@ class Settings(BaseModel):
     frontend_url: str = "http://localhost:5173"
     backend_base_url: str = "http://localhost:8000"
     frontend_base_url: str = "http://localhost:5173"
+    extra_cors_origins: str = ""
     mongodb_server_selection_timeout_ms: int = 5000
 
     # JWT & Token Lifetimes
@@ -116,10 +117,16 @@ class Settings(BaseModel):
     @property
     def cors_origins(self) -> list[str]:
         """Return allowed CORS origins without duplicates."""
-        origins = [self.frontend_url.rstrip("/")]
-        base_fe = self.frontend_base_url.rstrip("/")
-        if base_fe and base_fe not in origins:
-            origins.append(base_fe)
+        origins: list[str] = []
+        for candidate in (
+            self.frontend_url,
+            self.frontend_base_url,
+            self.backend_base_url,
+            *(item.strip() for item in self.extra_cors_origins.split(",") if item.strip()),
+        ):
+            normalized = candidate.rstrip("/")
+            if normalized and normalized not in origins:
+                origins.append(normalized)
         if self.app_env == "development":
             for local_origin in (
                 "http://localhost:5173",
@@ -152,15 +159,25 @@ def get_settings() -> Settings:
         samesite_raw if samesite_raw in {"lax", "strict", "none"} else "lax"
     )
 
-    frontend_url = os.getenv("FRONTEND_URL", "http://localhost:5173").strip()
-    backend_base_url = os.getenv("BACKEND_BASE_URL", "http://localhost:8000").strip().rstrip("/")
-    frontend_base_url = os.getenv("FRONTEND_BASE_URL", frontend_url).strip().rstrip("/")
+    render_external_url = os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+    default_frontend_url = render_external_url or "http://localhost:5173"
+    default_backend_url = render_external_url or "http://localhost:8000"
+
+    frontend_url = os.getenv("FRONTEND_URL", "").strip() or default_frontend_url
+    backend_base_url = (
+        os.getenv("BACKEND_BASE_URL", "").strip() or default_backend_url
+    ).rstrip("/")
+    frontend_base_url = (
+        os.getenv("FRONTEND_BASE_URL", "").strip() or frontend_url
+    ).rstrip("/")
     api_prefix = os.getenv("API_V1_PREFIX", "/api/v1").strip()
 
     return Settings(
         app_name=os.getenv("APP_NAME", "SmartMail AI"),
         app_env=app_env,
-        app_debug=_parse_bool(os.getenv("APP_DEBUG"), True),
+        app_debug=_parse_bool(
+            os.getenv("APP_DEBUG"), app_env.lower() != "production"
+        ),
         api_v1_prefix=api_prefix,
         mongodb_url=(
             os.getenv("MONGODB_URL", "").strip()
@@ -171,6 +188,7 @@ def get_settings() -> Settings:
         frontend_url=frontend_url,
         backend_base_url=backend_base_url,
         frontend_base_url=frontend_base_url,
+        extra_cors_origins=os.getenv("CORS_ORIGINS", "").strip(),
         jwt_secret_key=jwt_secret,
         jwt_algorithm=os.getenv("JWT_ALGORITHM", "HS256"),
         access_token_expire_minutes=_parse_int(

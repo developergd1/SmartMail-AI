@@ -6,12 +6,16 @@ function resolveApiBaseUrl(): string {
     !configured ||
     /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(configured);
 
-  if (
-    typeof window !== "undefined" &&
-    isLocalTarget &&
-    (window.location.port === "5173" || window.location.port === "4173")
-  ) {
-    return "/api/v1";
+  if (typeof window !== "undefined") {
+    const isBrowserLocal =
+      window.location.hostname === "localhost" ||
+      window.location.hostname === "127.0.0.1";
+    const isViteDevOrPreview =
+      window.location.port === "5173" || window.location.port === "4173";
+
+    if (isLocalTarget && (!isBrowserLocal || isViteDevOrPreview)) {
+      return "/api/v1";
+    }
   }
 
   return (configured || DEFAULT_API_BASE_URL).replace(/\/+$/, "");
