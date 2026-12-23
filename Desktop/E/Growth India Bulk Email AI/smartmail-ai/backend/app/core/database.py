@@ -1,0 +1,107 @@
+"""Reusable MongoDB connection lifecycle powered by PyMongo."""
+
+from pymongo import MongoClient
+from pymongo.database import Database
+from pymongo.errors import PyMongoError
+
+try:
+    import certifi
+except ImportError:  # pragma: no cover
+    certifi = None
+
+from app.core.config import get_settings
+from app.core.indexes import ensure_indexes
+from app.core.logging import logger
+
+
+class DatabaseManager:
+    """Manages a single reusable PyMongo client for the application lifecycle."""
+
+    def __init__(self) -> None:
+        self._client: MongoClient | None = None
+        self._database: Database | None = None
+
+    def connect(self) -> bool:
+        """Initialize the MongoDB client, verify connectivity, ensure indexes, and bootstrap Super Admin."""
+        settings = get_settings()
+        try:
+            if self._client is None:
+                client_kwargs = {
+                    "serverSelectionTimeoutMS": settings.mongodb_server_selection_timeout_ms,
+                    "connectTimeoutMS": settings.mongodb_server_selection_timeout_ms,
+                    "tz_aware": True,
+                }
+                if certifi is not None and settings.mongodb_url.startswith("mongodb+srv://"):
+                    client_kwargs["tlsCAFile"] = certifi.where()
+
+                self._client = MongoClient(settings.mongodb_url, **client_kwargs)
+                self._database = self._client[settings.database_name]
+
+            self._client.admin.command("ping")
+            if self._database is not None:
+                ensure_indexes(self._database)
+                from app.core.bootstrap import bootstrap_super_admin
+
+                bootstrap_super_admin(self._database)
+            logger.info("Connected to MongoDB database '%s'.", settings.database_name)
+            return True
+        except PyMongoError as exc:
+            logger.warning(
+                "MongoDB unreachable during startup check (%s). Application will stay online in degraded state.",
+                type(exc).__name__,
+            )
+            return False
+
+    def set_database_for_testing(self, database: Database) -> None:
+        """Inject an explicit Database instance (e.g. mongomock) and ensure indexes."""
+        self._database = database
+        ensure_indexes(database)
+
+    def close(self) -> None:
+        """Close the MongoDB client cleanly on application shutdown."""
+        if self._client is not None:
+            self._client.close()
+        self._client = None
+        self._database = None
+        logger.info("Closed MongoDB client connection.")
+
+    def get_database(self) -> Database | None:
+        """Return the active Database handle if initialized."""
+        return self._database
+
+    def ping(self) -> bool:
+        """Check whether MongoDB responds to a ping command."""
+        if self._client is None:
+            return False
+        try:
+            self._client.admin.command("ping")
+            return True
+        except PyMongoError as exc:
+            logger.warning("MongoDB ping failed (%s).", type(exc).__name__)
+            return False
+
+
+db_manager = DatabaseManager()
+
+
+def connect_to_mongo() -> bool:
+    """Startup helper to initialize MongoDB connectivity."""
+    return db_manager.connect()
+
+
+def close_mongo_connection() -> None:
+    """Shutdown helper to dispose of the MongoDB client."""
+    db_manager.close()
+
+
+def get_database() -> Database | None:
+    """Return the shared MongoDB database instance."""
+    return db_manager.get_database()
+
+
+def require_database() -> Database:
+    """Return the active Database handle or raise a clear runtime error."""
+    db = db_manager.get_database()
+    if db is None:
+        raise RuntimeError("Database connection is not initialized.")
+    return db
