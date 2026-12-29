@@ -1,1 +1,0 @@
-"""Database document model definitions."""

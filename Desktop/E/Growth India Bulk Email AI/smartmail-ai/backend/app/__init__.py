@@ -1,1 +1,0 @@
-"""SmartMail AI backend package."""
