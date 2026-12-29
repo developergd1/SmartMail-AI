@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy - Growth India | Strategic Manpower & Staffing Solutions</title>
+    <meta name="description"
+        content="Read the official Privacy Policy of Growth India. Understand how we collect, use, and protect your personal data, your privacy rights, and how the law protects you.">
+
+    <!-- Google Fonts for Modern Corporate Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ========================================================
+           GROWTH INDIA GLOBAL DESIGN SYSTEM & TOKENS
+           Harmonized with aboutUs.html, FAQ.html, and contactus.html
+           ======================================================== */
+        :root {
+            --primary: #00876c;
+            --primary-dark: #006853;
+            --primary-light: #e5f6f2;
+            --primary-soft: #f0faf7;
+            --navy-dark: #0b1c39;
+            --navy-deep: #10284d;
+            --text-dark: #1b2a4a;
+            --text-muted: #5a6e85;
+            --text-light: #7e8ea1;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --border-light: #e2e8f0;
+            --border-accent: rgba(0, 135, 108, 0.16);
+            --shadow-sm: 0 4px 14px rgba(11, 28, 57, 0.04);
+            --shadow-md: 0 10px 30px rgba(11, 28, 57, 0.06);
+            --shadow-lg: 0 18px 45px rgba(0, 135, 108, 0.10);
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            padding: 24px 0 80px 0;
+        }
+
+        /* Expansive full-width layout aligned with aboutUs.html & contactus.html */
+        .page-container {
+            width: 100%;
+            max-width: 95%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUpEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes badgeSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(-8px);
+                letter-spacing: 2px;
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                letter-spacing: 1px;
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 200, 83, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 7px rgba(0, 200, 83, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 200, 83, 0);
+            }
+        }
+
+        /* ========================================================
+           HERO HEADER SECTION: EXECUTIVE CORPORATE BANNER
+           ======================================================== */
+        .policy-hero-card {
+            position: relative;
+            background: linear-gradient(135deg, #0b1c39 0%, #10284d 60%, #004d3e 100%);
+            border-radius: var(--radius-lg);
+            padding: 60px 48px;
+            color: #ffffff;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 32px;
+            animation: fadeUpEntrance 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Decorative ambient background glows */
+        .policy-hero-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 480px;
+            height: 480px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 135, 108, 0.35) 0%, rgba(0, 135, 108, 0) 70%);
+            pointer-events: none;
+        }
+
+        .policy-hero-card::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: 20%;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 179, 0, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-inner {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+
+        .hero-text-block {
+            max-width: 820px;
+        }
+
+        .badge-corporate {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #e5f6f2;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            padding: 6px 18px;
+            border-radius: var(--radius-full);
+            margin-bottom: 20px;
+            animation: badgeSlide 0.6s ease-out both;
+        }
+
+        .badge-corporate i {
+            color: #2ee59d;
+            font-size: 13px;
+        }
+
+        .hero-title {
+            font-size: 46px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.2px;
+            margin-bottom: 14px;
+            color: #ffffff;
+        }
+
+        .hero-title span {
+            color: #2ee59d;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #cbd5e1;
+            margin-bottom: 24px;
+            max-width: 720px;
+        }
+
+        /* Hero Quick Metadata Tags */
+        .hero-meta-strip {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            font-size: 13px;
+            color: #94a3b8;
+        }
+
+        .hero-meta-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero-meta-item i {
+            color: #2ee59d;
+            font-size: 14px;
+        }
+
+        .live-pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: #00c853;
+            display: inline-block;
+            animation: pulseRing 1.8s infinite;
+        }
+
+        /* Quick Action Toolbar on right of hero */
+        .hero-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-policy-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            font-size: 13.5px;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            border: none;
+            outline: none;
+        }
+
+        .btn-action-primary {
+            background-color: var(--primary);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 18px rgba(0, 135, 108, 0.4);
+        }
+
+        .btn-action-primary:hover {
+            background-color: #009c7d;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 135, 108, 0.5);
+        }
+
+        .btn-action-outline {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-action-outline:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ========================================================
+           TRUST PILLARS STRIP (4 Key Guarantees)
+           ======================================================== */
+        .trust-pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .trust-pillar-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .trust-pillar-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .trust-icon-box {
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: var(--transition-smooth);
+        }
+
+        .trust-pillar-card:hover .trust-icon-box {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .trust-info h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 3px;
+        }
+
+        .trust-info p {
+            font-size: 12.5px;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* ========================================================
+           MAIN POLICY 2-COLUMN LAYOUT (Sticky Index & Main Content)
+           ======================================================== */
+        .policy-layout-grid {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 36px;
+            align-items: start;
+        }
+
+        /* --- STICKY SIDEBAR NAVIGATION --- */
+        .policy-sidebar {
+            position: sticky;
+            top: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .sidebar-nav-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sidebar-title {
+            font-size: 14px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--navy-dark);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sidebar-title i {
+            color: var(--primary);
+        }
+
+        /* In-page live search */
+        .sidebar-search-wrap {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .sidebar-search-input {
+            width: 100%;
+            padding: 10px 14px 10px 36px;
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-light);
+            background: #f8fafc;
+            color: var(--text-dark);
+            outline: none;
+            transition: var(--transition-smooth);
+            font-family: inherit;
+        }
+
+        .sidebar-search-input:focus {
+            border-color: var(--primary);
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(0, 135, 108, 0.12);
+        }
+
+        .sidebar-search-wrap i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+            font-size: 13px;
+        }
+
+        .policy-nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .policy-nav-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-decoration: none;
+            border-radius: 8px;
+            transition: var(--transition-smooth);
+            border-left: 3px solid transparent;
+        }
+
+        .policy-nav-link:hover {
+            color: var(--primary);
+            background: var(--primary-soft);
+            border-left-color: var(--primary);
+            padding-left: 16px;
+        }
+
+        .policy-nav-link.active {
+            color: var(--primary);
+            background: var(--primary-light);
+            border-left-color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-num {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-light);
+            background: #f1f5f9;
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .policy-nav-link.active .nav-num {
+            background: #ffffff;
+            color: var(--primary);
+        }
+
+        /* Sidebar Official Entity / Location Card */
+        .sidebar-entity-card {
+            background: linear-gradient(135deg, #f0fdf9 0%, #e6f7f3 100%);
+            border: 1px solid rgba(0, 135, 108, 0.2);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            color: var(--navy-dark);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .entity-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .entity-header i {
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .entity-header h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--navy-dark);
+        }
+
+        .entity-address {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .entity-contact-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+        }
+
+        .entity-contact-link:hover {
+            color: var(--primary-dark);
+            gap: 12px;
+        }
+
+        /* ========================================================
+           MAIN POLICY CONTENT PANELS
+           ======================================================== */
+        .policy-content-area {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .policy-card-section {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 38px 44px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            scroll-margin-top: 30px;
+            position: relative;
+        }
+
+        .policy-card-section:hover {
+            border-color: rgba(0, 135, 108, 0.22);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Section Headings */
+        .section-header-flex {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .section-icon-badge {
+            width: 46px;
+            height: 46px;
+            flex: 0 0 46px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f0fdf9 0%, #e6f7f3 100%);
+            border: 1px solid rgba(0, 135, 108, 0.16);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .section-title-wrap h2 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            letter-spacing: -0.4px;
+            line-height: 1.25;
+        }
+
+        .section-tagline {
+            font-size: 13px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .policy-text {
+            font-size: 15px;
+            color: var(--text-dark);
+            line-height: 1.75;
+            margin-bottom: 18px;
+        }
+
+        .policy-text:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Highlighting Callout Box */
+        .policy-callout-box {
+            background: #f0fdf9;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            padding: 18px 22px;
+            margin: 20px 0;
+            font-size: 14.5px;
+            color: #134e42;
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+        }
+
+        .policy-callout-box i {
+            color: var(--primary);
+            font-size: 18px;
+            margin-top: 3px;
+            flex-shrink: 0;
+        }
+
+        .policy-callout-box strong {
+            color: #0b1c39;
+        }
+
+        /* ========================================================
+           DEFINITIONS GRID: LUXURY DATA CARDS (Task Context)
+           ======================================================== */
+        .definitions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .definition-card {
+            background: #f8fafc;
+            border: 1px solid #eef2f6;
+            border-radius: var(--radius-md);
+            padding: 22px 24px;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .definition-card:hover {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 6px 20px rgba(0, 135, 108, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .def-top {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .def-badge {
+            font-size: 11px;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 3px 8px;
+            border-radius: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .def-term {
+            font-size: 16px;
+            font-weight: 800;
+            color: var(--navy-dark);
+        }
+
+        .def-desc {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .def-desc strong {
+            color: var(--navy-dark);
+        }
+
+        /* Full Width Definition Card (e.g. Service Provider / Company) */
+        .def-full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* ========================================================
+           DATA TYPE CARDS (Personal Data & Usage Data)
+           ======================================================== */
+        .personal-data-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0 24px 0;
+        }
+
+        .data-pill-card {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #ffffff;
+            border: 1.5px solid rgba(0, 135, 108, 0.18);
+            padding: 10px 18px;
+            border-radius: var(--radius-md);
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+        }
+
+        .data-pill-card i {
+            color: var(--primary);
+            font-size: 15px;
+        }
+
+        .data-pill-card:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        /* Telemetry Specs Box */
+        .telemetry-specs-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin: 18px 0;
+        }
+
+        .telemetry-specs-box h4 {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .telemetry-specs-box h4 i {
+            color: var(--primary);
+        }
+
+        .telemetry-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .telemetry-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 13.5px;
+            color: var(--text-dark);
+            line-height: 1.5;
+        }
+
+        .telemetry-bullet {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--primary);
+            margin-top: 7px;
+            flex-shrink: 0;
+        }
+
+        /* Mobile Telemetry Card */
+        .mobile-telemetry-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9fbfb 100%);
+            border: 1px solid #dcefe9;
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin: 20px 0;
+        }
+
+        .mobile-telemetry-card h4 {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mobile-telemetry-card h4 i {
+            color: var(--primary);
+        }
+
+        /* Device Settings Control Badge */
+        .device-control-box {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: var(--radius-sm);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #92400e;
+            font-weight: 600;
+            margin-top: 16px;
+        }
+
+        .device-control-box i {
+            font-size: 16px;
+            color: #d97706;
+            flex-shrink: 0;
+        }
+
+        /* ========================================================
+           PURPOSE CARDS: USE OF PERSONAL DATA
+           ======================================================== */
+        .purpose-cards-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 20px;
+        }
+
+        .purpose-card {
+            background: #f8fafc;
+            border: 1px solid #eef2f6;
+            border-radius: var(--radius-md);
+            padding: 20px 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            transition: var(--transition-smooth);
+        }
+
+        .purpose-card:hover {
+            background: #ffffff;
+            border-color: var(--primary);
+            box-shadow: 0 4px 16px rgba(0, 135, 108, 0.07);
+            transform: translateX(4px);
+        }
+
+        .purpose-num-badge {
+            width: 36px;
+            height: 36px;
+            flex: 0 0 36px;
+            border-radius: 10px;
+            background: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .purpose-content h4 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin-bottom: 4px;
+        }
+
+        .purpose-content p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        /* ========================================================
+           SHARING SCENARIOS: 4 STRUCTURED PANELS
+           ======================================================== */
+        .sharing-scenarios-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 22px;
+        }
+
+        .scenario-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .scenario-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(0, 135, 108, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .scenario-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .scenario-icon {
+            width: 38px;
+            height: 38px;
+            flex: 0 0 38px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .scenario-top h4 {
+            font-size: 15.5px;
+            font-weight: 800;
+            color: var(--navy-dark);
+        }
+
+        .scenario-body {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 14px;
+        }
+
+        .scenario-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            font-weight: 700;
+            color: #047857;
+            background: #ecfdf5;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            align-self: flex-start;
+        }
+
+        /* ========================================================
+           CONTACT & OFFICIAL ENTITY FINAL CARD
+           ======================================================== */
+        .contact-cta-card {
+            background: linear-gradient(135deg, #0b1c39 0%, #10284d 100%);
+            border-radius: var(--radius-lg);
+            padding: 44px 48px;
+            color: #ffffff;
+            box-shadow: var(--shadow-lg);
+            margin-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 36px;
+            flex-wrap: wrap;
+        }
+
+        .contact-cta-text h3 {
+            font-size: 26px;
+            font-weight: 800;
+            line-height: 1.25;
+            margin-bottom: 8px;
+        }
+
+        .contact-cta-text p {
+            font-size: 14.5px;
+            color: #cbd5e1;
+            max-width: 580px;
+            line-height: 1.6;
+        }
+
+        .contact-cta-btns {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-cta-white {
+            background: #ffffff;
+            color: var(--navy-dark);
+            padding: 13px 26px;
+            border-radius: var(--radius-md);
+            font-size: 14px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-cta-white:hover {
+            background: #f1f5f9;
+            transform: translateY(-2px);
+        }
+
+        /* Floating Back-To-Top Button */
+        .btn-back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0, 135, 108, 0.35);
+            transition: var(--transition-smooth);
+            opacity: 0;
+            visibility: hidden;
+            z-index: 99;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-back-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .btn-back-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(0, 135, 108, 0.45);
+        }
+
+        /* ========================================================
+           RESPONSIVE BREAKPOINTS
+           ======================================================== */
+        @media (max-width: 1200px) {
+            .trust-pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .policy-layout-grid {
+                grid-template-columns: 280px 1fr;
+                gap: 28px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .policy-layout-grid {
+                grid-template-columns: 1fr;
+            }
+            .policy-sidebar {
+                position: relative;
+                top: 0;
+            }
+            .definitions-grid {
+                grid-template-columns: 1fr;
+            }
+            .sharing-scenarios-grid {
+                grid-template-columns: 1fr;
+            }
+            .telemetry-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .policy-hero-card {
+                padding: 40px 24px;
+            }
+            .hero-title {
+                font-size: 34px;
+            }
+            .hero-subtitle {
+                font-size: 16px;
+            }
+            .trust-pillars-grid {
+                grid-template-columns: 1fr;
+            }
+            .policy-card-section {
+                padding: 28px 22px;
+            }
+            .contact-cta-card {
+                padding: 32px 24px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 28px;
+            }
+            .hero-actions {
+                width: 100%;
+                flex-direction: column;
+            }
+            .btn-policy-action {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Print Specific Clean Styling */
+        @media print {
+            body {
+                background: #ffffff;
+                color: #000000;
+                padding: 0;
+            }
+            .policy-sidebar,
+            .hero-actions,
+            .trust-pillars-grid,
+            .btn-back-top,
+            .contact-cta-card {
+                display: none !important;
+            }
+            .policy-layout-grid {
+                display: block;
+            }
+            .policy-hero-card {
+                background: #ffffff !important;
+                color: #000000 !important;
+                border: 1px solid #000000;
+                box-shadow: none;
+            }
+            .hero-title, .hero-subtitle {
+                color: #000000 !important;
+            }
+            .policy-card-section {
+                box-shadow: none;
+                border: 1px solid #cccccc;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page-container">
+
+        <!-- ========================================================
+             1. EXECUTIVE HERO BANNER CARD
+             ======================================================== -->
+        <header class="policy-hero-card" role="banner" aria-label="Privacy Policy Overview">
+            <div class="hero-inner">
+                <div class="hero-text-block">
+                    <div class="badge-corporate">
+                        <i class="fa-solid fa-shield-halved"></i> Official Policy &amp; Data Governance
+                    </div>
+                    <h1 class="hero-title">Privacy <span>Policy</span></h1>
+                    <p class="hero-subtitle">
+                        This Privacy Policy describes our policies and procedures regarding the collection, use, and
+                        disclosure of your information when you use the Service and describes your privacy rights and
+                        how the law protects you.
+                    </p>
+
+                    <!-- Meta Strip -->
+                    <div class="hero-meta-strip">
+                        <div class="hero-meta-item">
+                            <span class="live-pulse"></span>
+                            <span><strong>Status:</strong> Active &amp; Legally Binding</span>
+                        </div>
+                        <div class="hero-meta-item">
+                            <i class="fa-regular fa-calendar-check"></i>
+                            <span><strong>Last Updated:</strong> October 2026</span>
+                        </div>
+                        <div class="hero-meta-item">
+                            <i class="fa-solid fa-building-shield"></i>
+                            <span><strong>Entity:</strong> Growth India</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Action Toolbar -->
+                <div class="hero-actions">
+                    <button class="btn-policy-action btn-action-outline" onclick="window.print()" title="Print this Privacy Policy">
+                        <i class="fa-solid fa-print"></i> Print Policy
+                    </button>
+                    <a href="Contactus.html" class="btn-policy-action btn-action-primary">
+                        <i class="fa-solid fa-headset"></i> Contact Privacy Team
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- ========================================================
+             2. TRUST PILLARS STRIP (Key Guarantees)
+             ======================================================== -->
+        <section class="trust-pillars-grid" aria-label="Growth India Privacy Guarantees">
+            <div class="trust-pillar-card">
+                <div class="trust-icon-box">
+                    <i class="fa-solid fa-user-shield"></i>
+                </div>
+                <div class="trust-info">
+                    <h4>Consent-Driven</h4>
+                    <p>Information collected strictly with your informed consent.</p>
+                </div>
+            </div>
+
+            <div class="trust-pillar-card">
+                <div class="trust-icon-box">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <div class="trust-info">
+                    <h4>Encrypted &amp; Secure</h4>
+                    <p>Protected by enterprise security &amp; encryption protocols.</p>
+                </div>
+            </div>
+
+            <div class="trust-pillar-card">
+                <div class="trust-icon-box">
+                    <i class="fa-solid fa-ban"></i>
+                </div>
+                <div class="trust-info">
+                    <h4>No Unauthorized Sale</h4>
+                    <p>We never sell your personally identifiable information.</p>
+                </div>
+            </div>
+
+            <div class="trust-pillar-card">
+                <div class="trust-icon-box">
+                    <i class="fa-solid fa-sliders"></i>
+                </div>
+                <div class="trust-info">
+                    <h4>Full Data Control</h4>
+                    <p>Manage, modify, or disable permissions at any time.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================
+             3. MAIN 2-COLUMN POLICY LAYOUT
+             ======================================================== -->
+        <div class="policy-layout-grid">
+
+            <!-- --- STICKY SIDEBAR NAVIGATION --- -->
+            <aside class="policy-sidebar" aria-label="Privacy Policy Table of Contents">
+                
+                <div class="sidebar-nav-card">
+                    <div class="sidebar-title">
+                        <i class="fa-solid fa-list-ul"></i> Table of Contents
+                    </div>
+
+                    <!-- Instant Filter Search -->
+                    <div class="sidebar-search-wrap">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <input type="text" id="policySearchInput" class="sidebar-search-input"
+                            placeholder="Search in policy..." aria-label="Search within privacy policy">
+                    </div>
+
+                    <nav>
+                        <ul class="policy-nav-list" id="policyNavList">
+                            <li>
+                                <a href="#introduction" class="policy-nav-link active">
+                                    <span>1. Introduction &amp; Consent</span>
+                                    <span class="nav-num">01</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#definitions" class="policy-nav-link">
+                                    <span>2. Definitions</span>
+                                    <span class="nav-num">02</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#personal-data" class="policy-nav-link">
+                                    <span>3. Personal Data</span>
+                                    <span class="nav-num">03</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#usage-data" class="policy-nav-link">
+                                    <span>4. Usage Data &amp; Telemetry</span>
+                                    <span class="nav-num">04</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#use-of-data" class="policy-nav-link">
+                                    <span>5. Use of Personal Info</span>
+                                    <span class="nav-num">05</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#sharing-data" class="policy-nav-link">
+                                    <span>6. Sharing Your Info</span>
+                                    <span class="nav-num">06</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#contact-entity" class="policy-nav-link">
+                                    <span>7. Contact &amp; Legal Entity</span>
+                                    <span class="nav-num">07</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Official Company Entity Card in Sidebar -->
+                <div class="sidebar-entity-card">
+                    <div class="entity-header">
+                        <i class="fa-solid fa-building"></i>
+                        <h4>Growth India</h4>
+                    </div>
+                    <p class="entity-address">
+                        <strong>Registered Office:</strong><br>
+                        T 29, Second Floor Okhla Phase II, Okhla Industrial Area, New Delhi, 110020
+                    </p>
+                    <a href="Contactus.html" class="entity-contact-link">
+                        Visit Contact Page <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+
+            </aside>
+
+
+            <!-- --- MAIN POLICY CONTENT AREA --- -->
+            <main class="policy-content-area" id="policyMainContent">
+
+                <!-- SECTION 1: INTRODUCTION & CONSENT -->
+                <section class="policy-card-section" id="introduction" aria-labelledby="heading-introduction">
+                    <div class="section-header-flex">
+                        <div class="section-icon-badge">
+                            <i class="fa-solid fa-book-open"></i>
+                        </div>
+                        <div class="section-title-wrap">
+                            <h2 id="heading-introduction">1. Introduction &amp; Consent</h2>
+                            <span class="section-tagline">Scope, applicability, and legal framework</span>
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        This Privacy Policy describes our policies and procedures regarding the collection, use, and
+                        disclosure of your information when you use the Service and describes your privacy rights and
+                        how the law protects you.
+                    </p>
+
+                    <div class="policy-callout-box">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div>
+                            <strong>Explicit Consent:</strong> By using the Service, you consent to the collection and
+                            use of information in accordance with this Privacy Policy. If you do not agree with any part
+                            of this document, please refrain from accessing or utilizing the Service.
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        Growth India operates in full compliance with applicable Indian data protection frameworks,
+                        ensuring that candidate, corporate client, and partner data is handled with maximum fidelity,
+                        confidentiality, and legal security.
+                    </p>
+                </section>
+
+
+                <!-- SECTION 2: DEFINITIONS -->
+                <section class="policy-card-section" id="definitions" aria-labelledby="heading-definitions">
+                    <div class="section-header-flex">
+                        <div class="section-icon-badge">
+                            <i class="fa-solid fa-spell-check"></i>
+                        </div>
+                        <div class="section-title-wrap">
+                            <h2 id="heading-definitions">2. Definitions</h2>
+                            <span class="section-tagline">Standardized legal terms for the purposes of this Privacy Policy</span>
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        For the purposes of this Privacy Policy, the following terms have specific meanings as defined below:
+                    </p>
+
+                    <div class="definitions-grid">
+
+                        <!-- Definition 1: Account -->
+                        <div class="definition-card">
+                            <div class="def-top">
+                                <span class="def-badge">01</span>
+                                <h3 class="def-term">Account</h3>
+                            </div>
+                            <p class="def-desc">
+                                Means a unique account created for you to access our Service or parts of our Service.
+                            </p>
+                        </div>
+
+                        <!-- Definition 2: Service -->
+                        <div class="definition-card">
+                            <div class="def-top">
+                                <span class="def-badge">02</span>
+                                <h3 class="def-term">Service</h3>
+                            </div>
+                            <p class="def-desc">
+                                Means the application provided by Growth India.
+                            </p>
+                        </div>
+
+                        <!-- Definition 3: Company (Full Width) -->
+                        <div class="definition-card def-full-width">
+                            <div class="def-top">
+                                <span class="def-badge">03</span>
+                                <h3 class="def-term">Company</h3>
+                            </div>
+                            <p class="def-desc">
+                                Refers to <strong>Growth India</strong>, located at <strong>T 29, Second Floor Okhla Phase II, Okhla Industrial Area, New Delhi, 110020</strong>.
+                            </p>
+                        </div>
+
+                        <!-- Definition 4: Service Provider (Full Width) -->
+                        <div class="definition-card def-full-width">
+                            <div class="def-top">
+                                <span class="def-badge">04</span>
+                                <h3 class="def-term">Service Provider</h3>
+                            </div>
+                            <p class="def-desc">
+                                Means any natural or legal person who processes data on behalf of the Company. It refers
+                                to third parties employed by the Company to facilitate the Service, to provide the
+                                Service on behalf of the Company, to perform services related to the Service, or to
+                                assist the Company in analyzing how the Service is used.
+                            </p>
+                        </div>
+
+                        <!-- Definition 5: Usage Data -->
+                        <div class="definition-card">
+                            <div class="def-top">
+                                <span class="def-badge">05</span>
+                                <h3 class="def-term">Usage Data</h3>
+                            </div>
+                            <p class="def-desc">
+                                Refers to data automatically collected, generated through the use of the Service or by
+                                the Service infrastructure itself.
+                            </p>
+                        </div>
+
+                        <!-- Definition 6: Customer -->
+                        <div class="definition-card">
+                            <div class="def-top">
+                                <span class="def-badge">06</span>
+                                <h3 class="def-term">Customer</h3>
+                            </div>
+                            <p class="def-desc">
+                                Identifies the individual accessing or using the Service, or the company or other
+                                entity through which that individual is accessing or using the Service.
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- SECTION 3: PERSONAL DATA -->
+                <section class="policy-card-section" id="personal-data" aria-labelledby="heading-personal-data">
+                    <div class="section-header-flex">
+                        <div class="section-icon-badge">
+                            <i class="fa-solid fa-id-card"></i>
+                        </div>
+                        <div class="section-title-wrap">
+                            <h2 id="heading-personal-data">3. Personal Data</h2>
+                            <span class="section-tagline">Personally identifiable information collected during usage</span>
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        While using Our Service, We may ask you to provide us with certain personally identifiable
+                        information that can be used to contact or identify You. Personally identifiable information
+                        may include, but is not limited to:
+                    </p>
+
+                    <!-- Interactive Data Pills -->
+                    <div class="personal-data-pills">
+                        <div class="data-pill-card">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>Email Address</span>
+                        </div>
+                        <div class="data-pill-card">
+                            <i class="fa-regular fa-user"></i>
+                            <span>Full Name</span>
+                        </div>
+                        <div class="data-pill-card">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Phone Number</span>
+                        </div>
+                        <div class="data-pill-card">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>Professional Background</span>
+                        </div>
+                        <div class="data-pill-card">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>City &amp; Postal Address</span>
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        This information is gathered primarily when candidates apply for job opportunities, companies
+                        request manpower/staffing proposals, or users contact us through our website forms and inquiry
+                        channels.
+                    </p>
+                </section>
+
+
+                <!-- SECTION 4: USAGE DATA & TELEMETRY -->
+                <section class="policy-card-section" id="usage-data" aria-labelledby="heading-usage-data">
+                    <div class="section-header-flex">
+                        <div class="section-icon-badge">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="section-title-wrap">
+                            <h2 id="heading-usage-data">4. Usage Data &amp; Telemetry</h2>
+                            <span class="section-tagline">Automated diagnostic and infrastructure data collection</span>
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        Usage Data is collected automatically when using the Service.
+                    </p>
+
+                    <!-- Technical Telemetry Box -->
+                    <div class="telemetry-specs-box">
+                        <h4><i class="fa-solid fa-laptop-code"></i> Standard Automated Device Telemetry</h4>
+                        <p class="policy-text" style="font-size: 13.5px; margin-bottom: 12px;">
+                            Usage Data may include information such as:
+                        </p>
+                        <ul class="telemetry-list">
+                            <li class="telemetry-item">
+                                <span class="telemetry-bullet"></span>
+                                <span>Your Device's Internet Protocol address (e.g., IP address)</span>
+                            </li>
+                            <li class="telemetry-item">
+                                <span class="telemetry-bullet"></span>
+                                <span>Browser type and browser version</span>
+                            </li>
+                            <li class="telemetry-item">
+                                <span class="telemetry-bullet"></span>
+                                <span>The pages of our Service that You visit</span>
+                            </li>
+                            <li class="telemetry-item">
+                                <span class="telemetry-bullet"></span>
+                                <span>The time and date of Your visit</span>
+                            </li>
+                            <li class="telemetry-item">
+                                <span class="telemetry-bullet"></span>
+                                <span>The time spent on those pages</span>
+                            </li>
+                            <li class="telemetry-item">
+                                <span class="telemetry-bullet"></span>
+                                <span>Unique device identifiers and diagnostic data</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- Mobile Device Telemetry -->
+                    <div class="mobile-telemetry-card">
+                        <h4><i class="fa-solid fa-mobile-screen-button"></i> Mobile Device Access</h4>
+                        <p class="policy-text" style="font-size: 14px; margin-bottom: 0;">
+                            When You access the Service by or through a mobile device, We may collect certain information
+                            automatically, including, but not limited to, the type of mobile device You use, Your mobile
+                            device unique ID, the IP address of Your mobile device, Your mobile operating system, the
+                            type of mobile Internet browser You use, unique device identifiers, and other diagnostic data.
+                        </p>
+
+                        <div class="device-control-box">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <span>You can enable or disable access to this information at any time from your device settings.</span>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- SECTION 5: USE OF PERSONAL INFORMATION -->
+                <section class="policy-card-section" id="use-of-data" aria-labelledby="heading-use-of-data">
+                    <div class="section-header-flex">
+                        <div class="section-icon-badge">
+                            <i class="fa-solid fa-gears"></i>
+                        </div>
+                        <div class="section-title-wrap">
+                            <h2 id="heading-use-of-data">5. Use of Personal Information</h2>
+                            <span class="section-tagline">Explicit operational and communication purposes</span>
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        We may use Personal Data for the following purposes:
+                    </p>
+
+                    <div class="purpose-cards-stack">
+                        
+                        <!-- Purpose 1 -->
+                        <div class="purpose-card">
+                            <div class="purpose-num-badge">1</div>
+                            <div class="purpose-content">
+                                <h4>To Provide and Maintain Our Services</h4>
+                                <p>Including monitoring the usage, stability, performance, and security of our Services and application infrastructure.</p>
+                            </div>
+                        </div>
+
+                        <!-- Purpose 2 -->
+                        <div class="purpose-card">
+                            <div class="purpose-num-badge">2</div>
+                            <div class="purpose-content">
+                                <h4>To Contact You</h4>
+                                <p>To contact You by email, telephone calls, SMS, or other equivalent forms of electronic communication regarding updates, staffing inquiries, or recruitment requests.</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- SECTION 6: SHARING YOUR PERSONAL INFORMATION -->
+                <section class="policy-card-section" id="sharing-data" aria-labelledby="heading-sharing-data">
+                    <div class="section-header-flex">
+                        <div class="section-icon-badge">
+                            <i class="fa-solid fa-share-nodes"></i>
+                        </div>
+                        <div class="section-title-wrap">
+                            <h2 id="heading-sharing-data">6. Sharing Your Personal Information</h2>
+                            <span class="section-tagline">Circumstances under which personal information may be disclosed</span>
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        We may share your personal information in the following situations:
+                    </p>
+
+                    <div class="sharing-scenarios-grid">
+
+                        <!-- Scenario 1: Service Providers -->
+                        <div class="scenario-card">
+                            <div>
+                                <div class="scenario-top">
+                                    <div class="scenario-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+                                    <h4>With Service Providers</h4>
+                                </div>
+                                <p class="scenario-body">
+                                    We may share Your personal information with Service Providers to monitor and analyze the
+                                    use of our Service, and to contact You.
+                                </p>
+                            </div>
+                            <span class="scenario-status-pill"><i class="fa-solid fa-check"></i> Contractually Protected</span>
+                        </div>
+
+                        <!-- Scenario 2: Business Transfers -->
+                        <div class="scenario-card">
+                            <div>
+                                <div class="scenario-top">
+                                    <div class="scenario-icon"><i class="fa-solid fa-arrow-right-arrow-left"></i></div>
+                                    <h4>For Business Transfers</h4>
+                                </div>
+                                <p class="scenario-body">
+                                    We may share or transfer Your personal information in connection with, or during
+                                    negotiations of, any merger, sale of Company assets, financing, or acquisition of all
+                                    or a portion of Our business to another company. We will notify you before your personal
+                                    information is transferred and becomes subject to a different privacy policy.
+                                </p>
+                            </div>
+                            <span class="scenario-status-pill"><i class="fa-solid fa-bell"></i> Advance Notification</span>
+                        </div>
+
+                        <!-- Scenario 3: Affiliates -->
+                        <div class="scenario-card">
+                            <div>
+                                <div class="scenario-top">
+                                    <div class="scenario-icon"><i class="fa-solid fa-sitemap"></i></div>
+                                    <h4>With Affiliates</h4>
+                                </div>
+                                <p class="scenario-body">
+                                    We may share Your information with Our affiliates, in which case we will require those
+                                    affiliates to honor this Privacy Policy.
+                                </p>
+                            </div>
+                            <span class="scenario-status-pill"><i class="fa-solid fa-shield"></i> Policy Binding</span>
+                        </div>
+
+                        <!-- Scenario 4: With Consent -->
+                        <div class="scenario-card">
+                            <div>
+                                <div class="scenario-top">
+                                    <div class="scenario-icon"><i class="fa-solid fa-thumbs-up"></i></div>
+                                    <h4>With Your Consent</h4>
+                                </div>
+                                <p class="scenario-body">
+                                    We may disclose your personal information for other purposes with your consent.
+                                </p>
+                            </div>
+                            <span class="scenario-status-pill"><i class="fa-solid fa-key"></i> Explicit Authorization</span>
+                        </div>
+
+                    </div>
+                </section>
+
+
+                <!-- SECTION 7: CONTACT & LEGAL ENTITY FINAL CARD -->
+                <section class="policy-card-section" id="contact-entity" aria-labelledby="heading-contact-entity">
+                    <div class="section-header-flex">
+                        <div class="section-icon-badge">
+                            <i class="fa-solid fa-envelope-open-text"></i>
+                        </div>
+                        <div class="section-title-wrap">
+                            <h2 id="heading-contact-entity">7. Contact &amp; Legal Entity</h2>
+                            <span class="section-tagline">How to reach Growth India for privacy inquiries</span>
+                        </div>
+                    </div>
+
+                    <p class="policy-text">
+                        If you have questions, feedback, or requests concerning this Privacy Policy, your personal
+                        information, or your data rights, please contact Growth India directly using our registered office
+                        details below:
+                    </p>
+
+                    <div class="contact-cta-card">
+                        <div class="contact-cta-text">
+                            <h3>Growth India Privacy &amp; Legal Division</h3>
+                            <p>
+                                <strong>Registered Address:</strong> T 29, Second Floor Okhla Phase II, Okhla Industrial Area, New Delhi, 110020.<br>
+                                Division of PPM Business Management Pvt. Ltd.
+                            </p>
+                        </div>
+                        <div class="contact-cta-btns">
+                            <a href="Contactus.html" class="btn-cta-white">
+                                <i class="fa-solid fa-paper-plane"></i> Contact Us
+                            </a>
+                            <a href="aboutUs.html" class="btn-policy-action btn-action-outline">
+                                <i class="fa-solid fa-building"></i> About Growth India
+                            </a>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Floating Back to Top Button -->
+    <button class="btn-back-top" id="btnBackTop" aria-label="Scroll back to top" title="Scroll back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- ========================================================
+         SCRIPTS:
+         1. Interactive ScrollSpy Navigation
+         2. Real-Time Table of Contents Search / Filter
+         3. Floating Back to Top Control
+         ======================================================== -->
+    <script>
+        (function () {
+            // 1. ScrollSpy Navigation for Active Link Highlight
+            const sections = document.querySelectorAll('.policy-card-section');
+            const navLinks = document.querySelectorAll('.policy-nav-link');
+
+            function updateActiveNavLink() {
+                let currentSectionId = '';
+                const scrollPosition = window.pageYOffset + 180;
+
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.offsetHeight;
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        currentSectionId = section.getAttribute('id');
+                    }
+                });
+
+                if (currentSectionId) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === '#' + currentSectionId) {
+                            link.classList.add('active');
+                        }
+                    });
+                }
+            }
+
+            window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+            updateActiveNavLink();
+
+            // 2. Real-time Search Filter for Policy Content
+            const searchInput = document.getElementById('policySearchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', function (e) {
+                    const query = e.target.value.toLowerCase().trim();
+
+                    sections.forEach(section => {
+                        const text = section.innerText.toLowerCase();
+                        if (query === '' || text.includes(query)) {
+                            section.style.display = 'block';
+                        } else {
+                            section.style.display = 'none';
+                        }
+                    });
+
+                    // Also filter sidebar links
+                    navLinks.forEach(link => {
+                        const linkText = link.innerText.toLowerCase();
+                        const targetId = link.getAttribute('href').substring(1);
+                        const targetSection = document.getElementById(targetId);
+
+                        if (query === '' || linkText.includes(query) || (targetSection && targetSection.innerText.toLowerCase().includes(query))) {
+                            link.parentElement.style.display = 'block';
+                        } else {
+                            link.parentElement.style.display = 'none';
+                        }
+                    });
+                });
+            }
+
+            // 3. Floating Back to Top Controller
+            const btnBackTop = document.getElementById('btnBackTop');
+            if (btnBackTop) {
+                window.addEventListener('scroll', function () {
+                    if (window.pageYOffset > 400) {
+                        btnBackTop.classList.add('show');
+                    } else {
+                        btnBackTop.classList.remove('show');
+                    }
+                }, { passive: true });
+
+                btnBackTop.addEventListener('click', function () {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

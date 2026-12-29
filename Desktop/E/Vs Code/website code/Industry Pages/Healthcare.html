@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Industry & Medical Recruitment Solutions - Growth India</title>
+    
+    <!-- Google Fonts for Clean Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Modern Medical & Healthcare Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Fallback imports in case only <style>...</script> is pasted into WordPress/Elementor */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f3fbf9;
+            color: #1e3a8a;
+            overflow-x: hidden;
+            padding-top: 30px;
+        }
+
+        /* --- SMOOTH STARTING KEYFRAME ANIMATIONS --- */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(24px); filter: blur(3px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes subtitleSlide {
+            0% { opacity: 0; transform: translateX(-15px); letter-spacing: 2px; }
+            100% { opacity: 1; transform: translateX(0); letter-spacing: 0.8px; }
+        }
+
+        @keyframes imageReveal {
+            0% { opacity: 0; transform: scale(0.96) rotate(-1deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .corporate-container {
+            max-width: 95%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* --- SECTION 1: ASYMMETRICAL HERO --- */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 130px;
+            padding-bottom: 35px;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge-corporate {
+            color: #00876c;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            animation: subtitleSlide 0.6s ease-out both;
+        }
+
+        .hero-title {
+            color: #0b1c39;
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.8px;
+            margin-bottom: 25px;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+        }
+
+        .hero-title span {
+            color: #00876c;
+        }
+
+        .hero-desc {
+            color: #1e3a8a;
+            font-size: 19px;
+            line-height: 1.65;
+            margin-bottom: 38px;
+            max-width: 720px;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+        }
+
+        .btn-explore {
+            background-color: #00876c;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(0, 135, 108, 0.2);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn-explore:hover {
+            background-color: #006e57;
+            transform: translateY(-2px);
+        }
+
+        .btn-learn {
+            color: #00876c;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+
+        .btn-learn:hover {
+            gap: 12px;
+        }
+
+        .btn-arrow-svg {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-learn:hover .btn-arrow-svg,
+        .btn-hire-now:hover .btn-arrow-svg {
+            transform: translateX(4px);
+        }
+
+        .hero-right {
+            position: relative;
+            animation: imageReveal 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.25s both;
+        }
+
+        .image-frame-bg {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 40px);
+            height: calc(100% + 40px);
+            background: linear-gradient(135deg, rgba(0, 135, 108, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: 1;
+        }
+
+        .hero-img-wrap {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 135, 108, 0.08);
+            z-index: 2;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* --- SECTION 2: ROLES WE ELEVATE --- */
+        .roles-section {
+            margin-top: 40px;
+            padding-top: 25px;
+            margin-bottom: 90px;
+        }
+
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-header-center .badge-corporate {
+            margin-bottom: 8px;
+        }
+
+        .section-header-center h2 {
+            color: #0b1c39;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            animation: fadeUp 0.7s ease-out both;
+        }
+
+        .section-header-center p {
+            color: #1e3a8a;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 800px;
+            animation: fadeUp 0.8s ease-out 0.15s both;
+        }
+
+        .roles-asym-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .role-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid #d4ede6;
+            box-shadow: 0 4px 18px rgba(0, 135, 108, 0.03);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .role-card:nth-child(3n-2) { transform: translateY(0); animation-delay: 0.25s; }
+        .role-card:nth-child(3n-1) { transform: translateY(12px); animation-delay: 0.35s; }
+        .role-card:nth-child(3n) { transform: translateY(0); animation-delay: 0.45s; }
+
+        .role-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 10px 25px rgba(0, 135, 108, 0.08);
+            border-color: #00876c;
+        }
+
+        .badge-card {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background-color: #00876c;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(0, 87, 108, 0.15);
+        }
+
+        .role-img-box {
+            width: 100%;
+            height: 310px;
+            aspect-ratio: 3 / 4;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background-color: #e6f6f2;
+        }
+
+        .role-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.4s ease;
+        }
+
+        .role-card:hover .role-img-box img {
+            transform: scale(1.05);
+        }
+
+        .card-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card-icon-circle {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            background-color: #e6f6f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00876c;
+            font-size: 16px;
+        }
+
+        .card-title {
+            color: #0b1c39;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .card-text {
+            color: #1e3a8a;
+            font-size: 15px;
+            line-height: 1.55;
+        }
+
+        /* --- SECTION 3: HEALTHCARE FAQ --- */
+        .faq-section {
+            background-color: #0b1c39;
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 80px 70px;
+            margin-top: 40px;
+            margin-bottom: 90px;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 32px rgba(11, 28, 57, 0.15);
+            animation: fadeUp 0.8s ease-out 0.25s both;
+        }
+
+        .faq-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #00876c 0%, #00ca9a 100%);
+        }
+
+        .faq-left h2 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            color: #ffffff !important;
+        }
+
+        .faq-left p {
+            color: #cbdbe3;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .faq-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 18px;
+            transition: all 0.3s ease;
+        }
+
+        /* Summary trigger styling (cross-browser reset for details marker) */
+        summary.faq-trigger,
+        .faq-trigger {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 17.5px;
+            font-weight: 700;
+            text-align: left;
+            width: 100%;
+            cursor: pointer;
+            padding: 10px 0;
+            transition: color 0.25s ease;
+            list-style: none;
+            outline: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        summary.faq-trigger::-webkit-details-marker,
+        .faq-trigger::-webkit-details-marker {
+            display: none !important;
+        }
+
+        summary.faq-trigger::marker,
+        .faq-trigger::marker {
+            display: none !important;
+        }
+
+        .faq-question-text {
+            flex: 1;
+            padding-right: 20px;
+            line-height: 1.45;
+        }
+
+        .faq-trigger:hover,
+        summary.faq-trigger:hover {
+            color: #a4e5d7;
+        }
+
+        .faq-icon-arrow {
+            font-size: 14px;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+            color: #00876c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Answers styled with crisp typography and spacing */
+        .faq-content {
+            color: #cbdbe3;
+            font-size: 15.5px;
+            line-height: 1.65;
+            padding-top: 12px;
+            padding-bottom: 6px;
+        }
+
+        /* Smooth reveal animation */
+        @keyframes faqSlideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Opened State Styles (Active via native details[open] or .active class) */
+        details.faq-item[open] > summary.faq-trigger,
+        .faq-item.active .faq-trigger {
+            color: #00ca9a !important;
+        }
+
+        details.faq-item[open] .faq-icon-arrow,
+        .faq-item.active .faq-icon-arrow {
+            transform: rotate(180deg);
+            color: #00ca9a !important;
+        }
+
+        details.faq-item[open] .faq-content,
+        .faq-item.active .faq-content {
+            display: block !important;
+            animation: faqSlideDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* --- SECTION 4: CALL TO ACTION BANNER --- */
+        .impact-banner {
+            background: linear-gradient(135deg, #0b1c39 0%, #00473a 100%);
+            border-radius: 20px;
+            padding: 60px 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 135, 108, 0.15);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.8s ease-out 0.3s both;
+        }
+
+        .impact-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 50%;
+            background: radial-gradient(circle at right, rgba(0, 135, 108, 0.12) 0%, transparent 80%);
+            pointer-events: none;
+        }
+
+        .banner-text-wrap {
+            max-width: 820px;
+            z-index: 2;
+        }
+
+        .banner-text-wrap h3 {
+            color: #ffffff;
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .banner-text-wrap p {
+            color: #cbdbe3;
+            font-size: 17.5px;
+            font-weight: 400;
+        }
+
+        .btn-hire-now {
+            background-color: #00876c;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 18px 44px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 135, 108, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .btn-hire-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 135, 108, 0.4);
+            background-color: #006e57;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 48px; }
+            .roles-asym-flow { gap: 25px; }
+        }
+
+        @media (max-width: 992px) {
+            .corporate-container { padding: 0 20px; }
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                margin-bottom: 80px;
+            }
+            .hero-left h1 { font-size: 42px; }
+            .hero-img { height: 380px; }
+            .roles-asym-flow { grid-template-columns: repeat(2, 1fr); }
+            .role-card { transform: none !important; }
+            .faq-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 50px 30px;
+            }
+            .impact-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 25px;
+                padding: 40px 30px;
+            }
+            .btn-hire-now { width: 100%; justify-content: center; }
+        }
+
+        @media (max-width: 600px) {
+            .roles-asym-flow { grid-template-columns: 1fr; }
+            .hero-img { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="corporate-container">
+
+        <!-- SECTION 1: ASYMMETRICAL HERO -->
+        <section class="hero-section">
+            <div class="hero-left">
+                <div class="badge-corporate">Healthcare & Medical Solutions</div>
+                <h1 class="hero-title">Elevating Clinical <span>Healthcare</span> Excellence</h1>
+                <p class="hero-desc">
+                    Crucial for public health and well-being, the Healthcare sector covers the full spectrum from direct patient care and cutting-edge clinical research to specialized hospital administration and robust support systems. We connect hospitals, health systems, and healthtech innovators with dedicated professionals who uphold the highest standards of ethical patient care, therapeutic innovation, and regulatory compliance.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#roles" class="btn-explore">Explore Our Roles</a>
+                    <a href="https://growthindia.co/contact/" class="btn-learn">
+                        Learn More
+                        <svg class="btn-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="image-frame-bg"></div>
+                <div class="hero-img-wrap">
+                    <img src="https://images.pexels.com/photos/5452247/pexels-photo-5452247.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Compassionate Healthcare Professionals Caring for a Patient" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ROLES SHOWCASE -->
+        <section class="roles-section" id="roles">
+            <div class="section-header-center">
+                <div class="badge-corporate">Clinical & Operational Rigor</div>
+                <h2>High-Impact Healthcare Roles We Power</h2>
+                <p>Connecting Hospitals, Health Systems, Pharmaceuticals, Biotechnology, Diagnostics, and HealthTech organizations with credentialed, compassionate talent across the entire healthcare ecosystem.</p>
+            </div>
+
+            <div class="roles-asym-flow">
+                <!-- Card 1 -->
+                <div class="role-card">
+                    <span class="badge-card">PATIENT CARE</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/6129242/pexels-photo-6129242.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Registered Nurse (RN)">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-user-nurse"></i></div>
+                        <h3 class="card-title">Registered Nurse (RN)</h3>
+                    </div>
+                    <p class="card-text">Skilled in patient assessment, medication administration, and coordinated care to deliver high-quality treatment and patient comfort.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="role-card">
+                    <span class="badge-card">MEDICAL LEADERSHIP</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="General Physician">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-user-doctor"></i></div>
+                        <h3 class="card-title">General Physician</h3>
+                    </div>
+                    <p class="card-text">Experienced physician specializing in diagnosis, treatment, and preventive healthcare with a strong commitment to compassionate care.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="role-card">
+                    <span class="badge-card">DIAGNOSTICS</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/8943084/pexels-photo-8943084.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Medical Laboratory Technician">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-microscope"></i></div>
+                        <h3 class="card-title">Medical Laboratory Technician</h3>
+                    </div>
+                    <p class="card-text">Detail-oriented technician performing sample collection, laboratory testing, and data analysis while ensuring protocol compliance.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="role-card">
+                    <span class="badge-card">PHARMACY</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=600&q=80" alt="Pharmacist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-prescription-bottle-medical"></i></div>
+                        <h3 class="card-title">Pharmacist</h3>
+                    </div>
+                    <p class="card-text">Responsible professional skilled in dispensing medication, patient counseling, and collaborating for safe, optimized drug therapies.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="role-card">
+                    <span class="badge-card">IMAGING</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80" alt="Radiology Technician">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-x-ray"></i></div>
+                        <h3 class="card-title">Radiology Technician</h3>
+                    </div>
+                    <p class="card-text">Technically skilled in performing X-ray, CT, and MRI procedures while ensuring patient radiation safety and accurate diagnostic imaging.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="role-card">
+                    <span class="badge-card">OPERATIONS</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/5722160/pexels-photo-5722160.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Hospital Administrator">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-hospital-user"></i></div>
+                        <h3 class="card-title">Hospital Administrator</h3>
+                    </div>
+                    <p class="card-text">Efficiently manages daily hospital operations, staff coordination, healthcare budgeting, and patient care workflows.</p>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="role-card">
+                    <span class="badge-card">CLINICAL SUPPORT</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=600&q=80" alt="Healthcare Assistant (HCA)">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-hand-holding-medical"></i></div>
+                        <h3 class="card-title">Healthcare Assistant (HCA)</h3>
+                    </div>
+                    <p class="card-text">Supports nursing staff by assisting patients with daily living needs, vital checks, and maintaining sanitized patient environments.</p>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="role-card">
+                    <span class="badge-card">EMERGENCY</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1584515933487-779824d29309?auto=format&fit=crop&w=600&q=80" alt="Emergency Room Nurse">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-truck-medical"></i></div>
+                        <h3 class="card-title">Emergency Room Nurse</h3>
+                    </div>
+                    <p class="card-text">Specialized in rapid triage, trauma stabilization, resuscitation, and delivering critical patient interventions in fast-paced ER units.</p>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="role-card">
+                    <span class="badge-card">HYGIENE</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1584744982491-665216d95f8b?auto=format&fit=crop&w=600&q=80" alt="Hospital Cleaner / Sanitation Worker">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-pump-soap"></i></div>
+                        <h3 class="card-title">Hospital Cleaner / Sanitation</h3>
+                    </div>
+                    <p class="card-text">Reliable worker responsible for clinical-grade disinfection, infection prevention, waste bio-safety, and sterile hospital rooms.</p>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="role-card">
+                    <span class="badge-card">FRONT DESK</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&w=600&q=80" alt="Hospital Receptionist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-hospital"></i></div>
+                        <h3 class="card-title">Hospital Receptionist</h3>
+                    </div>
+                    <p class="card-text">Coordinates patient admissions, manages appointments, handles medical records inquiries, and provides warm, empathetic guidance.</p>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="role-card">
+                    <span class="badge-card">SURGICAL</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=600&q=80" alt="Operation Theatre Technician">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-heart-pulse"></i></div>
+                        <h3 class="card-title">Operation Theatre Technician</h3>
+                    </div>
+                    <p class="card-text">Assists surgical teams, prepares sterile instruments, operates life-support machines, and ensures seamless operating room readiness.</p>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="role-card">
+                    <span class="badge-card">REHABILITATION</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Physiotherapist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-person-walking"></i></div>
+                        <h3 class="card-title">Physiotherapist</h3>
+                    </div>
+                    <p class="card-text">Designs customized recovery programs to restore mobility, alleviate acute pain, and rehabilitate patients post-surgery or trauma.</p>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="role-card">
+                    <span class="badge-card">CRITICAL CARE</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=600&q=80" alt="ICU Critical Care Specialist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-lungs"></i></div>
+                        <h3 class="card-title">ICU Critical Care Specialist</h3>
+                    </div>
+                    <p class="card-text">Highly trained in intensive monitoring, mechanical ventilation management, and life-saving protocols for critically ill patients.</p>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="role-card">
+                    <span class="badge-card">RESEARCH</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&w=600&q=80" alt="Clinical Research Coordinator">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-dna"></i></div>
+                        <h3 class="card-title">Clinical Research Coordinator</h3>
+                    </div>
+                    <p class="card-text">Manages clinical trials, ensures ethical compliance, collects accurate clinical data, and drives groundbreaking medical research.</p>
+                </div>
+
+                <!-- Card 15 -->
+                <div class="role-card">
+                    <span class="badge-card">BLOOD WORK</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1631815589968-fdb09a223b1e?auto=format&fit=crop&w=600&q=80" alt="Phlebotomist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-droplet"></i></div>
+                        <h3 class="card-title">Certified Phlebotomist</h3>
+                    </div>
+                    <p class="card-text">Expert in precise venipuncture, safe blood specimen collection, patient calm assurance, and sterile laboratory handling.</p>
+                </div>
+
+                <!-- Card 16 -->
+                <div class="role-card">
+                    <span class="badge-card">MED-TECH</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=600&q=80" alt="Biomedical Equipment Technician">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-toolbox"></i></div>
+                        <h3 class="card-title">Biomedical Equipment Tech</h3>
+                    </div>
+                    <p class="card-text">Calibrates, maintains, and repairs vital clinical machinery—including ventilators, defibrillators, monitors, and infusion systems.</p>
+                </div>
+
+                <!-- Card 17 -->
+                <div class="role-card">
+                    <span class="badge-card">GOVERNANCE</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" alt="Medical Billing & Coding Specialist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-file-waveform"></i></div>
+                        <h3 class="card-title">Medical Billing &amp; Coding</h3>
+                    </div>
+                    <p class="card-text">Navigates ICD-10 coding, insurance claims processing, compliance audits, and revenue cycle management with precision.</p>
+                </div>
+
+                <!-- Card 18 -->
+                <div class="role-card">
+                    <span class="badge-card">DIGITAL HEALTH</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Telehealth Coordinator">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-laptop-medical"></i></div>
+                        <h3 class="card-title">Telehealth Coordinator</h3>
+                    </div>
+                    <p class="card-text">Connects remote patients with specialists via digital platforms, coordinating virtual consultations and remote care workflows.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: HEALTHCARE FAQ -->
+        <section class="faq-section">
+            <div class="faq-left">
+                <h2>Healthcare FAQ's</h2>
+                <p>Get answers on how we empower clinical institutions, research facilities, and medical brands with credentialed, high-trust healthcare talent.</p>
+            </div>
+            <div class="faq-accordion">
+                <!-- FAQ Item 1 (Open by default as per design requirement) -->
+                <details class="faq-item" name="healthcare-faq" open>
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">1. How does Growth India support the staffing needs of healthcare organizations?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        Growth India delivers end-to-end healthcare recruitment by sourcing credentialed, highly skilled clinical and non-clinical talent across hospitals, clinics, diagnostic centers, and healthtech enterprises. We rigorously screen candidates for clinical expertise, verified certifications, empathy, and adherence to international safety and care standards, ensuring rapid, reliable workforce deployment.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="faq-item" name="healthcare-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">2. What healthcare professionals can Growth India help recruit?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        We recruit across the entire healthcare spectrum, including Registered Nurses (RNs), General Physicians, Specialist Doctors, Hospital Administrators, Pharmacists, Medical Laboratory Technicians, Radiology Specialists, Emergency Room Staff, Operation Theatre Technicians, and Patient Support Specialists.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="faq-item" name="healthcare-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">3. Which types of healthcare organizations can Growth India support?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        We support a broad spectrum of healthcare entities—including multi-specialty hospitals, private clinics, diagnostic and pathology laboratories, pharmaceutical companies, biotechnology firms, medical device manufacturers, health insurance firms, and digital health / telemedicine platforms.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="faq-item" name="healthcare-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">4. How does specialized healthcare recruitment support patient care and compliance?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        By meticulously evaluating credentials, regulatory compliance, HIPAA/NABH protocols, and clinical aptitude, our talent solutions reduce medical errors, ensure strict adherence to clinical governance, optimize patient-to-staff ratios, and elevate overall patient recovery and satisfaction rates.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CALL TO ACTION BANNER -->
+        <section class="impact-banner">
+            <div class="banner-text-wrap">
+                <h3>Ready to Transform Your Healthcare Talent Pipeline?</h3>
+                <p>Partner with Growth India to secure compassionate, credentialed professionals who elevate patient outcomes, streamline clinical workflows, and drive organizational excellence.</p>
+            </div>
+            <a href="https://growthindia.co/contact/" target="_blank" rel="noopener noreferrer" class="btn-hire-now">
+                Contact Us
+                <svg class="btn-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </section>
+
+    </div>
+
+    <!-- FAIL-SAFE ACCORDION CONTROLLER -->
+    <script>
+        (function() {
+            function initAccordion() {
+                var faqItems = document.querySelectorAll('details.faq-item');
+                if (!faqItems || faqItems.length === 0) return;
+
+                faqItems.forEach(function(item) {
+                    item.addEventListener('toggle', function() {
+                        if (this.open) {
+                            faqItems.forEach(function(other) {
+                                if (other !== item && other.open) {
+                                    other.removeAttribute('open');
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Execute immediately if DOM is ready, otherwise listen to DOMContentLoaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAccordion);
+            } else {
+                initAccordion();
+            }
+        })();
+    </script>
+
+</body>
+</html>

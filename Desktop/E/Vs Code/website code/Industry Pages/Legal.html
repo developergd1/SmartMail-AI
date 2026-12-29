@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal & Corporate Governance Recruitment Solutions - Growth India</title>
+    
+    <!-- Google Fonts for Clean Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Modern Legal, Justice & Compliance Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Fallback imports in case only <style>...</script> is pasted into WordPress/Elementor */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f3fbf9;
+            color: #1e3a8a;
+            overflow-x: hidden;
+            padding-top: 30px;
+        }
+
+        p {
+            text-align: justify;
+        }
+
+        /* --- SMOOTH STARTING KEYFRAME ANIMATIONS --- */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(24px); filter: blur(3px); }
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+        }
+
+        @keyframes subtitleSlide {
+            0% { opacity: 0; transform: translateX(-15px); letter-spacing: 2px; }
+            100% { opacity: 1; transform: translateX(0); letter-spacing: 0.8px; }
+        }
+
+        @keyframes imageReveal {
+            0% { opacity: 0; transform: scale(0.96) rotate(-1deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+
+        .corporate-container {
+            max-width: 95%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* --- SECTION 1: ASYMMETRICAL HERO --- */
+        .hero-section {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            align-items: center;
+            margin-bottom: 130px;
+            padding-bottom: 35px;
+        }
+
+        .hero-left {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .badge-corporate {
+            color: #00876c;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            animation: subtitleSlide 0.6s ease-out both;
+        }
+
+        .hero-title {
+            color: #0b1c39;
+            font-size: 58px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.8px;
+            margin-bottom: 25px;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+        }
+
+        .hero-title span {
+            color: #00876c;
+        }
+
+        .hero-desc {
+            color: #1e3a8a;
+            font-size: 19px;
+            line-height: 1.65;
+            margin-bottom: 38px;
+            max-width: 720px;
+            text-align: justify;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+        }
+
+        .hero-ctas {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+        }
+
+        .btn-explore {
+            background-color: #00876c;
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 15px;
+            box-shadow: 0 4px 15px rgba(0, 135, 108, 0.2);
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+
+        .btn-explore:hover {
+            background-color: #006e57;
+            transform: translateY(-2px);
+        }
+
+        .btn-learn {
+            color: #00876c;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 15.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: gap 0.3s ease;
+        }
+
+        .btn-learn:hover {
+            gap: 12px;
+        }
+
+        .btn-arrow-svg {
+            width: 16px;
+            height: 16px;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-learn:hover .btn-arrow-svg,
+        .btn-hire-now:hover .btn-arrow-svg {
+            transform: translateX(4px);
+        }
+
+        .hero-right {
+            position: relative;
+            animation: imageReveal 0.9s cubic-bezier(0.25, 1, 0.5, 1) 0.25s both;
+        }
+
+        .image-frame-bg {
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            width: calc(100% + 40px);
+            height: calc(100% + 40px);
+            background: linear-gradient(135deg, rgba(0, 135, 108, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            z-index: 1;
+        }
+
+        .hero-img-wrap {
+            position: relative;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 12px 36px rgba(0, 135, 108, 0.08);
+            z-index: 2;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 520px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        /* --- SECTION 2: ROLES WE ELEVATE --- */
+        .roles-section {
+            margin-top: 40px;
+            padding-top: 25px;
+            margin-bottom: 90px;
+        }
+
+        .section-header-center {
+            text-align: center;
+            margin-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .section-header-center .badge-corporate {
+            margin-bottom: 8px;
+        }
+
+        .section-header-center h2 {
+            color: #0b1c39;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            animation: fadeUp 0.7s ease-out both;
+        }
+
+        .section-header-center p {
+            color: #1e3a8a;
+            font-size: 17px;
+            line-height: 1.6;
+            max-width: 840px;
+            text-align: justify;
+            animation: fadeUp 0.8s ease-out 0.15s both;
+        }
+
+        .roles-asym-flow {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 35px;
+        }
+
+        .role-card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid #d4ede6;
+            box-shadow: 0 4px 18px rgba(0, 135, 108, 0.03);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.4s ease, border-color 0.4s ease;
+            animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        .role-card:nth-child(3n-2) { transform: translateY(0); animation-delay: 0.25s; }
+        .role-card:nth-child(3n-1) { transform: translateY(12px); animation-delay: 0.35s; }
+        .role-card:nth-child(3n) { transform: translateY(0); animation-delay: 0.45s; }
+
+        .role-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 10px 25px rgba(0, 135, 108, 0.08);
+            border-color: #00876c;
+        }
+
+        .badge-card {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            background-color: #00876c;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            z-index: 5;
+            box-shadow: 0 4px 10px rgba(0, 87, 108, 0.15);
+        }
+
+        .role-img-box {
+            width: 100%;
+            height: 310px;
+            aspect-ratio: 3 / 4;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 24px;
+            background-color: #e6f6f2;
+        }
+
+        .role-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+
+        .role-card:hover .role-img-box img {
+            transform: scale(1.05);
+        }
+
+        .card-meta-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+
+        .card-icon-circle {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+            background-color: #e6f6f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #00876c;
+            font-size: 16px;
+        }
+
+        .card-title {
+            color: #0b1c39;
+            font-size: 21px;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+
+        .card-text {
+            color: #1e3a8a;
+            font-size: 15px;
+            line-height: 1.55;
+            text-align: justify;
+        }
+
+        /* --- SECTION 3: LEGAL FAQ --- */
+        .faq-section {
+            background-color: #0b1c39;
+            color: #ffffff;
+            border-radius: 24px;
+            padding: 80px 70px;
+            margin-top: 40px;
+            margin-bottom: 90px;
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 60px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 32px rgba(11, 28, 57, 0.15);
+            animation: fadeUp 0.8s ease-out 0.25s both;
+        }
+
+        .faq-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, #00876c 0%, #00ca9a 100%);
+        }
+
+        .faq-left h2 {
+            font-size: 42px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            margin-bottom: 18px;
+            color: #ffffff !important;
+        }
+
+        .faq-left p {
+            color: #cbdbe3;
+            font-size: 17px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .faq-accordion {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 18px;
+            transition: all 0.3s ease;
+        }
+
+        /* Summary trigger styling (cross-browser reset for details marker) */
+        summary.faq-trigger,
+        .faq-trigger {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 17.5px;
+            font-weight: 700;
+            text-align: left;
+            width: 100%;
+            cursor: pointer;
+            padding: 10px 0;
+            transition: color 0.25s ease;
+            list-style: none;
+            outline: none;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation;
+        }
+
+        summary.faq-trigger::-webkit-details-marker,
+        .faq-trigger::-webkit-details-marker {
+            display: none !important;
+        }
+
+        summary.faq-trigger::marker,
+        .faq-trigger::marker {
+            display: none !important;
+        }
+
+        .faq-question-text {
+            flex: 1;
+            padding-right: 20px;
+            line-height: 1.45;
+        }
+
+        .faq-trigger:hover,
+        summary.faq-trigger:hover {
+            color: #a4e5d7;
+        }
+
+        .faq-icon-arrow {
+            font-size: 14px;
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), color 0.3s ease;
+            color: #00876c;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Answers styled with crisp typography and spacing */
+        .faq-content {
+            color: #cbdbe3;
+            font-size: 15.5px;
+            line-height: 1.65;
+            padding-top: 12px;
+            padding-bottom: 6px;
+            text-align: justify;
+        }
+
+        /* Smooth reveal animation */
+        @keyframes faqSlideDown {
+            0% {
+                opacity: 0;
+                transform: translateY(-8px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Opened State Styles (Active via native details[open] or .active class) */
+        details.faq-item[open] > summary.faq-trigger,
+        .faq-item.active .faq-trigger {
+            color: #00ca9a !important;
+        }
+
+        details.faq-item[open] .faq-icon-arrow,
+        .faq-item.active .faq-icon-arrow {
+            transform: rotate(180deg);
+            color: #00ca9a !important;
+        }
+
+        details.faq-item[open] .faq-content,
+        .faq-item.active .faq-content {
+            display: block !important;
+            animation: faqSlideDown 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        /* --- SECTION 4: CALL TO ACTION BANNER --- */
+        .impact-banner {
+            background: linear-gradient(135deg, #0b1c39 0%, #00473a 100%);
+            border-radius: 20px;
+            padding: 60px 70px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 10px 30px rgba(0, 135, 108, 0.15);
+            margin-bottom: 60px;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 0.8s ease-out 0.3s both;
+        }
+
+        .impact-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            width: 50%;
+            background: radial-gradient(circle at right, rgba(0, 135, 108, 0.12) 0%, transparent 80%);
+            pointer-events: none;
+        }
+
+        .banner-text-wrap {
+            max-width: 820px;
+            z-index: 2;
+        }
+
+        .banner-text-wrap h3 {
+            color: #ffffff;
+            font-size: 38px;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .banner-text-wrap p {
+            color: #cbdbe3;
+            font-size: 17.5px;
+            font-weight: 400;
+            text-align: justify;
+        }
+
+        .btn-hire-now {
+            background-color: #00876c;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            text-decoration: none;
+            padding: 18px 44px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0, 135, 108, 0.25);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            z-index: 2;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+            white-space: nowrap;
+        }
+
+        .btn-hire-now:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 135, 108, 0.4);
+            background-color: #006e57;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 1200px) {
+            .hero-title { font-size: 48px; }
+            .roles-asym-flow { gap: 25px; }
+        }
+
+        @media (max-width: 992px) {
+            .corporate-container { padding: 0 20px; }
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                margin-bottom: 80px;
+            }
+            .hero-left h1 { font-size: 42px; }
+            .hero-img { height: 380px; }
+            .roles-asym-flow { grid-template-columns: repeat(2, 1fr); }
+            .role-card { transform: none !important; }
+            .faq-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                padding: 50px 30px;
+            }
+            .impact-banner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 25px;
+                padding: 40px 30px;
+            }
+            .btn-hire-now { width: 100%; justify-content: center; }
+        }
+
+        @media (max-width: 600px) {
+            .roles-asym-flow { grid-template-columns: 1fr; }
+            .hero-img { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="corporate-container">
+
+        <!-- SECTION 1: ASYMMETRICAL HERO -->
+        <section class="hero-section">
+            <div class="hero-left">
+                <div class="badge-corporate">Legal &amp; Corporate Governance Solutions</div>
+                <h1 class="hero-title">Fortifying <span>Legal &amp; Regulatory</span> Integrity</h1>
+                <p class="hero-desc">
+                    The Legal sector encompasses all aspects of law, compliance, and corporate governance, providing essential advisory and defensive services to businesses and individuals. This critical sector is the guardian of legal integrity, ensuring organizations operate within established regulatory frameworks, mitigate risks, and successfully navigate litigation and transactional complexities. It requires professionals to possess exceptional diligence, meticulous attention to detail, and the highest ethical standards to uphold justice and protect business continuity.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#roles" class="btn-explore">Explore Legal Roles</a>
+                    <a href="https://growthindia.co/contact/" class="btn-learn">
+                        Learn More
+                        <svg class="btn-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-right">
+                <div class="image-frame-bg"></div>
+                <div class="hero-img-wrap">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/Legal-01-1024x682.webp" alt="Corporate Legal Counsel and Attorneys Reviewing Contracts" class="hero-img">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ROLES SHOWCASE -->
+        <section class="roles-section" id="roles">
+            <div class="section-header-center">
+                <div class="badge-corporate">Attorneys, Compliance &amp; Counsel Talent</div>
+                <h2>High-Impact Legal Roles We Power</h2>
+                <p>At Growth India, we connect law firms and corporate legal departments with experienced attorneys, paralegals, compliance officers, and legal support staff. We specialize in sourcing highly qualified talent for key roles, including: Legal Assistant, Corporate Lawyer, Litigation Attorney, Paralegal, Compliance Officer, Legal Consultant, Contract Specialist, Legal Researcher, Intellectual Property (IP) Attorney, and Legal Officer. We focus on sourcing talent across key domains like Litigation, Corporate Law, IP, Regulatory Compliance, and Mergers &amp; Acquisitions (M&amp;A). Our placements ensure clients have the expertise needed to manage complex legal landscapes, safeguard corporate governance, and maintain business continuity.</p>
+            </div>
+
+            <div class="roles-asym-flow">
+                <!-- Card 1 -->
+                <div class="role-card">
+                    <span class="badge-card">LEGAL SUPPORT</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/7875949/pexels-photo-7875949.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Legal Assistant">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-file-signature"></i></div>
+                        <h3 class="card-title">Legal Assistant</h3>
+                    </div>
+                    <p class="card-text">Supports attorneys by drafting documents, managing case files, and conducting basic legal research.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="role-card">
+                    <span class="badge-card">CORPORATE LAW</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/7841812/pexels-photo-7841812.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Corporate Lawyer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-briefcase"></i></div>
+                        <h3 class="card-title">Corporate Lawyer</h3>
+                    </div>
+                    <p class="card-text">Specializes in contract drafting, M&amp;A, compliance, and providing strategic legal advice for business operations.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="role-card">
+                    <span class="badge-card">LITIGATION</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Marketing-manager.webp" alt="Litigation Attorney">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-gavel"></i></div>
+                        <h3 class="card-title">Litigation Attorney</h3>
+                    </div>
+                    <p class="card-text">Expert in case preparation, courtroom representation, negotiation, and managing settlement strategies.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="role-card">
+                    <span class="badge-card">CASE MANAGEMENT</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/7876148/pexels-photo-7876148.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Paralegal">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-scale-balanced"></i></div>
+                        <h3 class="card-title">Paralegal</h3>
+                    </div>
+                    <p class="card-text">Assists attorneys with legal documentation, case management, and trial preparation and client communication.</p>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="role-card">
+                    <span class="badge-card">COMPLIANCE</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/7876197/pexels-photo-7876197.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Compliance Officer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-shield-halved"></i></div>
+                        <h3 class="card-title">Compliance Officer</h3>
+                    </div>
+                    <p class="card-text">Implements regulatory policies, conducts audits, and monitors risks to ensure adherence to legal and ethical standards.</p>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="role-card">
+                    <span class="badge-card">ADVISORY</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Human-Resource-Manager.webp" alt="Legal Consultant">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-user-tie"></i></div>
+                        <h3 class="card-title">Legal Consultant</h3>
+                    </div>
+                    <p class="card-text">Provides strategic advice on legal issues, risk mitigation, contracts, and regulatory requirements to companies.</p>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="role-card">
+                    <span class="badge-card">CONTRACTS</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/IT-Support-Executive.webp" alt="Contract Specialist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-file-contract"></i></div>
+                        <h3 class="card-title">Contract Specialist</h3>
+                    </div>
+                    <p class="card-text">Focuses on drafting, negotiating, and reviewing commercial agreements and vendor contracts for legal accuracy.</p>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="role-card">
+                    <span class="badge-card">IP &amp; PATENTS</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Reservation-Agent.webp" alt="Intellectual Property (IP) Attorney">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-lightbulb"></i></div>
+                        <h3 class="card-title">IP Attorney</h3>
+                    </div>
+                    <p class="card-text">Specializes in trademark registration, patent filing, copyright protection, and handling infringement disputes.</p>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="role-card">
+                    <span class="badge-card">GOVERNANCE</span>
+                    <div class="role-img-box">
+                        <img src="https://growthindia.co/wp-content/uploads/2025/12/Compliance-Officer.webp" alt="Legal Officer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-landmark"></i></div>
+                        <h3 class="card-title">Legal Officer</h3>
+                    </div>
+                    <p class="card-text">Manages regulatory compliance, reviews documents, and advises management on governance within the organization.</p>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="role-card">
+                    <span class="badge-card">LEGAL RESEARCH</span>
+                    <div class="role-img-box">
+                        <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&crop=faces&w=600&h=750&q=80" alt="Legal Researcher">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <h3 class="card-title">Legal Researcher</h3>
+                    </div>
+                    <p class="card-text">Analyzes judicial precedents, statutory interpretations, and legislative briefs to support active litigation strategies.</p>
+                </div>
+
+                <!-- Card 11 -->
+                <div class="role-card">
+                    <span class="badge-card">M&amp;A COUNSEL</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/5668806/pexels-photo-5668806.jpeg?auto=compress&cs=tinysrgb&w=900" alt="M&A Legal Counsel">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-handshake-simple"></i></div>
+                        <h3 class="card-title">M&amp;A Legal Counsel</h3>
+                    </div>
+                    <p class="card-text">Structures cross-border acquisitions, joint ventures, and asset divestitures while managing thorough due diligence audits.</p>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="role-card">
+                    <span class="badge-card">DATA PRIVACY</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/7781900/pexels-photo-7781900.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Data Privacy & GDPR Counsel">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-user-shield"></i></div>
+                        <h3 class="card-title">Data Privacy Counsel</h3>
+                    </div>
+                    <p class="card-text">Guides enterprises through global GDPR, DPDP, and cybersecurity frameworks, drafting institutional privacy protocols.</p>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="role-card">
+                    <span class="badge-card">EMPLOYMENT LAW</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/6077665/pexels-photo-6077665.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Labor & Employment Attorney">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-people-arrows"></i></div>
+                        <h3 class="card-title">Employment Attorney</h3>
+                    </div>
+                    <p class="card-text">Advises HR leaders on labor code compliances, non-compete agreements, executive severance packages, and workplace disputes.</p>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="role-card">
+                    <span class="badge-card">BANKING &amp; FINANCE</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/5673490/pexels-photo-5673490.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Financial Regulatory Lawyer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-building-columns"></i></div>
+                        <h3 class="card-title">Financial Regulatory Lawyer</h3>
+                    </div>
+                    <p class="card-text">Advises investment funds and credit institutions on debt covenants, syndicated loan documentation, and fiscal compliance.</p>
+                </div>
+
+                <!-- Card 15 -->
+                <div class="role-card">
+                    <span class="badge-card">CHIEF LEGAL OFFICER</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/6077447/pexels-photo-6077447.jpeg?auto=compress&cs=tinysrgb&w=900" alt="General Counsel">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-chess-king"></i></div>
+                        <h3 class="card-title">General Counsel</h3>
+                    </div>
+                    <p class="card-text">Serves as chief legal strategist to executive leadership, overseeing overall risk exposure and institutional governance integrity.</p>
+                </div>
+
+                <!-- Card 16 -->
+                <div class="role-card">
+                    <span class="badge-card">LEGAL OPS</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/6077091/pexels-photo-6077091.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Legal Operations Manager">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-sliders"></i></div>
+                        <h3 class="card-title">Legal Operations Manager</h3>
+                    </div>
+                    <p class="card-text">Optimizes legal tech stacks, contract lifecycle management (CLM) platforms, and outside-counsel expenditure budgets.</p>
+                </div>
+
+                <!-- Card 17 -->
+                <div class="role-card">
+                    <span class="badge-card">DISPUTE RESOLUTION</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/9858904/pexels-photo-9858904.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Arbitration & Dispute Specialist">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-handshake-angle"></i></div>
+                        <h3 class="card-title">Arbitration Specialist</h3>
+                    </div>
+                    <p class="card-text">Specializes in commercial conciliation, mediations, and cross-jurisdictional arbitral hearings to resolve contentious corporate claims.</p>
+                </div>
+
+                <!-- Card 18 -->
+                <div class="role-card">
+                    <span class="badge-card">SECRETARIAL</span>
+                    <div class="role-img-box">
+                        <img src="https://images.pexels.com/photos/6077422/pexels-photo-6077422.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Corporate Secretary & Governance Officer">
+                    </div>
+                    <div class="card-meta-row">
+                        <div class="card-icon-circle"><i class="fa-solid fa-stamp"></i></div>
+                        <h3 class="card-title">Corporate Secretary</h3>
+                    </div>
+                    <p class="card-text">Maintains statutory registries, administers board resolutions, shareholder filings, and ensures compliance with listing norms.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: LEGAL FAQ -->
+        <section class="faq-section">
+            <div class="faq-left">
+                <h2>Legal FAQ's</h2>
+                <p>Get answers on how we empower corporate legal departments, law firms, and enterprise compliance teams with credentialed legal talent.</p>
+            </div>
+            <div class="faq-accordion">
+                <!-- FAQ Item 1 (Open by default as per design requirement) -->
+                <details class="faq-item" name="legal-faq" open>
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">1. How does Growth India support the specialized needs of the Legal and Corporate Governance sector?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        Growth India partners with leading law firms, multinational enterprises, financial institutions, and emerging corporations to deliver specialized legal recruitment solutions. We identify and vet credentialed attorneys, in-house corporate counsels, compliance experts, and paralegals who possess deep statutory knowledge, strong drafting capabilities, and high ethical rigor, ensuring immediate organizational readiness.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="faq-item" name="legal-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">2. What specific legal and support roles does Growth India help recruit?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        We source across the entire legal hierarchy, including General Counsel, Corporate Lawyers, Litigation Attorneys, Legal Assistants, Paralegals, Regulatory Compliance Officers, Contract Specialists, Intellectual Property (IP) Attorneys, M&amp;A Counsel, Data Privacy Specialists, and Legal Operations Managers.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="faq-item" name="legal-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">3. Which key legal domains and practice areas do your recruitment services cover?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        Our recruitment coverage spans core legal verticals including Corporate Governance, Commercial Contracts, Mergers &amp; Acquisitions (M&amp;A), Commercial Litigation, Dispute Resolution &amp; Arbitration, Intellectual Property &amp; Patents, Banking &amp; Finance, Labor &amp; Employment, and Cross-Border Regulatory Compliance.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="faq-item" name="legal-faq">
+                    <summary class="faq-trigger">
+                        <span class="faq-question-text">4. How does hiring through Growth India help organizations mitigate risk and protect their interests?</span>
+                        <span class="faq-icon-arrow">▼</span>
+                    </summary>
+                    <div class="faq-content">
+                        In complex regulatory environments, legal missteps can result in severe financial penalties, operational disruption, and reputational damage. By securing battle-tested legal and compliance professionals, Growth India enables organizations to proactively identify vulnerabilities, bulletproof contract negotiations, streamline compliance audits, and safeguard vital corporate interests.
+                    </div>
+                </details>
+            </div>
+        </section>
+
+        <!-- SECTION 4: CALL TO ACTION BANNER -->
+        <section class="impact-banner">
+            <div class="banner-text-wrap">
+                <h3>Ready to Safeguard Your Corporate Legal Governance?</h3>
+                <p>Partner with Growth India to secure seasoned legal practitioners, compliance authorities, and corporate counsel who navigate regulatory complexities, mitigate corporate risks, and defend your business interests with utmost integrity.</p>
+            </div>
+            <a href="https://growthindia.co/contact/" target="_blank" rel="noopener noreferrer" class="btn-hire-now">
+                Contact Us
+                <svg class="btn-arrow-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </a>
+        </section>
+
+    </div>
+
+    <!-- FAIL-SAFE ACCORDION CONTROLLER -->
+    <script>
+        (function() {
+            function initAccordion() {
+                var faqItems = document.querySelectorAll('details.faq-item');
+                if (!faqItems || faqItems.length === 0) return;
+
+                faqItems.forEach(function(item) {
+                    item.addEventListener('toggle', function() {
+                        if (this.open) {
+                            faqItems.forEach(function(other) {
+                                if (other !== item && other.open) {
+                                    other.removeAttribute('open');
+                                }
+                            });
+                        }
+                    });
+                });
+            }
+
+            // Execute immediately if DOM is ready, otherwise listen to DOMContentLoaded
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAccordion);
+            } else {
+                initAccordion();
+            }
+        })();
+    </script>
+
+</body>
+</html>

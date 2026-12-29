@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Growth India | Strategic Manpower & Staffing Solutions</title>
+    
+    <!-- Google Fonts for Modern Corporate Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/gi-forms.css">
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+        :root {
+            --primary: #138575;
+            --primary-dark: #0e675b;
+            --navy-dark: #0b1c39;
+            --text-dark: #1b2a4a;
+            --text-muted: #64748b;
+            --bg-page: #fbfdfc;
+            --border-input: #d9e7e2;
+            --accent-gold: #e5a93b;
+            --accent-gold-hover: #d39527;
+            --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.04);
+            --shadow-input-focus: 0 0 0 3px rgba(19, 133, 117, 0.14);
+        }
+
+        .contact-page-container,
+        .contact-page-container * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body.contact-page-root {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        .support-hero {
+            width: 100%;
+            min-height: 360px;
+            background:
+                linear-gradient(90deg, rgba(7, 24, 40, 0.88) 0%, rgba(7, 24, 40, 0.68) 52%, rgba(7, 24, 40, 0.34) 100%),
+                url("assets/Contact-US-main-image.webp") center 58% / cover no-repeat;
+            display: flex;
+            align-items: center;
+        }
+
+        .support-hero-inner {
+            width: min(1180px, calc(100% - 48px));
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .support-hero h1 {
+            color: #ffffff;
+            font-size: clamp(44px, 5vw, 64px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            max-width: none;
+            text-align: center;
+        }
+
+        .support-hero h1 span {
+            display: inline;
+            color: #45d0ae;
+        }
+
+        .support-hero p {
+            color: #dcebe7;
+            font-size: 17px;
+            line-height: 1.7;
+            margin: 18px auto 0;
+            max-width: 560px;
+            text-align: center;
+        }
+
+        /* FULL WIDTH CONTAINER (Task 1) */
+        .contact-page-container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 38px 24px 52px;
+        }
+
+        /* --- MAIN 2-COLUMN SECTION --- */
+        .contact-main-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.48fr) minmax(330px, 0.82fr);
+            gap: 28px;
+            margin-bottom: 45px;
+            align-items: stretch;
+        }
+
+        /* --- LEFT COLUMN: CONTACT INFO PANEL --- */
+        .contact-info-card {
+            background-color: var(--primary);
+            border-radius: 18px;
+            padding: 38px 34px;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 12px 30px rgba(19, 133, 117, 0.16);
+            position: relative;
+            overflow: hidden;
+            order: 2;
+        }
+
+        .info-card-header h2 {
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+            color: #ffffff;
+        }
+
+        .info-card-header p {
+            font-size: 15px;
+            color: #d1eee8;
+            line-height: 1.55;
+            margin-bottom: 40px;
+        }
+
+        .info-items-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 34px;
+        }
+
+        .info-item-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+
+        /* Gold Circle Icons */
+        .info-icon-badge {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+            color: #0b1c39;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-text-col {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .info-label {
+            font-size: 16px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 5px;
+            letter-spacing: -0.2px;
+        }
+
+        .info-value,
+        .info-value a {
+            font-size: 14.5px;
+            color: #d1eee8;
+            line-height: 1.5;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .info-value a:hover {
+            color: #ffd166;
+        }
+
+        .emails-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        /* --- RIGHT COLUMN: SEND US A MESSAGE FORM PANEL --- */
+        .contact-form-card {
+            background-color: #ffffff;
+            border-radius: 18px;
+            padding: 38px 42px;
+            border: 1px solid #e1efe9;
+            box-shadow: var(--shadow-card);
+            order: 1;
+        }
+
+        .form-title-wrap {
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1.5px solid #f0f6f4;
+        }
+
+        .form-title-wrap h2 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--navy-dark);
+            letter-spacing: -0.8px;
+        }
+
+        .form-layout-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        /* Keep the support form focused on direct enquiries. */
+        .form-layout-stack > .form-field-unit:nth-child(3),
+        #employer-conditional-block {
+            display: none !important;
+        }
+
+        .form-grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-field-unit {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .form-field-unit label {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--navy-dark);
+        }
+
+        .form-field-unit label .star-red {
+            color: #ef4444;
+            font-weight: 800;
+            margin-left: 2px;
+        }
+
+        /* ROUNDED PILL INPUTS (Exact match to second image) */
+        .pill-input,
+        .pill-select,
+        .pill-textarea {
+            width: 100%;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14.5px;
+            color: var(--text-dark);
+            background-color: #ffffff;
+            border: 1.5px solid var(--border-input);
+            border-radius: 28px;
+            padding: 13px 22px;
+            outline: none;
+            transition: all 0.25s ease;
+        }
+
+        .pill-input::placeholder,
+        .pill-textarea::placeholder {
+            color: #94a3b8;
+            font-weight: 400;
+        }
+
+        .pill-input:focus,
+        .pill-select:focus,
+        .pill-textarea:focus {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-input-focus);
+            background-color: #ffffff;
+        }
+
+        /* CUSTOM SELECT BOX WITH BULLETPROOF DOWN ARROW (Never Cut, Never Hidden) */
+        .select-field-box {
+            position: relative;
+            width: 100%;
+        }
+
+        .pill-select {
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            cursor: pointer;
+            padding-right: 48px !important; /* Generous clearance for arrow */
+        }
+
+        /* Dedicated Custom Down Arrow (SVG based - 100% reliable in Elementor & all browsers) */
+        .dropdown-down-arrow {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            pointer-events: none;
+            color: var(--primary);
+            transition: transform 0.2s ease, color 0.2s ease;
+            z-index: 3;
+        }
+
+        .select-field-box:focus-within .dropdown-down-arrow {
+            transform: translateY(-50%) rotate(180deg);
+            color: var(--primary-dark);
+        }
+
+        .pill-textarea {
+            border-radius: 20px;
+            min-height: 130px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        /* CONDITIONAL EMPLOYER CONTAINER */
+        .conditional-employer-zone {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: #f7fbf9;
+            border: 1.5px dashed #bde6dc;
+            border-radius: 20px;
+            padding: 24px;
+            animation: fadeInBlock 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes fadeInBlock {
+            0% { opacity: 0; transform: translateY(-8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .conditional-tag-badge {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: -4px;
+        }
+
+        /* TERMS CHECKBOX */
+        .terms-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            user-select: none;
+            margin-top: 5px;
+        }
+
+        .terms-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--primary);
+            margin-top: 3px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .terms-row span {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .terms-row span a {
+            color: var(--primary);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        /* GOLD SUBMIT BUTTON (Exact match to second image) */
+        .btn-submit-gold {
+            background-color: var(--accent-gold);
+            color: #0b1c39;
+            border: none;
+            border-radius: 28px;
+            padding: 14px 40px;
+            font-size: 15.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 5px 18px rgba(229, 169, 59, 0.3);
+            transition: all 0.25s ease;
+            width: max-content;
+            margin-top: 6px;
+        }
+
+        .btn-submit-gold:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(229, 169, 59, 0.42);
+        }
+
+        .btn-submit-gold:active {
+            transform: translateY(0);
+        }
+
+        /* STATUS NOTIFICATION ALERT */
+        .submit-alert-box {
+            display: none;
+            margin-top: 18px;
+            padding: 14px 20px;
+            border-radius: 14px;
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.5;
+            animation: fadeInBlock 0.3s ease both;
+        }
+
+        .submit-alert-box.alert-success {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #e6f7f2;
+            color: #00705a;
+            border: 1.5px solid #a3dfd1;
+        }
+
+        /* --- 3. GOOGLE MAP SECTION --- */
+        .map-wrapper-box {
+            width: 100%;
+            height: 450px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            border: 1px solid #e1efe9;
+            margin-bottom: 40px;
+        }
+
+        .map-wrapper-box iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* --- RESPONSIVE BREAKPOINTS --- */
+        @media (max-width: 1024px) {
+            .contact-main-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-form-card {
+                padding: 35px 30px;
+            }
+            .contact-info-card,
+            .contact-form-card {
+                order: initial;
+            }
+            .btn-submit-gold {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 650px) {
+            .support-hero {
+                min-height: 290px;
+                background-position: 62% center;
+            }
+            .support-hero-inner {
+                width: calc(100% - 32px);
+            }
+            .support-hero h1 {
+                font-size: 36px;
+                white-space: nowrap;
+            }
+            .support-hero p {
+                max-width: 310px;
+                font-size: 14px;
+            }
+            .contact-page-container {
+                padding: 24px 14px 36px;
+            }
+            .form-grid-2col {
+                grid-template-columns: 1fr;
+            }
+            .contact-info-card {
+                padding: 32px 24px;
+            }
+            .contact-form-card {
+                padding: 30px 20px;
+            }
+            .map-wrapper-box {
+                height: 340px;
+            }
+        }
+    </style>
+</head>
+<body class="contact-page-root">
+
+    <section class="support-hero" aria-label="Growth India support">
+        <div class="support-hero-inner">
+            <h1>Need <span>Support?</span></h1>
+            <p>Have a hiring requirement, career question or general enquiry? Our team is ready to help you with the right information and prompt assistance.</p>
+        </div>
+    </section>
+
+    <div class="contact-page-container">
+
+        <!-- MAIN 2-COLUMN SECTION -->
+        <main class="contact-main-grid">
+
+            <!-- LEFT COLUMN: CONTACT INFO -->
+            <aside class="contact-info-card">
+                <div class="info-card-header">
+                    <h2>Contact Information</h2>
+                    <p>Have a question or suggestion? Use the form to reach our team and receive a prompt reply.</p>
+                </div>
+
+                <div class="info-items-stack">
+                    
+                    <!-- Channel 1: Our Office -->
+                    <div class="info-item-row">
+                        <div class="info-icon-badge">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <div class="info-text-col">
+                            <span class="info-label">Our Office</span>
+                            <span class="info-value">
+                                T 29, Second Floor<br>
+                                Okhla Phase II, Okhla<br>
+                                Industrial Area, New<br>
+                                Delhi, 110020
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Channel 2: Email Address -->
+                    <div class="info-item-row">
+                        <div class="info-icon-badge">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="info-text-col">
+                            <span class="info-label">Email Address</span>
+                            <div class="emails-stack">
+                                <a href="mailto:support@growthindia.co" class="info-value">support@growthindia.co</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Channel 3: Phone Number -->
+                    <div class="info-item-row">
+                        <div class="info-icon-badge">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="info-text-col">
+                            <span class="info-label">Phone Number</span>
+                            <a href="tel:+911142808403" class="info-value">+91-1142808403</a>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <!-- RIGHT COLUMN: SEND US A MESSAGE FORM -->
+            <section class="contact-form-card">
+                <form id="growth-contact-form" onsubmit="handleFormSubmission(event)">
+                    <div class="form-layout-stack">
+
+                        <!-- Row 1: Name & Phone (2 Columns) -->
+                        <div class="form-grid-2col">
+                            <div class="form-field-unit">
+                                <label for="form-name">Name <span class="star-red">*</span></label>
+                                <input type="text" id="form-name" name="name" class="pill-input" placeholder="Your Name" required>
+                            </div>
+
+                            <div class="form-field-unit">
+                                <label for="form-phone">Phone <span class="star-red">*</span></label>
+                                <input type="tel" id="form-phone" name="phone" class="pill-input" maxlength="10" inputmode="numeric" pattern="[6-9][0-9]{9}" autocomplete="tel-national" placeholder="10-digit Mobile Number" required>
+                            </div>
+                        </div>
+
+                        <!-- Row 2: Email Address -->
+                        <div class="form-field-unit">
+                            <label for="form-email">Email Address <span class="star-red">*</span></label>
+                            <input type="email" id="form-email" name="email" class="pill-input" autocomplete="email" placeholder="Email Address" required>
+                        </div>
+
+                        <!-- Row 3: User Role Select (Controls Conditional Logic) -->
+                        <div class="form-field-unit">
+                            <label for="form-user-type">I am a/an <span class="star-red">*</span></label>
+                            <div class="select-field-box">
+                                <select id="form-user-type" name="user_type" class="pill-select" onchange="toggleEmployerFields(this.value)" required>
+                                    <option value="" disabled selected>—Please choose an option—</option>
+                                    <option value="Job Seeker">Job Seeker</option>
+                                    <option value="Employer">Employer</option>
+                                </select>
+                                <!-- Dedicated SVG down-arrow that never cuts or breaks -->
+                                <svg class="dropdown-down-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="6 9 12 15 18 9"></polyline>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- CONDITIONAL BLOCK: EMPLOYER SPECIFIC FIELDS -->
+                        <div id="employer-conditional-block" class="conditional-employer-zone" style="display: none;">
+                            <div class="conditional-tag-badge">
+                                <i class="fa-solid fa-briefcase"></i> Employer Requirement Details
+                            </div>
+
+                            <!-- Industry Select -->
+                            <div class="form-field-unit">
+                                <label for="form-industry">Industry <span class="star-red">*</span></label>
+                                <div class="select-field-box">
+                                    <select id="form-industry" name="industry" class="pill-select" onchange="toggleOtherIndustry(this.value)">
+                                        <option value="" disabled selected>—Please choose an option—</option>
+                                        <option value="Agriculture/Diary">Agriculture/Diary</option>
+                                        <option value="Airlines">Airlines</option>
+                                        <option value="Animation">Animation</option>
+                                        <option value="Architecture/Interior Design">Architecture/Interior Design</option>
+                                        <option value="Auto/Auto Ancillary">Auto/Auto Ancillary</option>
+                                        <option value="Aviation / Aerospace Firm">Aviation / Aerospace Firm</option>
+                                        <option value="Banking / Financial Services / Broking /Asset Management">Banking / Financial Services / Broking /Asset Management</option>
+                                        <option value="BPO / ITES">BPO / ITES</option>
+                                        <option value="Brewery / Distillery">Brewery / Distillery</option>
+                                        <option value="Cement">Cement</option>
+                                        <option value="Ceramics / Sanitary Ware">Ceramics / Sanitary Ware</option>
+                                        <option value="Chemicals/ PetroChemical">Chemicals/ PetroChemical</option>
+                                        <option value="Construction">Construction</option>
+                                        <option value="Consumer Durables">Consumer Durables</option>
+                                        <option value="Courier / Transportation / Freight">Courier / Transportation / Freight</option>
+                                        <option value="Defence / Government">Defence / Government</option>
+                                        <option value="Education / Teaching / Training">Education / Teaching / Training</option>
+                                        <option value="Electricals / Switchgears">Electricals / Switchgears</option>
+                                        <option value="Engineering/ Heavy Engg./ EPC">Engineering/ Heavy Engg./ EPC</option>
+                                        <option value="Export / Import">Export / Import</option>
+                                        <option value="Facility Management">Facility Management</option>
+                                        <option value="Fertilizers / Pesticides">Fertilizers / Pesticides</option>
+                                        <option value="FMCG / Foods / Beverage">FMCG / Foods / Beverage</option>
+                                        <option value="Food Processing">Food Processing</option>
+                                        <option value="Gems & Jewellery">Gems &amp; Jewellery</option>
+                                        <option value="Glass">Glass</option>
+                                        <option value="Healthcare (Products) / Hospital / Medical">Healthcare (Products) / Hospital / Medical</option>
+                                        <option value="Healthcare (Services) / Hospital / Medical">Healthcare (Services) / Hospital / Medical</option>
+                                        <option value="Heat Ventilation Air Conditioning">Heat Ventilation Air Conditioning</option>
+                                        <option value="Hotels / Restaurants/Hospitality">Hotels / Restaurants/Hospitality</option>
+                                        <option value="Industrial Products / Heavy Machinery">Industrial Products / Heavy Machinery</option>
+                                        <option value="Infrastructure">Infrastructure</option>
+                                        <option value="Insurance">Insurance</option>
+                                        <option value="Internet / Ecommerce">Internet / Ecommerce</option>
+                                        <option value="IT-Hardware & Networking">IT-Hardware &amp; Networking</option>
+                                        <option value="IT-Software / Software Services">IT-Software / Software Services</option>
+                                        <option value="KPO / Research / Analytics">KPO / Research / Analytics</option>
+                                        <option value="Legal">Legal</option>
+                                        <option value="Media / Dotcom/ Entertainment">Media / Dotcom/ Entertainment</option>
+                                        <option value="Metals">Metals</option>
+                                        <option value="Mining">Mining</option>
+                                        <option value="NGO/ Social Services">NGO/ Social Services</option>
+                                        <option value="Office Equipment / Automation">Office Equipment / Automation</option>
+                                        <option value="Oil and Gas">Oil and Gas</option>
+                                        <option value="Paper">Paper</option>
+                                        <option value="Pharma / Biotech / Clinical Research">Pharma / Biotech / Clinical Research</option>
+                                        <option value="Plastics">Plastics</option>
+                                        <option value="Power/ Energy/ Non conventional Energy">Power/ Energy/ Non conventional Energy</option>
+                                        <option value="Printing / Packaging">Printing / Packaging</option>
+                                        <option value="Private Equity / Venture Capitalists/ Incubators">Private Equity / Venture Capitalists/ Incubators</option>
+                                        <option value="Publishing">Publishing</option>
+                                        <option value="Real Estate / Property">Real Estate / Property</option>
+                                        <option value="Recruitment/ HR services">Recruitment/ HR services</option>
+                                        <option value="Retail">Retail</option>
+                                        <option value="Rubber">Rubber</option>
+                                        <option value="Security / Law Enforcement">Security / Law Enforcement</option>
+                                        <option value="Semiconductors / Electronics">Semiconductors / Electronics</option>
+                                        <option value="Shipping / Marine">Shipping / Marine</option>
+                                        <option value="Steel">Steel</option>
+                                        <option value="Strategy / Management Consulting Firms">Strategy / Management Consulting Firms</option>
+                                        <option value="Telecom / ISP">Telecom / ISP</option>
+                                        <option value="Textiles / Garments / Accessories">Textiles / Garments / Accessories</option>
+                                        <option value="Travel & Tourism">Travel &amp; Tourism</option>
+                                        <option value="Tyres">Tyres</option>
+                                        <option value="Water Treatment / Waste Management">Water Treatment / Waste Management</option>
+                                        <option value="Wellness/ Fitness / Sports">Wellness/ Fitness / Sports</option>
+                                        <option value="Other">Other (Please specify)</option>
+                                    </select>
+                                    <svg class="dropdown-down-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+
+                            <!-- Conditional Sub-Field: Specify Other Industry -->
+                            <div class="form-field-unit" id="other-industry-subfield" style="display: none;">
+                                <label for="form-other-industry-text">Please specify Industry <span class="star-red">*</span></label>
+                                <input type="text" id="form-other-industry-text" name="specified_industry" class="pill-input" placeholder="Specify your industry">
+                            </div>
+
+                            <!-- Service Needed Select -->
+                            <div class="form-field-unit">
+                                <label for="form-service">Service Needed <span class="star-red">*</span></label>
+                                <div class="select-field-box">
+                                    <select id="form-service" name="service_needed" class="pill-select">
+                                        <option value="" disabled selected>—Please choose an option—</option>
+                                        <option value="Permanent Recruitment">Permanent Recruitment</option>
+                                        <option value="Payroll Management">Payroll Management</option>
+                                        <option value="Facility Management">Facility Management</option>
+                                        <option value="Event Management">Event Management</option>
+                                        <option value="Delivery Services">Delivery Services</option>
+                                    </select>
+                                    <svg class="dropdown-down-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="6 9 12 15 18 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Row 4: Subject -->
+                        <div class="form-field-unit">
+                            <label for="form-subject">Subject <span class="star-red">*</span></label>
+                            <input type="text" id="form-subject" name="subject" class="pill-input" placeholder="Subject" required>
+                        </div>
+
+                        <!-- Row 5: Write Message -->
+                        <div class="form-field-unit">
+                            <label for="form-message">Write Message <span class="star-red">*</span></label>
+                            <textarea id="form-message" name="message" class="pill-textarea" placeholder="Your Message" required></textarea>
+                        </div>
+
+                        <!-- Row 6: Consent Checkbox -->
+                        <label class="terms-row">
+                            <input type="checkbox" id="form-consent" name="consent" required checked>
+                            <span>By submitting this form, you agree to our <a href="https://growthindia.co/terms/" target="_blank">Terms &amp; Conditions</a> and acknowledge that you have read our <a href="https://growthindia.co/privacy-policy/" target="_blank">Privacy Policy</a>.</span>
+                        </label>
+
+                        <!-- Submit Button -->
+                        <div>
+                            <button type="submit" id="btn-submit" class="btn-submit-gold">
+                                <span>Send Message</span>
+                            </button>
+                        </div>
+
+                        <!-- Alert message container -->
+                        <div id="submit-alert" class="submit-alert-box"></div>
+
+                    </div>
+                </form>
+            </section>
+
+        </main>
+
+        <!-- 3. GOOGLE MAP SECTION -->
+        <section class="map-wrapper-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.200400903696!2d77.2698754745688!3d28.53369558856382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce1361ab73089%3A0xe46541d23e4b0c58!2sGrowth%20India!5e0!3m2!1sen!2sin!4v1763106608357!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </section>
+
+    </div>
+
+    <!-- JAVASCRIPT CONTROLLER: CONDITIONAL DROPDOWNS -->
+    <script src="assets/gi-forms.js" defer></script>
+    <script>
+        // 1. Dynamic Toggle for Employer vs Job Seeker
+        function toggleEmployerFields(val) {
+            var block = document.getElementById('employer-conditional-block');
+            var industry = document.getElementById('form-industry');
+            var service = document.getElementById('form-service');
+
+            if (val === 'Employer') {
+                block.style.display = 'flex';
+                industry.setAttribute('required', 'required');
+                service.setAttribute('required', 'required');
+            } else {
+                block.style.display = 'none';
+                industry.removeAttribute('required');
+                service.removeAttribute('required');
+
+                document.getElementById('other-industry-subfield').style.display = 'none';
+                document.getElementById('form-other-industry-text').removeAttribute('required');
+            }
+        }
+
+        // 2. Dynamic Toggle for "Other" Industry specification
+        function toggleOtherIndustry(val) {
+            var subfield = document.getElementById('other-industry-subfield');
+            var input = document.getElementById('form-other-industry-text');
+
+            if (val === 'Other') {
+                subfield.style.display = 'flex';
+                input.setAttribute('required', 'required');
+                input.focus();
+            } else {
+                subfield.style.display = 'none';
+                input.removeAttribute('required');
+            }
+        }
+
+        // 3. Form Submission Simulation & Dispatch
+        function handleFormSubmission(e) {
+            e.preventDefault();
+
+            var form = document.getElementById('growth-contact-form');
+            if (window.GIForms && !window.GIForms.validateForm(form)) {
+                return;
+            }
+
+            var btn = document.getElementById('btn-submit');
+            var alertBox = document.getElementById('submit-alert');
+            var name = document.getElementById('form-name').value;
+            var email = document.getElementById('form-email').value;
+
+            btn.disabled = true;
+            btn.innerHTML = '<span>Sending...</span>';
+
+            setTimeout(function() {
+                btn.disabled = false;
+                btn.innerHTML = '<span>Send Message</span>';
+
+                alertBox.className = 'submit-alert-box alert-success';
+                alertBox.innerHTML = '<i class="fa-solid fa-circle-check" style="font-size: 20px;"></i> <div><strong>Thank you, ' + name + '!</strong> Your message has been sent successfully. We will reach back at <strong>' + email + '</strong> shortly.</div>';
+                alertBox.style.display = 'flex';
+
+                document.getElementById('growth-contact-form').reset();
+                toggleEmployerFields('');
+            }, 600);
+        }
+    </script>
+</body>
+</html>

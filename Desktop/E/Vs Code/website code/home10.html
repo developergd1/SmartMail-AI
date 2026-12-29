@@ -1,0 +1,1171 @@
+<style>
+:root {
+            --primary: #00876c;
+            --primary-dark: #006853;
+            --primary-light: #e5f6f2;
+            --primary-soft: #f2faf8;
+            --navy-dark: #0b1c39;
+            --navy-deep: #10284d;
+            --text-dark: #1e3a52;
+            --text-muted: #274862;
+            --text-light: #64748b;
+            --accent-gold: #ffb300;
+            --accent-gold-hover: #ffa000;
+            --bg-page: #ffffff;
+            --bg-alt: #f4fbf9;
+            --border-light: #d8eee7;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 24px;
+            --radius-full: 9999px;
+            --transition-smooth: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Full Width Container */
+        .page-container {
+            width: 100%;
+            max-width: 96%;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        /* ========================================================
+           WORKING CULTURE & GALLERY SECTION (Extracted from aboutUs.html)
+           ======================================================== */
+        .working-gallery-section {
+            width: 100%;
+            background: linear-gradient(135deg, #f4fbf9 0%, #f9fcfa 100%);
+            padding: 90px 0 70px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow: hidden;
+            border-top: 1px solid #e1efe9;
+            border-bottom: 1px solid #e1efe9;
+            position: relative;
+        }
+
+        /* Ambient Glow in Background */
+        .working-gallery-section::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: min(850px, 92vw);
+            height: 380px;
+            background: radial-gradient(circle, rgba(0, 135, 108, 0.08) 0%, rgba(244, 251, 249, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .gallery-header {
+            text-align: center;
+            max-width: 820px;
+            padding: 0 20px;
+            margin-bottom: 45px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-pill-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #e6f6f2;
+            color: var(--primary);
+            border: 1px solid rgba(0, 135, 108, 0.2);
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 12.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 8px rgba(0, 135, 108, 0.08);
+        }
+
+        .section-pill-tag i {
+            font-size: 13px;
+        }
+
+        .gallery-header .section-title {
+            color: #0b1c39;
+            font-size: clamp(30px, 4.2vw, 42px);
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .gallery-header .section-desc {
+            color: #274862;
+            font-size: clamp(15px, 1.8vw, 17px);
+            line-height: 1.65;
+            font-weight: 400;
+            max-width: 720px;
+            margin: 0 auto;
+        }
+
+        /* ========================================================
+           MARQUEE CONTAINER & TRACK
+           ======================================================== */
+        .gallery-marquee-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            padding: 20px 0;
+            mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+            -webkit-mask-image: linear-gradient(to right, transparent, black 7%, black 93%, transparent);
+            z-index: 1;
+        }
+
+        .gallery-track {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            width: max-content;
+            animation: scrollLeftToRight 55s linear infinite;
+            will-change: transform;
+        }
+
+        .gallery-track.reverse-flow {
+            animation-direction: reverse;
+        }
+
+        .gallery-track.speed-fast {
+            animation-duration: 32s;
+        }
+
+        .gallery-track.speed-slow {
+            animation-duration: 90s;
+        }
+
+        .gallery-track.is-paused {
+            animation-play-state: paused !important;
+        }
+
+        .gallery-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* ========================================================
+           GALLERY CARD
+           ======================================================== */
+        .gallery-card {
+            width: 320px;
+            height: 215px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background-color: #ffffff;
+            box-shadow: 0 6px 20px rgba(11, 28, 57, 0.08);
+            border: 1px solid #d4ede6;
+            flex-shrink: 0;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease, border-color 0.3s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 16px 36px rgba(0, 135, 108, 0.22);
+            border-color: #00876c;
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .gallery-card:hover img {
+            transform: scale(1.09);
+        }
+
+        /* Card Overlay with Caption & Zoom Icon */
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 28, 57, 0.85) 0%, rgba(11, 28, 57, 0.2) 50%, transparent 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 14px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            color: #ffffff;
+            pointer-events: none;
+        }
+
+        .gallery-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-tag {
+            align-self: flex-start;
+            background: rgba(0, 135, 108, 0.88);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 10px;
+            border-radius: var(--radius-full);
+            backdrop-filter: blur(4px);
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .card-bottom-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .card-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+            color: #ffffff;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-icon-expand {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #ffffff;
+            flex-shrink: 0;
+            margin-left: 8px;
+        }
+
+        /* Infinite Seamless Loop Animation (Left-to-Right by default per aboutUs.html) */
+        @keyframes scrollLeftToRight {
+            0% {
+                transform: translateX(calc(-50% - 12px));
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        /* ========================================================
+           LIGHTBOX MODAL FOR IMAGES
+           ======================================================== */
+        .gallery-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 28, 57, 0.88);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 24px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .gallery-modal.is-active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .gallery-modal-content {
+            background: #ffffff;
+            border-radius: 16px;
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+            position: relative;
+            transform: scale(0.92);
+            transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .gallery-modal.is-active .gallery-modal-content {
+            transform: scale(1);
+        }
+
+        .gallery-modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 24px;
+            border-bottom: 1px solid #eef2f5;
+        }
+
+        .modal-title-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-badge {
+            background: #e6f6f2;
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--navy-dark);
+            margin: 0;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: #64748b;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close-btn:hover {
+            color: #ef4444;
+            background: #fef2f2;
+        }
+
+        .gallery-modal-body {
+            position: relative;
+            width: 100%;
+            max-height: 65vh;
+            background: #0f172a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .gallery-modal-img {
+            max-width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+            display: block;
+        }
+
+        .modal-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: #ffffff;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-nav-btn:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .modal-nav-btn.prev-btn {
+            left: 16px;
+        }
+
+        .modal-nav-btn.next-btn {
+            right: 16px;
+        }
+
+        .gallery-modal-footer {
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #f8fafc;
+            border-top: 1px solid #eef2f5;
+        }
+
+        .modal-link-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: #475569;
+        }
+
+        .modal-action-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 700;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-action-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        /* ========================================================
+           RESPONSIVE DESIGN BREAKPOINTS
+           ======================================================== */
+        @media (max-width: 992px) {
+            .gallery-card {
+                width: 280px;
+                height: 185px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .working-gallery-section {
+                padding: 60px 0 50px 0;
+            }
+
+            .gallery-header {
+                margin-bottom: 25px;
+            }
+
+            .gallery-card {
+                width: 250px;
+                height: 165px;
+            }
+        }
+</style>
+
+<!-- ========================================================
+         WORKING CULTURE & PAST MOMENTS GALLERY (Full Width)
+         Source: aboutUs.html (Lines 2355-2492)
+         Integrated for Growth India Home Page Section 10
+         ======================================================== -->
+    <section class="working-gallery-section" id="culture-gallery-section"
+        aria-label="Growth India Team Culture and Gallery">
+
+        <!-- Header Section -->
+        <div class="gallery-header">
+            <span class="section-pill-tag"><i class="fa-solid fa-camera-retro"></i> GALLERY &amp; MOMENTS</span>
+            <h2 class="section-title">Our Working Culture &amp; Past Moments</h2>
+            <p class="section-desc">Ek aisi jagah jahan mehnat, collaboration aur innovation milkar safalta ke naye
+                raste banate hain. Hamari team ke kuch khoobsurat lamhe.</p>
+        </div>
+
+        <!-- Moving Images Marquee Track (Left to Right / Infinite Seamless Loop) -->
+        <div class="gallery-marquee-container" id="galleryMarqueeContainer" aria-label="Team moments photo track">
+            <div class="gallery-track" id="galleryTrack">
+
+                <!-- ===================================================
+                     FIRST SET OF 19 IMAGES (Extracted from aboutUs.html)
+                     =================================================== -->
+
+                <!-- 01: Campus Recruitment Drive -->
+                <div class="gallery-card" data-index="1" data-title="Campus Recruitment Drive" data-tag="Campus Drive"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/Growth-india-image-01.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/Growth-india-image-01.webp"
+                        alt="Growth India Working Moment - Campus Recruitment Drive" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Campus Drive</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Campus Recruitment Drive</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02: Candidate Interview & Assessment -->
+                <div class="gallery-card" data-index="2" data-title="Candidate Interview & Assessment"
+                    data-tag="Interview Desk"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-028.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-028.webp"
+                        alt="Growth India Working Moment - Candidate Interview & Assessment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Interview Desk</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Candidate Interview Desk</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03: Onsite Hiring Camp Session -->
+                <div class="gallery-card" data-index="3" data-title="Onsite Hiring Camp Session" data-tag="Hiring Camp"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-027.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-027.webp"
+                        alt="Growth India Working Moment - Onsite Hiring Camp Session" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Hiring Camp</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Onsite Hiring Camp Session</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04: Industrial Workforce Team -->
+                <div class="gallery-card" data-index="4" data-title="Industrial Workforce Mobilization"
+                    data-tag="Staffing Field"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-026.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-026.webp"
+                        alt="Growth India Working Moment - Industrial Workforce Mobilization" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Staffing Field</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Workforce Mobilization Team</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 05: Placement Fair & Registration -->
+                <div class="gallery-card" data-index="5" data-title="Placement Fair & Registration"
+                    data-tag="Placement Fair"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-025.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-025.webp"
+                        alt="Growth India Working Moment - Placement Fair & Registration" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Placement Fair</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Placement Fair Team</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 06: Candidate Skill Evaluation -->
+                <div class="gallery-card" data-index="6" data-title="Candidate Skill Evaluation" data-tag="Evaluation"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-024.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-024.webp"
+                        alt="Growth India Working Moment - Candidate Skill Evaluation" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Evaluation</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Candidate Skill Evaluation</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 07: Field Recruitment Desk -->
+                <div class="gallery-card" data-index="7" data-title="Field Recruitment Desk" data-tag="Operations"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-023.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-023.webp"
+                        alt="Growth India Working Moment - Field Recruitment Desk" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Operations</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Field Recruitment Desk</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 08: Direct Client Consultation -->
+                <div class="gallery-card" data-index="8" data-title="Client Consultation & Briefing"
+                    data-tag="Consultation"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-022.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-022.webp"
+                        alt="Growth India Working Moment - Client Consultation" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Consultation</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Client Consultation</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 09: Growth India Team Coordination -->
+                <div class="gallery-card" data-index="9" data-title="Team Operations Coordination" data-tag="Teamwork"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-021.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-021.webp"
+                        alt="Growth India Working Moment - Team Operations" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Teamwork</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Team Operations Coordination</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10: Candidate Verification & Guidance -->
+                <div class="gallery-card" data-index="10" data-title="Verification & Counseling" data-tag="Verification"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-019.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-019.webp"
+                        alt="Growth India Working Moment - Verification" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Verification</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Verification & Counseling</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11: Mass Hiring Event Coordination -->
+                <div class="gallery-card" data-index="11" data-title="Mass Hiring Drive Session" data-tag="Hiring Drive"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-017.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-017.webp"
+                        alt="Growth India Working Moment - Mass Hiring Drive" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Hiring Drive</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Mass Hiring Drive Session</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 12: Technical Evaluation Counter -->
+                <div class="gallery-card" data-index="12" data-title="Technical Evaluation Counter"
+                    data-tag="Tech Interview"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-016.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-016.webp"
+                        alt="Growth India Working Moment - Tech Evaluation" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Tech Interview</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Technical Evaluation Counter</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 13: Talent Mobilization Briefing -->
+                <div class="gallery-card" data-index="13" data-title="Talent Mobilization Briefing" data-tag="Briefing"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-015.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-015.webp"
+                        alt="Growth India Working Moment - Briefing" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Briefing</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Talent Mobilization Briefing</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 14: Job Fair Hall Execution -->
+                <div class="gallery-card" data-index="14" data-title="Job Fair Execution" data-tag="Job Fair"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-014.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-014.webp"
+                        alt="Growth India Working Moment - Job Fair Execution" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Job Fair</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Job Fair Execution</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 15: Corporate Client Discussion -->
+                <div class="gallery-card" data-index="15" data-title="Corporate Client Discussion" data-tag="Corporate"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-012.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-012.webp"
+                        alt="Growth India Working Moment - Corporate Client Discussion" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Corporate</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Corporate Client Discussion</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 16: HR Recruiter Desk Setup -->
+                <div class="gallery-card" data-index="16" data-title="HR Recruiter Desk Setup" data-tag="Recruitment"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-011.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-011.webp"
+                        alt="Growth India Working Moment - HR Desk" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Recruitment</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">HR Recruiter Desk Setup</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 17: Regional Workforce Team -->
+                <div class="gallery-card" data-index="17" data-title="Regional Workforce Team" data-tag="Workforce"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-09.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-09.webp"
+                        alt="Growth India Working Moment - Regional Team" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Workforce</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Regional Workforce Team</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 18: Strategic Leadership Meeting -->
+                <div class="gallery-card" data-index="18" data-title="Strategic Leadership Meeting"
+                    data-tag="Leadership"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-06.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-06.webp"
+                        alt="Growth India Working Moment - Leadership Meeting" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Leadership</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Strategic Leadership Meeting</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 19: Annual Milestone & Team Success -->
+                <div class="gallery-card" data-index="19" data-title="Annual Milestone Celebration"
+                    data-tag="Celebration"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-2-image.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-2-image.webp"
+                        alt="Growth India Working Moment - Milestone Celebration" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Celebration</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Annual Milestone Celebration</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===================================================
+                     DUPLICATE SET OF 19 IMAGES (For Seamless Infinite Loop)
+                     Exact duplicate from aboutUs.html (Lines 2430-2488)
+                     =================================================== -->
+                <div class="gallery-card" data-index="1" data-title="Campus Recruitment Drive" data-tag="Campus Drive"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/Growth-india-image-01.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/Growth-india-image-01.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Campus Drive</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Campus Recruitment Drive</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="2" data-title="Candidate Interview & Assessment"
+                    data-tag="Interview Desk"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-028.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-028.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Interview Desk</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Candidate Interview Desk</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="3" data-title="Onsite Hiring Camp Session" data-tag="Hiring Camp"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-027.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-027.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Hiring Camp</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Onsite Hiring Camp Session</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="4" data-title="Industrial Workforce Mobilization"
+                    data-tag="Staffing Field"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-026.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-026.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Staffing Field</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Workforce Mobilization Team</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="5" data-title="Placement Fair & Registration"
+                    data-tag="Placement Fair"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-025.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-025.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Placement Fair</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Placement Fair Team</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="6" data-title="Candidate Skill Evaluation" data-tag="Evaluation"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-024.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-024.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Evaluation</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Candidate Skill Evaluation</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="7" data-title="Field Recruitment Desk" data-tag="Operations"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-023.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-023.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Operations</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Field Recruitment Desk</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="8" data-title="Client Consultation & Briefing"
+                    data-tag="Consultation"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-022.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-022.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Consultation</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Client Consultation</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="9" data-title="Team Operations Coordination" data-tag="Teamwork"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-021.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-021.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Teamwork</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Team Operations Coordination</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="10" data-title="Verification & Counseling" data-tag="Verification"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-019.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-019.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Verification</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Verification & Counseling</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="11" data-title="Mass Hiring Drive Session" data-tag="Hiring Drive"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-017.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-017.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Hiring Drive</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Mass Hiring Drive Session</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="12" data-title="Technical Evaluation Counter"
+                    data-tag="Tech Interview"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-016.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-016.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Tech Interview</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Technical Evaluation Counter</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="13" data-title="Talent Mobilization Briefing" data-tag="Briefing"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-015.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-015.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Briefing</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Talent Mobilization Briefing</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="14" data-title="Job Fair Execution" data-tag="Job Fair"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-014.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-014.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Job Fair</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Job Fair Execution</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="15" data-title="Corporate Client Discussion" data-tag="Corporate"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-012.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-012.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Corporate</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Corporate Client Discussion</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="16" data-title="HR Recruiter Desk Setup" data-tag="Recruitment"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-011.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-011.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Recruitment</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">HR Recruiter Desk Setup</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="17" data-title="Regional Workforce Team" data-tag="Workforce"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-09.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-09.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Workforce</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Regional Workforce Team</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="18" data-title="Strategic Leadership Meeting"
+                    data-tag="Leadership"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-06.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-image-06.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Leadership</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Strategic Leadership Meeting</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="gallery-card" data-index="19" data-title="Annual Milestone Celebration"
+                    data-tag="Celebration"
+                    data-url="https://growthindia.co/wp-content/uploads/2025/11/gallery-2-image.webp">
+                    <img src="https://growthindia.co/wp-content/uploads/2025/11/gallery-2-image.webp"
+                        alt="Growth India Working Moment" loading="lazy">
+                    <div class="card-overlay">
+                        <span class="card-tag">Celebration</span>
+                        <div class="card-bottom-info">
+                            <h4 class="card-title">Annual Milestone Celebration</h4>
+                            <div class="card-icon-expand"><i class="fa-solid fa-up-right-and-down-left-from-center"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ========================================================
+         INTERACTIVE LIGHTBOX MODAL
+         ======================================================== -->
+    <div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-labelledby="modalMomentTitle">
+        <div class="gallery-modal-content">
+            <div class="gallery-modal-header">
+                <div class="modal-title-group">
+                    <span class="modal-badge" id="modalMomentBadge">Moment 01 / 19</span>
+                    <h3 class="modal-title" id="modalMomentTitle">Campus Recruitment Drive</h3>
+                </div>
+                <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Close Preview">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="gallery-modal-body">
+                <button type="button" class="modal-nav-btn prev-btn" id="modalPrevBtn" aria-label="Previous Moment">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+                <img src="" alt="Growth India Moment Full Preview" class="gallery-modal-img" id="modalImage">
+                <button type="button" class="modal-nav-btn next-btn" id="modalNextBtn" aria-label="Next Moment">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+            <div class="gallery-modal-footer">
+                <div class="modal-link-wrap">
+                    <i class="fa-solid fa-image"></i>
+                    <span id="modalImageUrlText">https://growthindia.co/wp-content/uploads/...</span>
+                </div>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="modal-action-btn"
+                    id="modalOpenExternalBtn">
+                    Open Full Resolution <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================
+         INTERACTIVITY JAVASCRIPT
+         - Lightbox modal with keyboard support
+         ======================================================== -->
+    <script>
+        (function () {
+            // Interactive Lightbox Modal
+            const modal = document.getElementById('galleryModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalMomentTitle');
+            const modalBadge = document.getElementById('modalMomentBadge');
+            const modalUrlText = document.getElementById('modalImageUrlText');
+            const modalOpenBtn = document.getElementById('modalOpenExternalBtn');
+            const modalCloseBtn = document.getElementById('modalCloseBtn');
+            const prevBtn = document.getElementById('modalPrevBtn');
+            const nextBtn = document.getElementById('modalNextBtn');
+
+            // Unique 19 moments data for navigation
+            const cards = Array.from(document.querySelectorAll('.gallery-card'));
+            const uniqueMoments = [];
+            const seenUrls = new Set();
+
+            cards.forEach(card => {
+                const url = card.getAttribute('data-url');
+                if (url && !seenUrls.has(url)) {
+                    seenUrls.add(url);
+                    uniqueMoments.push({
+                        title: card.getAttribute('data-title') || 'Growth India Moment',
+                        tag: card.getAttribute('data-tag') || 'Gallery Moment',
+                        url: url
+                    });
+                }
+            });
+
+            let currentModalIndex = 0;
+
+            function openModal(index) {
+                if (index < 0) index = uniqueMoments.length - 1;
+                if (index >= uniqueMoments.length) index = 0;
+                currentModalIndex = index;
+
+                const item = uniqueMoments[currentModalIndex];
+                modalImg.src = item.url;
+                modalTitle.textContent = item.title;
+                modalBadge.textContent = `Moment ${String(currentModalIndex + 1).padStart(2, '0')} / ${uniqueMoments.length} • ${item.tag}`;
+
+                // Truncate display url for footer
+                const displayUrl = item.url.replace('https://growthindia.co/wp-content/uploads/2025/11/', '.../');
+                modalUrlText.textContent = displayUrl;
+                modalOpenBtn.href = item.url;
+
+                modal.classList.add('is-active');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeModal() {
+                modal.classList.remove('is-active');
+                modalImg.src = '';
+                document.body.style.overflow = '';
+            }
+
+            // Bind click to each card
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const cardUrl = card.getAttribute('data-url');
+                    const foundIndex = uniqueMoments.findIndex(m => m.url === cardUrl);
+                    openModal(foundIndex !== -1 ? foundIndex : 0);
+                });
+            });
+
+            if (modalCloseBtn) modalCloseBtn.addEventListener('click', closeModal);
+            if (prevBtn) prevBtn.addEventListener('click', (e) => { e.stopPropagation(); openModal(currentModalIndex - 1); });
+            if (nextBtn) nextBtn.addEventListener('click', (e) => { e.stopPropagation(); openModal(currentModalIndex + 1); });
+
+            // Close on backdrop click
+            if (modal) {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+            }
+
+            // Keyboard navigation
+            window.addEventListener('keydown', (e) => {
+                if (!modal.classList.contains('is-active')) return;
+                if (e.key === 'Escape') closeModal();
+                if (e.key === 'ArrowLeft') openModal(currentModalIndex - 1);
+                if (e.key === 'ArrowRight') openModal(currentModalIndex + 1);
+            });
+
+        })();
+    </script>

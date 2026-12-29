@@ -1,0 +1,626 @@
+<div class="gi-popup-backdrop" id="growthIndiaPopup" role="dialog" aria-modal="true" aria-labelledby="giPopupTitle">
+    <style>
+        .gi-popup-backdrop {
+            --gi-green: #00876c;
+            --gi-green-dark: #006853;
+            --gi-green-soft: #eaf7f3;
+            --gi-green-glow: rgba(0, 135, 108, 0.20);
+            --gi-navy: #0b1c39;
+            --gi-navy-deep: #10284d;
+            --gi-navy-soft: #f4f7fa;
+            --gi-navy-glow: rgba(11, 28, 57, 0.20);
+            --gi-gold: #e5a93b;
+            --gi-text-muted: #576b82;
+            --gi-paper: #f7fbf9;
+            --gi-border: #dcebe5;
+            --gi-shadow-xl: 0 22px 52px -14px rgba(11, 28, 57, 0.28), 0 8px 22px -5px rgba(0, 135, 108, 0.12);
+            --gi-transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+
+            position: fixed !important;
+            top: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(11, 28, 57, 0.74);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 999999 !important;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .gi-popup-backdrop,
+        .gi-popup-backdrop * {
+            box-sizing: border-box !important;
+            font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gi-popup-backdrop.is-active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+
+        .gi-popup-backdrop .gi-popup-card {
+            position: relative;
+            background: #ffffff;
+            width: 100%;
+            max-width: 640px;
+            border-radius: 20px;
+            box-shadow: var(--gi-shadow-xl);
+            padding: 30px 28px 24px;
+            border: 1px solid var(--gi-border);
+            border-top: 4px solid var(--gi-green);
+            transform: scale(0.94) translateY(16px);
+            opacity: 0;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+        }
+
+        .gi-popup-backdrop.is-active .gi-popup-card {
+            transform: scale(1) translateY(0);
+            opacity: 1;
+        }
+
+        .gi-popup-backdrop .gi-popup-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gi-navy-soft);
+            border: 1.5px solid var(--gi-border);
+            color: var(--gi-navy);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--gi-transition);
+            z-index: 20;
+            padding: 0;
+            box-shadow: 0 3px 10px rgba(11, 28, 57, 0.08);
+        }
+
+        .gi-popup-backdrop .gi-popup-close-btn svg {
+            width: 16px;
+            height: 16px;
+            stroke: var(--gi-navy);
+            stroke-width: 2.4;
+            transition: stroke 0.2s ease;
+        }
+
+        .gi-popup-backdrop .gi-popup-close-btn:hover {
+            background: var(--gi-navy);
+            border-color: var(--gi-navy);
+            transform: rotate(90deg) scale(1.06);
+            box-shadow: 0 6px 18px rgba(11, 28, 57, 0.22);
+        }
+
+        .gi-popup-backdrop .gi-popup-close-btn:hover svg {
+            stroke: #ffffff;
+        }
+
+        .gi-popup-backdrop .gi-popup-header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 0 28px;
+        }
+
+        .gi-popup-backdrop .gi-popup-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--gi-green-soft);
+            color: var(--gi-green-dark);
+            border: 1px solid rgba(0, 135, 108, 0.22);
+            padding: 5px 14px;
+            border-radius: 50px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .gi-popup-backdrop .gi-popup-badge svg {
+            width: 13px;
+            height: 13px;
+            fill: var(--gi-gold);
+        }
+
+        .gi-popup-backdrop .gi-popup-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--gi-navy);
+            line-height: 1.25;
+            margin: 0 0 6px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .gi-popup-backdrop .gi-popup-title .text-highlight {
+            color: var(--gi-green);
+        }
+
+        .gi-popup-backdrop .gi-popup-desc {
+            font-size: 13.5px;
+            color: var(--gi-text-muted);
+            line-height: 1.5;
+            max-width: 440px;
+            margin: 0 auto;
+        }
+
+        .gi-popup-backdrop .gi-popup-options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .gi-popup-backdrop .gi-option-card {
+            position: relative;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 22px 18px 20px;
+            text-align: center;
+            text-decoration: none !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1.5px solid var(--gi-border);
+            box-shadow: 0 4px 16px rgba(11, 28, 57, 0.05);
+            transition: var(--gi-transition);
+            cursor: pointer;
+            outline: none;
+        }
+
+        .gi-popup-backdrop .gi-option-card--job {
+            background: linear-gradient(180deg, #ffffff 0%, var(--gi-paper) 100%);
+        }
+
+        .gi-popup-backdrop .gi-option-card--job:hover {
+            transform: translateY(-5px);
+            border-color: var(--gi-green);
+            box-shadow: 0 14px 30px var(--gi-green-glow);
+        }
+
+        .gi-popup-backdrop .gi-option-card--employer {
+            background: linear-gradient(180deg, #ffffff 0%, var(--gi-navy-soft) 100%);
+        }
+
+        .gi-popup-backdrop .gi-option-card--employer:hover {
+            transform: translateY(-5px);
+            border-color: var(--gi-navy);
+            box-shadow: 0 14px 30px var(--gi-navy-glow);
+        }
+
+        .gi-popup-backdrop .gi-circle-wrapper {
+            position: relative;
+            width: 116px;
+            height: 116px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .gi-popup-backdrop .gi-circle-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            pointer-events: none;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .gi-popup-backdrop .gi-option-card--job .gi-circle-ring {
+            border: 2px dashed rgba(0, 135, 108, 0.45);
+            background: radial-gradient(circle, rgba(0, 135, 108, 0.08) 0%, transparent 70%);
+        }
+
+        .gi-popup-backdrop .gi-option-card--job:hover .gi-circle-ring {
+            border-color: var(--gi-green);
+            transform: scale(1.05);
+        }
+
+        .gi-popup-backdrop .gi-option-card--employer .gi-circle-ring {
+            border: 2px dashed rgba(11, 28, 57, 0.32);
+            background: radial-gradient(circle, rgba(11, 28, 57, 0.06) 0%, transparent 70%);
+        }
+
+        .gi-popup-backdrop .gi-option-card--employer:hover .gi-circle-ring {
+            border-color: var(--gi-navy);
+            transform: scale(1.05);
+        }
+
+        .gi-popup-backdrop .gi-circle-core {
+            position: relative;
+            width: 98px;
+            height: 98px;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            z-index: 2;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .gi-popup-backdrop .gi-option-card--job .gi-circle-core {
+            border: 3px solid var(--gi-green);
+            box-shadow: 0 6px 18px rgba(0, 135, 108, 0.18);
+        }
+
+        .gi-popup-backdrop .gi-option-card--employer .gi-circle-core {
+            border: 3px solid var(--gi-navy);
+            box-shadow: 0 6px 18px rgba(11, 28, 57, 0.18);
+        }
+
+        .gi-popup-backdrop .gi-circle-img {
+            width: 100% !important;
+            height: 100% !important;
+            max-width: none !important;
+            object-fit: cover !important;
+            display: block !important;
+            border-radius: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            transition: transform 0.4s ease;
+        }
+
+        .gi-popup-backdrop .gi-circle-img--job {
+            object-position: center 22%;
+        }
+
+        .gi-popup-backdrop .gi-circle-img--employer {
+            object-position: center 20%;
+        }
+
+        .gi-popup-backdrop .gi-option-card:hover .gi-circle-img {
+            transform: scale(1.06);
+        }
+
+        .gi-popup-backdrop .gi-card-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--gi-navy);
+            margin: 0 0 16px 0;
+            line-height: 1.3;
+            letter-spacing: -0.2px;
+            transition: color 0.25s ease;
+        }
+
+        .gi-popup-backdrop .gi-option-card--job:hover .gi-card-title {
+            color: var(--gi-green);
+        }
+
+        .gi-popup-backdrop .gi-card-action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 11px 16px;
+            border-radius: 50px;
+            font-size: 13.5px;
+            font-weight: 700;
+            transition: var(--gi-transition);
+            margin-top: auto;
+        }
+
+        .gi-popup-backdrop .gi-card-action-btn svg {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            stroke-width: 2.2;
+            fill: none;
+            transition: transform 0.25s ease;
+        }
+
+        .gi-popup-backdrop .gi-option-card--job .gi-card-action-btn {
+            background: var(--gi-green);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--gi-green-glow);
+        }
+
+        .gi-popup-backdrop .gi-option-card--job:hover .gi-card-action-btn {
+            background: var(--gi-green-dark);
+        }
+
+        .gi-popup-backdrop .gi-option-card--employer .gi-card-action-btn {
+            background: var(--gi-navy);
+            color: #ffffff;
+            box-shadow: 0 4px 12px var(--gi-navy-glow);
+        }
+
+        .gi-popup-backdrop .gi-option-card--employer:hover .gi-card-action-btn {
+            background: var(--gi-navy-deep);
+        }
+
+        .gi-popup-backdrop .gi-option-card:hover .gi-card-action-btn svg {
+            transform: translateX(4px);
+        }
+
+        .gi-popup-backdrop .gi-popup-footer {
+            text-align: center;
+            margin-top: 18px;
+            padding-top: 14px;
+            border-top: 1px solid #edf2f0;
+            font-size: 12px;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .gi-popup-backdrop .gi-popup-footer-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-weight: 500;
+        }
+
+        .gi-popup-backdrop .gi-popup-footer-item svg {
+            width: 13px;
+            height: 13px;
+            stroke: var(--gi-green);
+            stroke-width: 2;
+            fill: none;
+        }
+
+        @media (max-width: 680px) {
+            .gi-popup-backdrop {
+                align-items: flex-start !important;
+                padding: 12px !important;
+                overflow-y: auto !important;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .gi-popup-backdrop .gi-popup-card {
+                padding: 22px 16px 18px;
+                max-width: 440px;
+                max-height: calc(100vh - 24px);
+                max-height: calc(100dvh - 24px);
+                overflow-y: auto;
+                margin: auto;
+                border-radius: 18px;
+            }
+
+            .gi-popup-backdrop .gi-popup-close-btn {
+                top: 12px;
+                right: 12px;
+                width: 32px;
+                height: 32px;
+            }
+
+            .gi-popup-backdrop .gi-popup-close-btn svg {
+                width: 14px;
+                height: 14px;
+            }
+
+            .gi-popup-backdrop .gi-popup-header {
+                margin-bottom: 14px;
+                padding: 0 24px;
+            }
+
+            .gi-popup-backdrop .gi-popup-badge {
+                font-size: 10px;
+                padding: 4px 10px;
+                margin-bottom: 6px;
+            }
+
+            .gi-popup-backdrop .gi-popup-title {
+                font-size: 20px;
+                margin-bottom: 4px;
+            }
+
+            .gi-popup-backdrop .gi-popup-desc {
+                font-size: 12.5px;
+            }
+
+            .gi-popup-backdrop .gi-popup-options-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .gi-popup-backdrop .gi-option-card {
+                padding: 14px 14px 14px;
+                border-radius: 14px;
+            }
+
+            .gi-popup-backdrop .gi-circle-wrapper {
+                width: 84px;
+                height: 84px;
+                margin-bottom: 8px;
+            }
+
+            .gi-popup-backdrop .gi-circle-core {
+                width: 72px;
+                height: 72px;
+            }
+
+            .gi-popup-backdrop .gi-card-title {
+                font-size: 16px;
+                margin-bottom: 10px;
+            }
+
+            .gi-popup-backdrop .gi-card-action-btn {
+                padding: 10px 14px;
+                font-size: 13px;
+            }
+
+            .gi-popup-backdrop .gi-popup-footer {
+                margin-top: 12px;
+                padding-top: 10px;
+                font-size: 11px;
+                gap: 10px;
+            }
+        }
+    </style>
+
+    <div class="gi-popup-card">
+        <button type="button" class="gi-popup-close-btn" id="giPopupCloseBtn" aria-label="Close dialog" title="Close">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+        </button>
+
+        <div class="gi-popup-header">
+            <div class="gi-popup-badge">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                </svg>
+                Welcome to Growth India
+            </div>
+            <h2 class="gi-popup-title" id="giPopupTitle">
+                Choose Your <span class="text-highlight">Purpose</span>
+            </h2>
+            <p class="gi-popup-desc">
+                Select an option below to proceed directly to the dedicated portal.
+            </p>
+        </div>
+
+        <div class="gi-popup-options-grid">
+            <a href="https://growthindia.co/portal/jobpost" class="gi-option-card gi-option-card--job" id="linkJobSeeker">
+                <div class="gi-circle-wrapper">
+                    <div class="gi-circle-ring"></div>
+                    <div class="gi-circle-core">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSy9MWAf1PLKzLmZh9USWfJhcd7xpA5A1hxbUTBg0wcItmTGlx4XburKKs&amp;s=10" alt="Find Job - Growth India Job Seeker" class="gi-circle-img gi-circle-img--job skip-lazy no-lazyload" data-no-lazy="1" loading="eager" decoding="sync">
+                    </div>
+                </div>
+                <h3 class="gi-card-title">Find Job</h3>
+                <div class="gi-card-action-btn">
+                    <span>Go to Job Portal</span>
+                    <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+            </a>
+
+            <a href="https://growthindia.co/portal/employers-login" class="gi-option-card gi-option-card--employer" id="linkEmployer">
+                <div class="gi-circle-wrapper">
+                    <div class="gi-circle-ring"></div>
+                    <div class="gi-circle-core">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZpRUr3gThyJDcsBbmKW0kcWLGZiUmL5414jEuGBwHBGnspBc132DaF9M&amp;s=10" alt="Hire Talent - Growth India Employer" class="gi-circle-img gi-circle-img--employer skip-lazy no-lazyload" data-no-lazy="1" loading="eager" decoding="sync">
+                    </div>
+                </div>
+                <h3 class="gi-card-title">Hire Talent / Employer</h3>
+                <div class="gi-card-action-btn">
+                    <span>Employer Login</span>
+                    <svg viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </div>
+            </a>
+        </div>
+
+        <div class="gi-popup-footer">
+            <span class="gi-popup-footer-item">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                100% Verified Portals
+            </span>
+            <span class="gi-popup-footer-item">
+                <svg viewBox="0 0 24 24">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+                Fast-Track Matchmaking
+            </span>
+            <span class="gi-popup-footer-item">
+                <svg viewBox="0 0 24 24">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                Safe &amp; Secure
+            </span>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            function initGrowthIndiaPopup() {
+                var popups = document.querySelectorAll('#growthIndiaPopup');
+                if (!popups.length) return;
+
+                var popup = popups[popups.length - 1];
+                popups.forEach(function (el) {
+                    if (el !== popup) el.remove();
+                });
+
+                if (popup.parentElement && popup.parentElement !== document.body) {
+                    document.body.appendChild(popup);
+                }
+
+                var closeBtn = popup.querySelector('#giPopupCloseBtn');
+
+                function openPopup() {
+                    if (popup) {
+                        popup.classList.add('is-active');
+                        document.body.style.overflow = 'hidden';
+                    }
+                }
+
+                function closePopup() {
+                    if (popup) {
+                        popup.classList.remove('is-active');
+                        document.body.style.overflow = '';
+                    }
+                }
+
+                window.openGrowthIndiaPopup = openPopup;
+                window.closeGrowthIndiaPopup = closePopup;
+
+                setTimeout(openPopup, 250);
+
+                if (closeBtn && !closeBtn.dataset.giBound) {
+                    closeBtn.dataset.giBound = '1';
+                    closeBtn.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        closePopup();
+                    });
+                }
+
+                if (!popup.dataset.giBound) {
+                    popup.dataset.giBound = '1';
+                    popup.addEventListener('click', function (e) {
+                        if (e.target === popup) {
+                            closePopup();
+                        }
+                    });
+                }
+
+                if (!window.__giPopupEscBound) {
+                    window.__giPopupEscBound = true;
+                    window.addEventListener('keydown', function (e) {
+                        var activePopup = document.getElementById('growthIndiaPopup');
+                        if (e.key === 'Escape' && activePopup && activePopup.classList.contains('is-active')) {
+                            if (typeof window.closeGrowthIndiaPopup === 'function') {
+                                window.closeGrowthIndiaPopup();
+                            }
+                        }
+                    });
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initGrowthIndiaPopup);
+            } else {
+                initGrowthIndiaPopup();
+            }
+        })();
+    </script>
+</div>

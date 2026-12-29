@@ -1,0 +1,881 @@
+<!-- ELEMENTOR HTML WIDGET / CONTACT FORM 7 COMPLETE CODE -->
+<div class="gi-container2-section">
+<style>
+.gi-container2-section,
+.gi-container2-section * {
+    box-sizing: border-box !important;
+}
+
+.gi-container2-section {
+    width: 98vw;
+    max-width: 1720px;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 10px 0 50px;
+    color: #0b1c39;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+.gi-contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
+    width: 100%;
+    align-items: stretch;
+    background: #ffffff;
+    border-radius: 22px;
+    border: 1px solid #d4ede6;
+    box-shadow: 0 10px 36px rgba(11, 28, 57, 0.08);
+    overflow: hidden;
+}
+
+.gi-card-base {
+    min-width: 0;
+    padding: 36px 40px;
+}
+
+/* LEFT PANEL: CALM, CLEAN & HIGH-VISIBILITY NAVY */
+.gi-info-panel {
+    background: linear-gradient(160deg, #0b1c39 0%, #10284d 100%);
+    color: #ffffff;
+    padding: 36px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.gi-badge-pill-gold {
+    display: inline-block;
+    background: rgba(229, 169, 59, 0.14);
+    color: #efc766;
+    border: 1px solid rgba(229, 169, 59, 0.32);
+    padding: 5px 13px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.gi-panel-header {
+    margin-bottom: 18px;
+}
+
+.gi-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    line-height: 1.28;
+}
+.gi-panel-title svg {
+    width: 22px;
+    height: 22px;
+    stroke: #2ed1a2;
+    stroke-width: 2.2;
+    fill: none;
+    flex-shrink: 0;
+}
+
+.gi-channels-list,
+.gi-emails-stack {
+    display: flex;
+    flex-direction: column;
+}
+
+.gi-channels-list {
+    gap: 14px;
+}
+
+.gi-channel-row {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 14px;
+    padding: 16px 20px;
+}
+
+.gi-channel-content {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.gi-channel-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #efc766;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+.gi-channel-title svg {
+    width: 13px;
+    height: 13px;
+    stroke: #efc766;
+    stroke-width: 2.2;
+    fill: none;
+    flex-shrink: 0;
+}
+
+.gi-channel-desc {
+    color: #e8f1f8;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-decoration: none !important;
+}
+
+a.gi-channel-desc:hover {
+    color: #2ed1a2 !important;
+}
+
+.gi-emails-stack {
+    gap: 3px;
+}
+
+/* RIGHT PANEL: WIDER & TALLER FORM */
+.gi-form-panel {
+    min-width: 0;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.gi-form-header {
+    margin-bottom: 22px;
+}
+
+.gi-form-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    color: #0b1c39;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    line-height: 1.25;
+}
+.gi-form-title svg {
+    width: 24px;
+    height: 24px;
+    stroke: #00876c;
+    stroke-width: 2.2;
+    fill: none;
+    flex-shrink: 0;
+}
+
+.gi-fields-stack {
+    display: flex;
+    width: 100%;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.gi-row-2col {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gi-field-group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.gi-field-label {
+    display: block;
+    margin: 0 !important;
+    padding: 0 !important;
+    color: #0b1c39;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.gi-req-star {
+    color: #dc2626;
+}
+
+.gi-container2-section p {
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.gi-container2-section br {
+    display: none !important;
+}
+
+.gi-field-group .wpcf7-form-control-wrap {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+
+.gi-control,
+.gi-field-group textarea.gi-control {
+    display: block;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0 !important;
+    padding: 11px 15px !important;
+    border: 1.5px solid #d4ede6 !important;
+    border-radius: 10px !important;
+    outline: none;
+    background: #ffffff !important;
+    color: #0b1c39 !important;
+    font: 500 14px/1.45 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.gi-control::placeholder {
+    color: #94a3b8 !important;
+    font-weight: 400;
+    opacity: 1;
+}
+
+.gi-field-group textarea.gi-control {
+    min-height: 86px;
+    resize: vertical;
+}
+
+.gi-control:focus {
+    border-color: #00876c !important;
+    box-shadow: 0 0 0 3px rgba(0, 135, 108, .14) !important;
+}
+
+.gi-control.gi-input-invalid {
+    border-color: #dc2626 !important;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .14) !important;
+}
+
+.gi-role-selector {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.gi-role-selector legend {
+    margin-bottom: 8px !important;
+    padding: 0;
+}
+
+.gi-role-options .wpcf7-radio {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.gi-role-options .wpcf7-list-item {
+    display: block;
+    min-width: 0;
+    margin: 0;
+}
+
+.gi-role-options .wpcf7-list-item label {
+    position: relative;
+    display: block;
+    height: 100%;
+    margin: 0;
+    cursor: pointer;
+}
+
+.gi-role-options input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    opacity: 0;
+}
+
+.gi-role-options .wpcf7-list-item-label {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1.5px solid #d4ede6;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #0b1c39;
+    font-size: 13.5px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    transition: border-color .2s ease, background-color .2s ease, color .2s ease;
+}
+
+.gi-role-options input[type="radio"]:checked + .wpcf7-list-item-label {
+    border-color: #00876c;
+    background: #eaf7f3;
+    color: #006853;
+}
+
+.gi-role-options input[type="radio"]:focus-visible + .wpcf7-list-item-label {
+    outline: 3px solid rgba(0, 135, 108, .18);
+    outline-offset: 2px;
+}
+
+.gi-consent-row .wpcf7-form-control-wrap {
+    display: block;
+}
+
+.gi-consent-row .wpcf7-acceptance label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #475569;
+    font-size: 13.5px;
+    line-height: 1.5;
+}
+
+.gi-consent-row input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin: 2px 0 0;
+    accent-color: #00876c;
+}
+
+.gi-consent-row a {
+    color: #00876c;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.gi-submit-wrap {
+    width: 100%;
+}
+
+.gi-btn-submit,
+.gi-submit-wrap input[type="submit"] {
+    display: inline-flex !important;
+    width: 100% !important;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    margin: 6px 0 0 !important;
+    padding: 14px 24px !important;
+    border: 0 !important;
+    border-radius: 11px !important;
+    background: linear-gradient(135deg, #e5a93b 0%, #d39527 100%) !important;
+    box-shadow: 0 8px 20px rgba(229, 169, 59, 0.35) !important;
+    color: #ffffff !important;
+    font: 800 15.5px/1.4 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+    cursor: pointer;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.gi-btn-submit:hover,
+.gi-submit-wrap input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(229, 169, 59, 0.45) !important;
+}
+
+/* Suppress default CF7 bottom message bar */
+.gi-container2-section .wpcf7-response-output,
+form.sent .wpcf7-response-output,
+.wpcf7-form.sent .wpcf7-response-output,
+.wpcf7-response-output {
+    display: none !important;
+}
+
+.gi-container2-section .wpcf7-not-valid-tip,
+.gi-container2-section .gi-field-error-msg {
+    display: block;
+    margin-top: 4px;
+    color: #b42318;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+/* ========================================================
+   CENTERED THANK YOU POPUP MODAL
+   ======================================================== */
+.gi-cf7-popup-backdrop,
+.gi-cf7-popup-backdrop * {
+    box-sizing: border-box !important;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.gi-cf7-popup-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: rgba(11, 28, 57, 0.72) !important;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    z-index: 999999 !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.gi-cf7-popup-backdrop.is-active {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+.gi-cf7-popup-card {
+    position: relative !important;
+    background: #ffffff !important;
+    width: 100% !important;
+    max-width: 500px !important;
+    border-radius: 22px !important;
+    border: 1px solid #d4ede6 !important;
+    border-top: 4px solid #00876c !important;
+    box-shadow: 0 25px 60px rgba(11, 28, 57, 0.28) !important;
+    padding: 44px 32px 38px !important;
+    text-align: center !important;
+    transform: scale(0.92) translateY(16px);
+    opacity: 0;
+    transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease;
+}
+
+.gi-cf7-popup-backdrop.is-active .gi-cf7-popup-card {
+    transform: scale(1) translateY(0) !important;
+    opacity: 1 !important;
+}
+
+.gi-cf7-popup-close {
+    position: absolute !important;
+    top: 16px !important;
+    right: 16px !important;
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50% !important;
+    background: #f4f7fa !important;
+    border: 1.5px solid #dcebe5 !important;
+    color: #0b1c39 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transition: all 0.25s ease !important;
+    z-index: 5 !important;
+}
+
+.gi-cf7-popup-close svg {
+    width: 18px !important;
+    height: 18px !important;
+    stroke: #0b1c39 !important;
+    stroke-width: 2.4 !important;
+    fill: none !important;
+    transition: stroke 0.2s ease !important;
+}
+
+.gi-cf7-popup-close:hover {
+    background: #0b1c39 !important;
+    border-color: #0b1c39 !important;
+    transform: rotate(90deg) scale(1.06) !important;
+}
+
+.gi-cf7-popup-close:hover svg {
+    stroke: #ffffff !important;
+}
+
+.gi-cf7-popup-backdrop .thankyou-logo-box {
+    margin-bottom: 22px !important;
+}
+
+.gi-cf7-popup-backdrop .thankyou-gi-logo {
+    width: auto !important;
+    max-width: 210px !important;
+    height: auto !important;
+    max-height: 70px !important;
+    object-fit: contain !important;
+    display: block !important;
+    margin: 0 auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.gi-cf7-popup-backdrop .thankyou-success-icon {
+    width: 68px !important;
+    height: 68px !important;
+    border-radius: 50% !important;
+    background: #eaf7f3 !important;
+    border: 2px solid rgba(0, 135, 108, 0.22) !important;
+    color: #00876c !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 auto 18px !important;
+    box-shadow: 0 8px 22px rgba(0, 135, 108, 0.16) !important;
+}
+
+.gi-cf7-popup-backdrop .thankyou-success-icon svg {
+    width: 34px !important;
+    height: 34px !important;
+    stroke: #00876c !important;
+    stroke-width: 2.6 !important;
+    fill: none !important;
+    display: block !important;
+}
+
+.gi-cf7-popup-backdrop .thankyou-heading {
+    font-size: 25px !important;
+    font-weight: 800 !important;
+    color: #0b1c39 !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+    letter-spacing: -0.3px !important;
+}
+
+@media (max-width: 992px) {
+    .gi-contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .gi-card-base {
+        padding: 36px 28px;
+    }
+}
+
+@media (max-width: 767px) {
+    .gi-row-2col {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 420px) {
+    .gi-card-base {
+        padding: 28px 20px;
+    }
+
+    .gi-role-options .wpcf7-radio {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+</style>
+
+    <div class="gi-contact-grid">
+        <div class="gi-card-base gi-info-panel">
+            <div>
+                <span class="gi-badge-pill-gold">Growth India Support</span>
+                <div class="gi-panel-header">
+                    <strong class="gi-panel-title"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Contact Information</strong>
+                </div>
+
+                <div class="gi-channels-list">
+                    <div class="gi-channel-row">
+                        <div class="gi-channel-content">
+                            <strong class="gi-channel-title"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>Our Office</strong>
+                            <span class="gi-channel-desc">T 29, Second Floor, Okhla Phase II, Okhla Industrial Area, New Delhi, 110020</span>
+                        </div>
+                    </div>
+
+                    <div class="gi-channel-row">
+                        <div class="gi-channel-content">
+                            <strong class="gi-channel-title"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>Email Address</strong>
+                            <div class="gi-emails-stack">
+                                <a href="mailto:service@growthindia.co" class="gi-channel-desc">service@growthindia.co</a>
+                                <a href="mailto:praveen.growthindia@gmail.com" class="gi-channel-desc">praveen.growthindia@gmail.com</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="gi-channel-row">
+                        <div class="gi-channel-content">
+                            <strong class="gi-channel-title"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Phone Number</strong>
+                            <a href="tel:+911142808403" class="gi-channel-desc">+91-1142808403</a>
+                        </div>
+                    </div>
+
+                    <div class="gi-channel-row">
+                        <div class="gi-channel-content">
+                            <strong class="gi-channel-title"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>Business Hours</strong>
+                            <span class="gi-channel-desc">Mon &ndash; Sat: 9:30 AM &ndash; 6:30 PM (Sunday: Dedicated Emergency Support)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="gi-card-base gi-form-panel">
+            <div class="gi-form-header">
+                <strong class="gi-form-title"><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>Send Us a Message</strong>
+            </div>
+
+            <div class="gi-fields-stack">
+                <div class="gi-row-2col">
+                    <div class="gi-field-group">
+                        <label class="gi-field-label" for="gi_user_name">Full Name <span class="gi-req-star">*</span></label>[text* your-name id:gi_user_name class:gi-control placeholder "Enter your full name"]
+                    </div>
+                    <div class="gi-field-group">
+                        <label class="gi-field-label" for="gi_user_phone">Phone Number <span class="gi-req-star">*</span></label>[tel* your-phone id:gi_user_phone class:gi-control maxlength:10 autocomplete:tel-national placeholder "Enter 10-digit mobile number"]
+                    </div>
+                </div>
+
+                <div class="gi-field-group">
+                    <label class="gi-field-label" for="gi_user_email">Email Address <span class="gi-req-star">*</span></label>[email* your-email id:gi_user_email class:gi-control autocomplete:email placeholder "Enter your email address"]
+                </div>
+
+                <div class="gi-field-group">
+                    <label class="gi-field-label" for="gi_user_designation">Designation <span class="gi-req-star">*</span></label>[text* your-designation id:gi_user_designation class:gi-control placeholder "Enter your designation"]
+                </div>
+
+                <div class="gi-field-group">
+                    <label class="gi-field-label" for="gi_user_subject">Subject <span class="gi-req-star">*</span></label>[text* your-subject id:gi_user_subject class:gi-control placeholder "How can we help?"]
+                </div>
+
+                <div class="gi-field-group">
+                    <label class="gi-field-label" for="gi_user_msg">Message <span class="gi-req-star">*</span></label>[textarea* your-message id:gi_user_msg class:gi-control placeholder "Write your message here..."]
+                </div>
+
+                <div class="gi-consent-row">[acceptance consent] I agree to the <a href="https://growthindia.co/terms-and-conditions/" target="_blank" rel="noopener noreferrer">Terms &amp; Conditions</a> and <a href="https://growthindia.co/privacy-policy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>.</div>
+
+                <div class="gi-submit-wrap">[submit class:gi-btn-submit "Send Message"]</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CENTERED THANK YOU POPUP MODAL -->
+    <div class="gi-cf7-popup-backdrop" id="giThankYouPopup" role="dialog" aria-modal="true" aria-labelledby="giThankYouTitle">
+        <div class="gi-cf7-popup-card">
+            <button type="button" class="gi-cf7-popup-close" id="giThankYouCloseBtn" aria-label="Close Thank You Popup" title="Close">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+            <div class="thankyou-logo-box">
+                <img src="https://growthindia.co/wp-content/uploads/2025/11/grothindia.png" onerror="this.onerror=null; this.src='https://growthindia.co/wp-content/uploads/2025/12/GROWTH_INDIA-png.png';" alt="Growth India Logo" class="thankyou-gi-logo">
+            </div>
+            <div class="thankyou-success-icon">
+                <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="8.5 12.5 11 15 15.5 9.5"></polyline></svg>
+            </div>
+            <h2 class="thankyou-heading" id="giThankYouTitle">Thank You! Response Submitted</h2>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        var FAKE_NUMS = {'6666666666':1,'7777777777':1,'8888888888':1,'9999999999':1,'6789012345':1,'7890123456':1,'8901234567':1,'9012345678':1,'9876543210':1,'9876543211':1,'9988776655':1,'6543210987':1,'9000000000':1,'8000000000':1,'7000000000':1,'6000000000':1};
+        var BAD_DOMAINS = {'example.com':1,'example.org':1,'example.net':1,'test.com':1,'test.in':1,'abc.com':1,'xyz.com':1,'invalid.com':1,'domain.com':1,'email.com':1,'none.com':1,'na.com':1,'noemail.com':1,'mailinator.com':1,'tempmail.com':1,'temp-mail.org':1,'temp-mail.io':1,'guerrillamail.com':1,'guerrillamail.org':1,'guerrillamail.net':1,'sharklasers.com':1,'grr.la':1,'yopmail.com':1,'yopmail.fr':1,'yopmail.net':1,'10minutemail.com':1,'10minutemail.net':1,'trashmail.com':1,'trashmail.net':1,'throwawaymail.com':1,'fakeinbox.com':1,'getnada.com':1,'maildrop.cc':1,'dispostable.com':1,'mintemail.com':1,'mohmal.com':1,'tempail.com':1,'emailondeck.com':1,'burnermail.io':1,'mailnesia.com':1,'mytemp.email':1,'tempr.email':1,'discard.email':1};
+        var EMAIL_RE = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(?:\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)+$/;
+
+        function cleanPhone(v) {
+            var d = String(v || '').replace(/\D+/g, '');
+            if (d.length === 12 && d.indexOf('91') === 0 && /^[6-9]/.test(d.slice(2))) d = d.slice(2);
+            else if (d.length === 11 && d.indexOf('0') === 0 && /^[6-9]/.test(d.slice(1))) d = d.slice(1);
+            return d.slice(0, 10);
+        }
+        function phoneErr(v) {
+            v = String(v || '').trim();
+            if (!v) return 'Phone number is required.';
+            if (!/^[6-9]\d{9}$/.test(v)) return 'Enter a valid 10-digit Indian mobile number (starting with 6-9).';
+            if (/^(\d)\1{9}$/.test(v) || FAKE_NUMS[v]) return 'Please enter a real, active 10-digit mobile number.';
+            return '';
+        }
+        function emailErr(v) {
+            v = String(v || '').trim().toLowerCase();
+            if (!v) return 'Email address is required.';
+            if (v.length > 254 || v.indexOf('..') !== -1 || !EMAIL_RE.test(v)) return 'Please enter a valid email address (e.g. name@company.com).';
+            var p = v.split('@'), l = p[0] || '', d = p[1] || '', parts = d.split('.'), tld = parts[parts.length - 1] || '';
+            if (!l || l.length > 64 || l[0] === '.' || l[l.length - 1] === '.' || parts.length < 2 || !/^[a-z]{2,}$/.test(tld)) return 'Please enter a valid email with a proper domain (e.g. .com, .co, .in).';
+            if (BAD_DOMAINS[d]) return 'Temporary or test email addresses are not allowed.';
+            return '';
+        }
+        function setErr(el, msg) {
+            var cell = el.closest('.gi-field-group');
+            if (cell) cell.querySelectorAll('.gi-field-error-msg').forEach(function(n) { n.remove(); });
+            if (!msg) { el.classList.remove('gi-input-invalid'); el.removeAttribute('aria-invalid'); return true; }
+            el.classList.add('gi-input-invalid'); el.setAttribute('aria-invalid', 'true');
+            var s = document.createElement('span'); s.className = 'gi-field-error-msg'; s.textContent = msg;
+            var anchor = el.closest('.wpcf7-form-control-wrap') || el;
+            anchor.parentNode.insertBefore(s, anchor.nextSibling);
+            return false;
+        }
+        function validateIndustryForm(f) {
+            var bad = null;
+            f.querySelectorAll('input[type="tel"], input[type="email"]').forEach(function(el) {
+                if (el.type === 'tel') el.value = cleanPhone(el.value);
+                var ok = setErr(el, el.type === 'tel' ? phoneErr(el.value) : emailErr(el.value));
+                if (!ok && !bad) bad = el;
+            });
+            if (bad) { bad.focus(); return false; }
+            return true;
+        }
+        document.querySelectorAll('.gi-container2-section input[type="tel"]').forEach(function(t) {
+            t.setAttribute('maxlength', '10'); t.setAttribute('inputmode', 'numeric'); t.setAttribute('pattern', '[6-9][0-9]{9}');
+        });
+        document.addEventListener('input', function(e) {
+            var el = e.target;
+            if (!el || !el.closest || !el.closest('.gi-container2-section')) return;
+            if (el.type === 'tel') {
+                var c = cleanPhone(el.value);
+                if (el.value !== c) el.value = c;
+                setErr(el, c.length === 10 ? phoneErr(c) : '');
+            } else if (el.type === 'email' && el.classList.contains('gi-input-invalid')) {
+                setErr(el, emailErr(el.value));
+            }
+        }, true);
+        document.addEventListener('blur', function(e) {
+            var el = e.target;
+            if (!el || !el.closest || !el.closest('.gi-container2-section') || !String(el.value || '').trim()) return;
+            if (el.type === 'tel') setErr(el, phoneErr(el.value));
+            if (el.type === 'email') setErr(el, emailErr(el.value));
+        }, true);
+        document.addEventListener('submit', function(e) {
+            var f = e.target;
+            if (!f || !f.closest || (!f.closest('.gi-container2-section') && !f.querySelector('.gi-container2-section'))) return;
+            if (!validateIndustryForm(f)) { e.preventDefault(); e.stopImmediatePropagation(); }
+        }, true);
+
+        var popup = document.getElementById('giThankYouPopup');
+        var closeBtn = document.getElementById('giThankYouCloseBtn');
+
+        if (popup) {
+            document.querySelectorAll('#giThankYouPopup').forEach(function(el) {
+                if (el !== popup) el.remove();
+            });
+            if (popup.parentElement && popup.parentElement !== document.body) {
+                document.body.appendChild(popup);
+            }
+        }
+
+        function resetIndustryForm() {
+            document.querySelectorAll('.gi-container2-section').forEach(function(wrap) {
+                var form = wrap.querySelector('form') || wrap.closest('form');
+                if (form && typeof form.reset === 'function') {
+                    form.reset();
+                }
+                wrap.querySelectorAll('input[type="text"], input[type="email"], input[type="tel"], textarea').forEach(function(field) {
+                    field.value = '';
+                    field.classList.remove('gi-input-invalid');
+                });
+                wrap.querySelectorAll('.gi-field-error-msg').forEach(function(n) { n.remove(); });
+                wrap.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(function(box) {
+                    box.checked = false;
+                });
+            });
+        }
+
+        function openThankYouPopup() {
+            resetIndustryForm();
+            var activePopup = document.getElementById('giThankYouPopup');
+            if (activePopup) {
+                activePopup.classList.add('is-active');
+                document.body.style.overflow = 'hidden';
+            }
+            document.querySelectorAll('.gi-container2-section .wpcf7-response-output').forEach(function(out) {
+                out.style.setProperty('display', 'none', 'important');
+            });
+        }
+
+        function closeThankYouPopup() {
+            var activePopup = document.getElementById('giThankYouPopup');
+            if (activePopup) {
+                activePopup.classList.remove('is-active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        if (closeBtn && !closeBtn.dataset.giBound) {
+            closeBtn.dataset.giBound = '1';
+            closeBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                closeThankYouPopup();
+            });
+        }
+
+        if (popup && !popup.dataset.giBound) {
+            popup.dataset.giBound = '1';
+            popup.addEventListener('click', function(e) {
+                if (e.target === popup) {
+                    closeThankYouPopup();
+                }
+            });
+        }
+
+        if (!window.__giCf7PopupEscBound) {
+            window.__giCf7PopupEscBound = true;
+            window.addEventListener('keydown', function(e) {
+                var activePopup = document.getElementById('giThankYouPopup');
+                if (e.key === 'Escape' && activePopup && activePopup.classList.contains('is-active')) {
+                    closeThankYouPopup();
+                }
+            });
+        }
+
+        document.addEventListener('wpcf7mailsent', function() {
+            openThankYouPopup();
+        }, false);
+
+        document.addEventListener('wpcf7submit', function(e) {
+            if (e.detail && (e.detail.status === 'mail_sent' || (e.detail.apiResponse && e.detail.apiResponse.status === 'mail_sent'))) {
+                openThankYouPopup();
+            }
+        }, false);
+
+        if (window.jQuery) {
+            jQuery(document).on('wpcf7mailsent', function() {
+                openThankYouPopup();
+            });
+            jQuery(document).on('wpcf7submit', function(e, detail) {
+                if (detail && detail.status === 'mail_sent') {
+                    openThankYouPopup();
+                }
+            });
+        }
+
+        document.addEventListener('submit', function(e) {
+            var form = e.target;
+            if (form && form.closest && form.closest('.gi-container2-section')) {
+                if (!window.wpcf7 && validateIndustryForm(form)) {
+                    e.preventDefault();
+                    openThankYouPopup();
+                }
+            }
+        }, false);
+
+        try {
+            var observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(m) {
+                    if (m.target && m.target.classList && m.target.classList.contains('sent')) {
+                        openThankYouPopup();
+                    }
+                });
+            });
+            document.querySelectorAll('.gi-container2-section form, form.wpcf7-form').forEach(function(f) {
+                observer.observe(f, { attributes: true, attributeFilter: ['class'] });
+            });
+        } catch(err) {}
+    })();
+    </script>
+</div>

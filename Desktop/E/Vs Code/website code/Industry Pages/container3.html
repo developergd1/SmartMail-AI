@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Container 3 - Visit Our Head Office | Growth India</title>
+    
+    <!-- Google Fonts for Modern Corporate Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* =========================================================
+           ELEMENTOR CONTAINER 3: VISIT US & INTERACTIVE LOCATION
+           100% Scoped CSS - Drop-in Compatible with Elementor HTML Widget
+           ========================================================= */
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+        body.gi-contact-page--location {
+            margin: 0;
+            background-color: #ffffff;
+        }
+
+        .gi-container3-wrapper {
+            --gi3-primary: #00876c;
+            --gi3-primary-dark: #00604d;
+            --gi3-primary-light: #e6f6f2;
+            --gi3-primary-subtle: #f0faf7;
+            --gi3-navy: #0b1c39;
+            --gi3-text: #1b2a4a;
+            --gi3-muted: #5a6e85;
+            --gi3-border: #d8ede7;
+            --gi3-border-light: #eaf5f2;
+            --gi3-bg-card: #ffffff;
+            --gi3-shadow: 0 10px 30px rgba(0, 135, 108, 0.06);
+            --gi3-shadow-hover: 0 16px 40px rgba(0, 135, 108, 0.12);
+        }
+
+        .gi-container3-wrapper {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding-inline: clamp(0px, 1.2vw, 18px);
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: var(--gi3-text);
+            line-height: 1.6;
+        }
+
+        .gi-container3-wrapper * {
+            box-sizing: border-box;
+        }
+
+        /* Main Outer Card */
+        .gi-c3-card {
+            background: var(--gi3-bg-card);
+            border-radius: 0;
+            padding: 42px 46px;
+            border: 0;
+            box-shadow: none;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle Decorative Gradient in background */
+        .gi-c3-card::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 135, 108, 0.05) 0%, rgba(255, 255, 255, 0) 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* --- Header Section --- */
+        .gi-c3-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 22px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .gi-c3-header-left {
+            max-width: 720px;
+        }
+
+        .gi-c3-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gi3-primary-light);
+            color: var(--gi3-primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 1px solid #bce6dc;
+            margin-bottom: 12px;
+        }
+
+        .gi-c3-badge svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor;
+        }
+
+        .gi-c3-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--gi3-navy);
+            letter-spacing: -0.6px;
+            margin: 0 0 10px 0;
+            line-height: 1.25;
+        }
+
+        .gi-c3-subtitle {
+            font-size: 15px;
+            color: var(--gi3-muted);
+            margin: 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .gi-c3-header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .gi-c3-btn-directions {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gi3-primary);
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 13px 26px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 700;
+            box-shadow: 0 4px 16px rgba(0, 135, 108, 0.28);
+            transition: all 0.25s ease;
+        }
+
+        .gi-c3-btn-directions svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+            transition: transform 0.25s ease;
+        }
+
+        .gi-c3-btn-directions:hover {
+            background: var(--gi3-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 22px rgba(0, 135, 108, 0.38);
+        }
+
+        .gi-c3-btn-directions:hover svg {
+            transform: translateX(2px) translateY(-1px);
+        }
+
+        .gi-c3-btn-copy {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gi3-primary-light);
+            color: var(--gi3-primary);
+            border: 1px solid #bce6dc;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .gi-c3-btn-copy svg {
+            width: 15px;
+            height: 15px;
+            fill: currentColor;
+        }
+
+        .gi-c3-btn-copy:hover {
+            background: #d6f2ea;
+            color: var(--gi3-primary-dark);
+            border-color: var(--gi3-primary);
+            transform: translateY(-2px);
+        }
+
+        /* --- Interactive Map Frame Wrapper with Glassmorphism Overlay --- */
+        .gi-c3-map-container {
+            position: relative;
+            width: 100%;
+            height: 480px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1.5px solid var(--gi3-border);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+            margin-bottom: 0; /* Clean finish at bottom */
+        }
+
+        .gi-c3-map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        /* Floating Office Card Inside Map */
+        .gi-c3-map-floating-box {
+            position: absolute;
+            bottom: 22px;
+            left: 22px;
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 16px;
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(11, 28, 57, 0.16);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            max-width: 450px;
+            z-index: 10;
+            pointer-events: auto;
+            transition: transform 0.25s ease;
+        }
+
+        .gi-c3-map-floating-box:hover {
+            transform: translateY(-2px);
+        }
+
+        .gi-c3-live-indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.2);
+            flex-shrink: 0;
+            animation: giPulse 2s infinite;
+        }
+
+        @keyframes giPulse {
+            0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.5); }
+            70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        .gi-c3-floating-text h5 {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--gi3-navy);
+            margin: 0 0 2px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .gi-c3-floating-text {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .gi-c3-floating-text p {
+            font-size: 12.5px;
+            color: var(--gi3-muted);
+            margin: 0;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        /* Toast Alert Notification */
+        .gi-c3-toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #0b1c39;
+            color: #ffffff;
+            padding: 14px 22px;
+            border-radius: 12px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 99999;
+            border-left: 4px solid var(--gi3-primary);
+        }
+
+        .gi-c3-toast.show {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .gi-c3-toast svg {
+            width: 18px;
+            height: 18px;
+            fill: #10b981;
+            flex-shrink: 0;
+        }
+
+        /* --- Responsive Queries --- */
+        @media (max-width: 992px) {
+            .gi-c3-card {
+                padding: 32px 26px;
+            }
+            .gi-c3-title {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gi-c3-card {
+                padding: 24px 18px;
+                border-radius: 18px;
+            }
+            .gi-c3-header-actions {
+                width: 100%;
+            }
+            .gi-c3-btn-directions, .gi-c3-btn-copy {
+                width: 100%;
+                justify-content: center;
+            }
+            .gi-c3-map-container {
+                height: 340px;
+            }
+            .gi-c3-map-floating-box {
+                bottom: 12px;
+                left: 12px;
+                right: 12px;
+                max-width: none;
+                padding: 12px 14px;
+            }
+            .gi-c3-floating-text h5 {
+                font-size: 13px;
+            }
+            .gi-c3-floating-text p {
+                font-size: 11.5px;
+            }
+        }
+    </style>
+</head>
+<body class="gi-contact-page--location">
+
+    <!-- ========================================================
+         ELEMENTOR CONTAINER 3: VISIT US & GOOGLE MAP SECTION
+         (Copy the entire code inside this section into Elementor)
+         ======================================================== -->
+    <div class="gi-container3-wrapper" id="gi-location-section">
+        <div class="gi-c3-card">
+            
+            <!-- 1. Header with Title & Action Buttons -->
+            <div class="gi-c3-header">
+                <div class="gi-c3-header-left">
+                    <div class="gi-c3-badge">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                        <span>Visit Our Corporate Headquarters</span>
+                    </div>
+                    <h3 class="gi-c3-title">Locate Growth India Head Office</h3>
+                    <p class="gi-c3-subtitle">
+                        T 29, Second Floor, Okhla Phase II, Okhla Industrial Area, New Delhi, Delhi 110020
+                    </p>
+                </div>
+
+                <div class="gi-c3-header-actions">
+                    <!-- Copy Address Button -->
+                    <button type="button" class="gi-c3-btn-copy" onclick="giCopyAddress()" title="Copy full address">
+                        <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                        <span id="gi-copy-btn-text">Copy Address</span>
+                    </button>
+
+                    <!-- Google Maps Directions Link -->
+                    <a href="https://maps.google.com/?q=Growth+India+Okhla+Phase+II+New+Delhi" target="_blank" rel="noopener noreferrer" class="gi-c3-btn-directions">
+                        <svg viewBox="0 0 24 24"><path d="M22.43 10.59l-9.01-9.01c-.75-.75-2.07-.75-2.83 0l-9 9c-.78.78-.78 2.04 0 2.82l9 9c.39.39.9.58 1.41.58.51 0 1.02-.2 1.41-.59l8.99-8.99c.79-.77.81-2.04.03-2.81zM14 14.5V12h-4v3H8v-4c0-.55.45-1 1-1h5V7.5l3.5 3.5-3.5 3.5z"/></svg>
+                        <span>Get Directions</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 2. Interactive Google Map with Floating Glassmorphic Info Pill -->
+            <div class="gi-c3-map-container">
+                <iframe 
+                    title="Growth India Corporate Office Map"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3505.200400903696!2d77.2698754745688!3d28.53369558856382!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390ce1361ab73089%3A0xe46541d23e4b0c58!2sGrowth%20India!5e0!3m2!1sen!2sin!4v1763106608357!5m2!1sen!2sin" 
+                    width="100%" 
+                    height="480" 
+                    style="border:0;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+
+                <!-- Floating Glassmorphic Pill -->
+                <div class="gi-c3-map-floating-box">
+                    <div class="gi-c3-live-indicator" title="Office Active"></div>
+                    <div class="gi-c3-floating-text">
+                        <h5>Growth India Head Office</h5>
+                        <p>Open Mon – Sat: 9:30 AM – 6:30 PM • 2nd Floor, Okhla Phase II</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Floating Copy Toast Notification -->
+    <div id="gi-c3-toast" class="gi-c3-toast">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        <span>Address copied to clipboard!</span>
+    </div>
+
+    <!-- JavaScript Controller for Copy Address & Interaction -->
+    <script>
+        function giCopyAddress() {
+            var fullAddress = "Growth India, T 29, Second Floor, Okhla Phase II, Okhla Industrial Area, New Delhi, Delhi 110020";
+            var btnText = document.getElementById('gi-copy-btn-text');
+            var toast = document.getElementById('gi-c3-toast');
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(fullAddress).then(function() {
+                    showToast();
+                }).catch(function() {
+                    fallbackCopy(fullAddress);
+                });
+            } else {
+                fallbackCopy(fullAddress);
+            }
+
+            function fallbackCopy(text) {
+                var textArea = document.createElement('textarea');
+                textArea.value = text;
+                textArea.style.position = 'fixed';
+                textArea.style.left = '-9999px';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast();
+                } catch (err) {
+                    alert('Address: ' + text);
+                }
+                document.body.removeChild(textArea);
+            }
+
+            function showToast() {
+                if (btnText) btnText.innerText = 'Copied! ✓';
+                if (toast) {
+                    toast.classList.add('show');
+                    setTimeout(function() {
+                        toast.classList.remove('show');
+                        if (btnText) btnText.innerText = 'Copy Address';
+                    }, 2800);
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>

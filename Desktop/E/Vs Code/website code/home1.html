@@ -1,0 +1,595 @@
+<style>
+/* ========================================================
+           GROWTH INDIA HERO — SELF-CONTAINED FOR WORDPRESS & ELEMENTOR
+           ======================================================== */
+        .gi-hero,
+        .gi-home.gi-home--premium-hero,
+        .gi-home--premium-hero {
+            --gi-green: #07866d;
+            --gi-green-dark: #056b59;
+            --gi-green-soft: #e8f6f1;
+            --gi-navy: #102441;
+            --gi-ink: #21364b;
+            --gi-muted: #647789;
+            --gi-gold: #efc766;
+            --gi-paper: #f5faf8;
+            --gi-line: #dcebe5;
+            --gi-shadow: 0 18px 55px rgba(17, 53, 65, .09);
+        }
+
+        /* Scoped resets to isolate from WordPress/Elementor theme styles */
+        .gi-hero,
+        .gi-hero * {
+            box-sizing: border-box !important;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .gi-hero a {
+            text-decoration: none !important;
+            color: inherit;
+        }
+
+        /* Global resets for full width viewport rendering */
+
+        /* Elementor Parent Zero-Gap Enforcement */
+        .elementor-widget-html:has(.gi-hero),
+        .elementor-widget-container:has(.gi-hero),
+        .elementor-widget-wrap:has(.gi-hero) {
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
+        /* Hero Container — 100% Full Viewport Width (Edge-to-Edge) */
+        .gi-hero {
+            position: relative !important;
+            width: 100vw !important;
+            max-width: 100vw !important;
+            left: 50% !important;
+            right: 50% !important;
+            margin-left: -50vw !important;
+            margin-right: -50vw !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            height: 780px;
+            min-height: 680px;
+            display: flex !important;
+            align-items: center !important;
+            overflow: hidden !important;
+            color: #ffffff !important;
+            background: #071a2c !important;
+            font-family: "Inter", "Plus Jakarta Sans", Arial, sans-serif !important;
+            line-height: 1.6 !important;
+            padding: 0 !important;
+            border: 0 !important;
+        }
+
+        /* Video Background */
+        .gi-hero__media,
+        .gi-hero__media video,
+        .gi-hero__shade {
+            position: absolute !important;
+            inset: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+        }
+
+        .gi-hero__media {
+            z-index: 0 !important;
+            overflow: hidden !important;
+        }
+
+        .gi-hero__media video {
+            object-fit: cover !important;
+            object-position: center !important;
+            display: block !important;
+        }
+
+        /* Gradient Shade Overlay */
+        .gi-hero__shade {
+            z-index: 1 !important;
+            background: linear-gradient(
+                90deg,
+                rgba(7, 26, 44, .78) 0%,
+                rgba(7, 26, 44, .56) 58%,
+                rgba(7, 26, 44, .36) 100%
+            ),
+            linear-gradient(0deg, rgba(7, 24, 39, .62) 0%, transparent 45%) !important;
+            pointer-events: none !important;
+        }
+
+        /* Content Layer */
+        .gi-hero__content {
+            position: relative !important;
+            z-index: 2 !important;
+            --gi-hero-gutter: clamp(24px, 6vw, 90px);
+            width: min(1400px, calc(100% - var(--gi-hero-gutter) - var(--gi-hero-gutter))) !important;
+            margin-left: var(--gi-hero-gutter) !important;
+            margin-right: auto !important;
+            padding: 70px 0 32px !important;
+        }
+
+        .gi-hero__copy {
+            max-width: 1220px !important;
+            font-family: "Inter", Arial, sans-serif !important;
+            animation: gi-hero-enter .8s cubic-bezier(.2, .75, .25, 1) .05s both;
+        }
+
+        /* Main Heading */
+        .gi-hero h1 {
+            max-width: 1220px !important;
+            margin: 0 0 18px !important;
+            color: #ffffff !important;
+            font-family: "Inter", "Plus Jakarta Sans", sans-serif !important;
+            font-size: clamp(38px, 4.4vw, 66px) !important;
+            font-weight: 800 !important;
+            line-height: 1.1 !important;
+            letter-spacing: -1.4px !important;
+            text-shadow: 0 2px 7px rgba(0, 0, 0, .58) !important;
+        }
+
+        .gi-hero h1 .gi-hero__title-line {
+            display: inline-block !important;
+        }
+
+        .gi-hero h1 .gi-hero__title-line--first {
+            color: #ffffff !important;
+        }
+
+        .gi-hero h1 .gi-hero__title-word {
+            display: inline-block !important;
+            color: inherit !important;
+            clip-path: inset(0 100% 0 0);
+            animation: gi-hero-word-write .16s steps(12, end) both;
+        }
+
+        .gi-hero h1 .gi-hero__title-line--first .gi-hero__title-word:nth-child(1) { animation-delay: .02s; }
+        .gi-hero h1 .gi-hero__title-line--first .gi-hero__title-word:nth-child(2) { animation-delay: .18s; }
+        .gi-hero h1 .gi-hero__title-line--first .gi-hero__title-word:nth-child(3) { animation-delay: .34s; }
+        .gi-hero h1 .gi-hero__title-line--first .gi-hero__title-word:nth-child(4) { animation-delay: .50s; }
+        .gi-hero h1 .gi-hero__title-line--first .gi-hero__title-word:nth-child(5) { animation-delay: .66s; }
+        .gi-hero h1 .gi-hero__title-line--last .gi-hero__title-word { animation-delay: .82s; }
+
+        @keyframes gi-hero-word-write {
+            to { clip-path: inset(0); }
+        }
+
+        .gi-hero__copy > p {
+            max-width: 900px !important;
+            margin: 0 0 12px !important;
+            color: #ffffff !important;
+            font-size: 20px !important;
+            font-weight: 500 !important;
+            line-height: 1.65 !important;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .62) !important;
+        }
+
+        /* Action Buttons */
+        .gi-hero__actions {
+            display: flex !important;
+            flex-wrap: wrap !important;
+            align-items: center !important;
+            gap: 16px !important;
+            margin-top: 26px !important;
+        }
+
+        .gi-hero .gi-btn {
+            min-height: 56px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 10px !important;
+            padding: 0 28px !important;
+            border: 1px solid transparent !important;
+            border-radius: 999px !important;
+            font-family: inherit !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            text-decoration: none !important;
+            white-space: nowrap !important;
+            cursor: pointer !important;
+            transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease, border-color .25s ease !important;
+        }
+
+        .gi-hero .gi-btn--gold {
+            color: #0b1c39 !important;
+            background: #efc766 !important;
+            border-color: #efc766 !important;
+            box-shadow: 0 8px 22px rgba(239, 199, 102, .35) !important;
+        }
+
+        .gi-hero .gi-btn--gold:hover,
+        .gi-hero .gi-btn--gold:focus-visible {
+            border-color: #07866d !important;
+            color: #ffffff !important;
+            background: #07866d !important;
+            box-shadow: 0 10px 26px rgba(7, 134, 109, .38) !important;
+            transform: translateY(-2px) !important;
+        }
+
+        .gi-hero .gi-btn--glass {
+            color: #ffffff !important;
+            border-color: rgba(255, 255, 255, .32) !important;
+            background: rgba(255, 255, 255, .1) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+        }
+
+        .gi-hero .gi-btn--glass:hover,
+        .gi-hero .gi-btn--glass:focus-visible {
+            border-color: #07866d !important;
+            color: #ffffff !important;
+            background: #07866d !important;
+            box-shadow: 0 10px 26px rgba(7, 134, 109, .38) !important;
+            transform: translateY(-2px) !important;
+        }
+
+        /* Horizontal Ticker Marquee */
+        .gi-hero .gi-expertise-ticker {
+            width: 100% !important;
+            margin-top: 22px !important;
+            overflow: hidden !important;
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+            animation: gi-hero-enter .8s cubic-bezier(.2, .75, .25, 1) .18s both;
+        }
+
+        .gi-hero .gi-expertise-ticker__track {
+            display: flex !important;
+            width: max-content !important;
+            animation: gi-expertise-ticker-scroll 58s linear infinite !important;
+        }
+
+        .gi-hero .gi-expertise-ticker:hover .gi-expertise-ticker__track,
+        .gi-hero .gi-expertise-ticker:focus-within .gi-expertise-ticker__track {
+            animation-play-state: paused !important;
+        }
+
+        .gi-hero .gi-expertise-ticker__group {
+            display: flex !important;
+            flex: 0 0 auto !important;
+            align-items: center !important;
+            gap: 20px !important;
+            padding-right: 20px !important;
+        }
+
+        .gi-hero .gi-expertise-ticker__item {
+            display: inline-flex !important;
+            align-items: center !important;
+            gap: 9px !important;
+            color: #ffffff !important;
+            font-size: 16px !important;
+            font-weight: 700 !important;
+            line-height: 1.5 !important;
+            white-space: nowrap !important;
+            text-shadow: 0 1px 5px rgba(0, 0, 0, .75) !important;
+        }
+
+        .gi-hero .gi-expertise-ticker__item::after {
+            width: 6px !important;
+            height: 6px !important;
+            flex: 0 0 6px !important;
+            border-radius: 50% !important;
+            background: #ffd166 !important;
+            box-shadow: 0 0 5px rgba(255, 209, 102, .55) !important;
+            content: "" !important;
+            order: 1 !important;
+        }
+
+        @keyframes gi-expertise-ticker-scroll {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* Stats Bar */
+        .gi-hero .gi-hero__stats {
+            position: relative !important;
+            z-index: 2 !important;
+            margin-top: 22px !important;
+            padding: 18px 22px !important;
+            border-radius: 14px !important;
+            border: 0 !important;
+            background: rgba(5, 25, 39, .38) !important;
+            backdrop-filter: blur(4px) !important;
+            -webkit-backdrop-filter: blur(4px) !important;
+            animation: gi-hero-enter .8s cubic-bezier(.2, .75, .25, 1) .3s both;
+        }
+
+        .gi-hero .gi-hero__stats-row {
+            display: grid !important;
+            grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+            gap: 30px !important;
+        }
+
+        .gi-hero .gi-hero__stat {
+            min-height: 56px !important;
+            display: block !important;
+            padding: 0 12px !important;
+            border: 0 !important;
+        }
+
+        .gi-hero .gi-hero__stat-heading {
+            display: flex !important;
+            align-items: center !important;
+            gap: 13px !important;
+        }
+
+        .gi-hero .gi-hero__stat-heading i {
+            flex: 0 0 auto !important;
+            color: #efc766 !important;
+            font-size: 26px !important;
+        }
+
+        .gi-hero .gi-hero__stat strong {
+            color: #efc766 !important;
+            font-size: clamp(26px, 2.1vw, 30px) !important;
+            font-weight: 800 !important;
+            line-height: 1.2 !important;
+            letter-spacing: -.4px !important;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .35) !important;
+        }
+
+        .gi-hero .gi-hero__stat span {
+            display: block !important;
+            width: 100% !important;
+            margin-top: 3px !important;
+            color: #ffffff !important;
+            font-size: 15px !important;
+            font-weight: 500 !important;
+            line-height: 1.4 !important;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, .35) !important;
+        }
+
+        @keyframes gi-hero-enter {
+            from { transform: translateY(20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 761px) and (max-width: 1100px) {
+            .gi-hero .gi-hero__stats-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 20px 16px !important;
+            }
+        }
+
+        @media (max-width: 760px) {
+            .gi-hero {
+                height: auto !important;
+                min-height: 840px !important;
+                align-items: flex-start !important;
+                padding-bottom: 30px !important;
+            }
+
+            .gi-hero__media video {
+                object-position: center top !important;
+            }
+
+            .gi-hero__content {
+                width: min(100% - 36px, 560px) !important;
+                margin-inline: auto !important;
+                padding: 60px 0 30px !important;
+            }
+
+            .gi-hero h1 {
+                font-size: clamp(34px, 8.5vw, 46px) !important;
+                letter-spacing: -1px !important;
+            }
+
+            .gi-hero h1 br {
+                display: none !important;
+            }
+
+            .gi-hero h1 span {
+                display: block !important;
+            }
+
+            .gi-hero__copy > p {
+                font-size: 16px !important;
+                line-height: 1.6 !important;
+            }
+
+            .gi-hero .gi-hero__actions .gi-btn {
+                min-height: 50px !important;
+                padding-inline: 20px !important;
+                font-size: 13px !important;
+            }
+
+            .gi-hero .gi-hero__stats {
+                margin-top: 18px !important;
+                padding: 16px 14px !important;
+            }
+
+            .gi-hero .gi-hero__stats-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+                gap: 18px 12px !important;
+            }
+
+            .gi-hero .gi-hero__stat {
+                padding: 0 4px !important;
+            }
+
+            .gi-hero .gi-hero__stat-heading {
+                gap: 9px !important;
+            }
+
+            .gi-hero .gi-hero__stat-heading i {
+                font-size: 22px !important;
+            }
+
+            .gi-hero .gi-hero__stat strong {
+                font-size: 22px !important;
+            }
+
+            .gi-hero .gi-hero__stat span {
+                font-size: 13px !important;
+            }
+
+            .gi-hero .gi-expertise-ticker {
+                margin-top: 16px !important;
+            }
+
+            .gi-hero .gi-expertise-ticker__item {
+                font-size: 14px !important;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gi-hero__copy,
+            .gi-hero .gi-expertise-ticker,
+            .gi-hero .gi-hero__stats {
+                animation: none !important;
+                opacity: 1 !important;
+            }
+
+            .gi-hero h1 .gi-hero__title-word {
+                animation: none !important;
+                clip-path: none !important;
+            }
+
+            .gi-hero .gi-expertise-ticker {
+                overflow-x: auto !important;
+                scrollbar-width: thin !important;
+                -webkit-mask-image: none !important;
+                mask-image: none !important;
+            }
+
+            .gi-hero .gi-expertise-ticker__track {
+                animation: none !important;
+            }
+        }
+</style>
+
+<main>
+        <section class="gi-home gi-home--premium-hero gi-hero" id="home" aria-labelledby="home-hero-title">
+            <div class="gi-hero__media" aria-hidden="true">
+                <video autoplay muted loop playsinline preload="metadata">
+                    <source src="https://growthindia.co/wp-content/uploads/2026/01/interview-Home-page.webm" type="video/webm">
+                </video>
+            </div>
+            <div class="gi-hero__shade" aria-hidden="true"></div>
+            <div class="gi-hero__content">
+                <div class="gi-hero__copy">
+                    <h1 id="home-hero-title" aria-label="Expert Talent Solutions for Every Organization">
+                        <span class="gi-hero__title-line gi-hero__title-line--first" aria-hidden="true">
+                            <span class="gi-hero__title-word">Expert</span> 
+                            <span class="gi-hero__title-word">Talent</span> 
+                            <span class="gi-hero__title-word">Solutions</span> 
+                            <span class="gi-hero__title-word">for</span> 
+                            <span class="gi-hero__title-word">Every</span>
+                        </span><br>
+                        <span class="gi-hero__title-line gi-hero__title-line--last" aria-hidden="true">
+                            <span class="gi-hero__title-word">Organization</span>
+                        </span>
+                    </h1>
+                    <p>Recruitment, payroll, facility and security manpower for 12+ corporate clients across 48+ cities. Deploy verified staff in 24-72 hours.</p>
+                    <div class="gi-hero__actions">
+                        <a class="gi-btn gi-btn--gold" href="https://growthindia.co/portal/jobpost">Find Jobs <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="gi-btn gi-btn--glass" href="https://growthindia.co/portal/employers-login">Hire Talent <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+                        <a class="gi-btn gi-btn--glass" href="#services">Explore Services <i class="fa-solid fa-arrow-down" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+                <div class="gi-expertise-ticker" aria-label="Roles, industries, and services offered">
+                    <div class="gi-expertise-ticker__track">
+                        <div class="gi-expertise-ticker__group">
+                            <span class="gi-expertise-ticker__item">IT Manager</span>
+                            <span class="gi-expertise-ticker__item">Engineer</span>
+                            <span class="gi-expertise-ticker__item">Nurse</span>
+                            <span class="gi-expertise-ticker__item">Technician</span>
+                            <span class="gi-expertise-ticker__item">Delivery Staff</span>
+                            <span class="gi-expertise-ticker__item">Designer</span>
+                            <span class="gi-expertise-ticker__item">IT Support</span>
+                            <span class="gi-expertise-ticker__item">Customer Support</span>
+                            <span class="gi-expertise-ticker__item">Corporate Legal</span>
+                            <span class="gi-expertise-ticker__item">Hospitality</span>
+                            <span class="gi-expertise-ticker__item">Healthcare</span>
+                            <span class="gi-expertise-ticker__item">IT &amp; Technology</span>
+                            <span class="gi-expertise-ticker__item">FMCG &amp; Retail</span>
+                            <span class="gi-expertise-ticker__item">Life Sciences</span>
+                            <span class="gi-expertise-ticker__item">Logistics &amp; Supply Chain</span>
+                            <span class="gi-expertise-ticker__item">Recruitment</span>
+                            <span class="gi-expertise-ticker__item">Contract Staffing</span>
+                            <span class="gi-expertise-ticker__item">Payroll &amp; Compliance</span>
+                            <span class="gi-expertise-ticker__item">Facility Management</span>
+                            <span class="gi-expertise-ticker__item">Event Management</span>
+                            <span class="gi-expertise-ticker__item">Security Management</span>
+                            <span class="gi-expertise-ticker__item">Warehouse Management</span>
+                            <span class="gi-expertise-ticker__item">Marketing Services</span>
+                            <span class="gi-expertise-ticker__item">Design &amp; Development</span>
+                            <span class="gi-expertise-ticker__item">CXO &amp; Executive Search</span>
+                            <span class="gi-expertise-ticker__item">Accounts</span>
+                        </div>
+                        <div class="gi-expertise-ticker__group" aria-hidden="true">
+                            <span class="gi-expertise-ticker__item">IT Manager</span>
+                            <span class="gi-expertise-ticker__item">Engineer</span>
+                            <span class="gi-expertise-ticker__item">Nurse</span>
+                            <span class="gi-expertise-ticker__item">Technician</span>
+                            <span class="gi-expertise-ticker__item">Delivery Staff</span>
+                            <span class="gi-expertise-ticker__item">Designer</span>
+                            <span class="gi-expertise-ticker__item">IT Support</span>
+                            <span class="gi-expertise-ticker__item">Customer Support</span>
+                            <span class="gi-expertise-ticker__item">Corporate Legal</span>
+                            <span class="gi-expertise-ticker__item">Hospitality</span>
+                            <span class="gi-expertise-ticker__item">Healthcare</span>
+                            <span class="gi-expertise-ticker__item">IT &amp; Technology</span>
+                            <span class="gi-expertise-ticker__item">FMCG &amp; Retail</span>
+                            <span class="gi-expertise-ticker__item">Life Sciences</span>
+                            <span class="gi-expertise-ticker__item">Logistics &amp; Supply Chain</span>
+                            <span class="gi-expertise-ticker__item">Recruitment</span>
+                            <span class="gi-expertise-ticker__item">Contract Staffing</span>
+                            <span class="gi-expertise-ticker__item">Payroll &amp; Compliance</span>
+                            <span class="gi-expertise-ticker__item">Facility Management</span>
+                            <span class="gi-expertise-ticker__item">Event Management</span>
+                            <span class="gi-expertise-ticker__item">Security Management</span>
+                            <span class="gi-expertise-ticker__item">Warehouse Management</span>
+                            <span class="gi-expertise-ticker__item">Marketing Services</span>
+                            <span class="gi-expertise-ticker__item">Design &amp; Development</span>
+                            <span class="gi-expertise-ticker__item">CXO &amp; Executive Search</span>
+                            <span class="gi-expertise-ticker__item">Accounts</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="gi-hero__stats" aria-label="Growth India at a glance">
+                    <div class="gi-hero__stats-row">
+                        <div class="gi-hero__stat">
+                            <div class="gi-hero__stat-heading"><i class="fa-solid fa-user-check" aria-hidden="true"></i><strong>4,000+</strong></div>
+                            <span>Successful placements</span>
+                        </div>
+                        <div class="gi-hero__stat">
+                            <div class="gi-hero__stat-heading"><i class="fa-solid fa-city" aria-hidden="true"></i><strong>48+</strong></div>
+                            <span>Cities across India</span>
+                        </div>
+                        <div class="gi-hero__stat">
+                            <div class="gi-hero__stat-heading"><i class="fa-solid fa-clock" aria-hidden="true"></i><strong>24–72 hrs</strong></div>
+                            <span>Typical mobilisation window</span>
+                        </div>
+                        <div class="gi-hero__stat">
+                            <div class="gi-hero__stat-heading"><i class="fa-solid fa-handshake" aria-hidden="true"></i><strong>15+</strong></div>
+                            <span>Leading brand partners</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script>
+        (function() {
+            var video = document.querySelector(".gi-hero__media video");
+            if (video) {
+                var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+                if (reduceMotion) {
+                    video.pause();
+                } else {
+                    video.muted = true;
+                    var playPromise = video.play();
+                    if (playPromise && typeof playPromise.catch === "function") {
+                        playPromise.catch(function() {
+                            video.setAttribute("data-autoplay-blocked", "true");
+                        });
+                    }
+                }
+            }
+        })();
+    </script>
