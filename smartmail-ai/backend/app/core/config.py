@@ -256,6 +256,12 @@ def get_settings() -> Settings:
         enable_api_docs=_parse_bool(
             os.getenv("ENABLE_API_DOCS"), app_env.lower() != "production"
         ),
+        mongodb_server_selection_timeout_ms=max(
+            1000, _parse_int(os.getenv("MONGODB_SERVER_SELECTION_TIMEOUT_MS"), 5000)
+        ),
+        campaign_worker_enabled=_parse_bool(
+            os.getenv("CAMPAIGN_WORKER_ENABLED"), True
+        ),
         jwt_secret_key=jwt_secret,
         jwt_algorithm=os.getenv("JWT_ALGORITHM", "HS256"),
         access_token_expire_minutes=_parse_int(

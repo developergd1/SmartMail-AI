@@ -53,3 +53,14 @@ def test_spa_routes_and_api_404_separation():
 
             api_missing = client.get("/api/v1/does-not-exist")
             assert api_missing.status_code == 404
+
+
+def test_render_runtime_env_flags_are_parsed(monkeypatch):
+    get_settings.cache_clear()
+    monkeypatch.setenv("CAMPAIGN_WORKER_ENABLED", "false")
+    monkeypatch.setenv("MONGODB_SERVER_SELECTION_TIMEOUT_MS", "10000")
+
+    settings = get_settings()
+    assert settings.campaign_worker_enabled is False
+    assert settings.mongodb_server_selection_timeout_ms == 10000
+    get_settings.cache_clear()

@@ -4,9 +4,11 @@
 
 SmartMail AI is configured in [`render.yaml`](../render.yaml) as a single Python web service serving the FastAPI backend and the prebuilt React/Vite SPA (`frontend/dist`):
 
-- **Frontend Build Command**: `cd frontend && npm ci && npm run build`
+- **Render Root Directory**: `smartmail-ai`
+- **Python Version**: Pinned via `.python-version` (`3.14`)
+- **Frontend Build Command**: `cd frontend && npm ci --include=dev && npm run build`
 - **Backend Dependency Install**: `cd backend && pip install -r requirements.txt`
-- **Production Start Command**: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- **Production Start Command**: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'`
 - **Health & Readiness Probes**:
   - `GET /health` and `GET /api/v1/health` — Liveness probe (process online)
   - `GET /ready` and `GET /api/v1/health/ready` — Readiness probe (verifies MongoDB connectivity without exposing connection strings or secrets)

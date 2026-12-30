@@ -1,5 +1,5 @@
 fastapi>=0.115.0
-uvicorn>=0.34.0
+uvicorn[standard]>=0.34.0
 pydantic[email]>=2.12.0
 pymongo>=4.12.0
 dnspython>=2.7.0
@@ -15,3 +15,4 @@ langchain
 langchain-google-genai
 openpyxl>=3.1.5
 xlrd>=2.0.1
+pypdf>=5.0.0

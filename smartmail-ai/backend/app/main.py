@@ -46,6 +46,23 @@ async def lifespan(_: FastAPI):
         logger.warning(
             "Cloudinary API secret is not configured; document uploads/downloads require CLOUDINARY_API_SECRET."
         )
+    if settings.is_production:
+        if settings.mongodb_url.startswith(("mongodb://localhost", "mongodb://127.0.0.1")):
+            logger.warning(
+                "MONGODB_URL points to localhost in production; configure a MongoDB Atlas URI."
+            )
+        if not settings.email_credential_encryption_key:
+            logger.warning(
+                "EMAIL_CREDENTIAL_ENCRYPTION_KEY is not configured; connecting Gmail/Outlook/SMTP accounts will fail."
+            )
+        if not settings.is_gemini_configured:
+            logger.warning(
+                "GOOGLE_API_KEY is not configured; Gemini AI generation and RAG embeddings will be unavailable."
+            )
+        if not settings.smtp_host:
+            logger.warning(
+                "SMTP_HOST is not configured; production password reset emails will fail until SMTP settings are provided."
+            )
     connect_to_mongo()
     if settings.campaign_worker_enabled:
         await campaign_worker_runner.start()

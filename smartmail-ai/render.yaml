@@ -4,11 +4,12 @@ services:
     runtime: python
     plan: starter
     region: oregon
+    rootDir: smartmail-ai
     buildCommand: >-
-      cd frontend && npm ci && npm run build &&
+      cd frontend && npm ci --include=dev && npm run build &&
       cd ../backend && pip install -r requirements.txt
     startCommand: >-
-      cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+      cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
     healthCheckPath: /api/v1/health/ready
     envVars:
       - key: APP_ENV
@@ -18,15 +19,19 @@ services:
       - key: ENABLE_API_DOCS
         value: "false"
       - key: ALLOWED_HOSTS
-        sync: false
+        value: "*"
       - key: COOKIE_SECURE
         value: "true"
       - key: COOKIE_SAMESITE
         value: lax
+      - key: CAMPAIGN_WORKER_ENABLED
+        value: "true"
       - key: DATABASE_NAME
         value: smartmail_ai
       - key: MONGODB_URL
         sync: false
+      - key: MONGODB_SERVER_SELECTION_TIMEOUT_MS
+        value: "10000"
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: EMAIL_CREDENTIAL_ENCRYPTION_KEY
@@ -37,6 +42,12 @@ services:
         sync: false
       - key: SUPER_ADMIN_PASSWORD
         sync: false
+      - key: SUPER_ADMIN_FULL_NAME
+        value: Platform Super Admin
+      - key: GOOGLE_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
       - key: CLOUDINARY_API_KEY
@@ -51,3 +62,17 @@ services:
         sync: false
       - key: MICROSOFT_CLIENT_SECRET
         sync: false
+      - key: MICROSOFT_TENANT_ID
+        value: common
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_PORT
+        value: "587"
+      - key: SMTP_USERNAME
+        sync: false
+      - key: SMTP_PASSWORD
+        sync: false
+      - key: SMTP_FROM_EMAIL
+        value: no-reply@smartmail.ai
+      - key: SMTP_USE_TLS
+        value: "true"
