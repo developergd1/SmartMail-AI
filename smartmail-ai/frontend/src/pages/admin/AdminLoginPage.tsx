@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 
+import { GrowthIndiaLogo } from "@/components/common/BrandMark";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -61,13 +62,15 @@ export function AdminLoginPage() {
   return (
     <section className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-6 pt-24 pb-16">
       <div className="w-full max-w-md border border-white/10 bg-[#0F0F11] p-8">
-        <Badge variant="accent" className="mb-5">
-          PLATFORM // SUPER ADMIN ACCESS
-        </Badge>
-        <h1 className="text-2xl font-light tracking-tight text-white">
+        <div className="mb-6 flex flex-col items-center gap-3 border-b border-white/[0.06] pb-6 text-center">
+          <GrowthIndiaLogo size="lg" />
+          <div className="growth-brand-rule h-[2px] w-24" aria-hidden="true" />
+          <Badge variant="accent">PLATFORM // SUPER ADMIN ACCESS</Badge>
+        </div>
+        <h1 className="text-center text-2xl font-light tracking-tight text-white">
           Platform Super Admin
         </h1>
-        <p className="mt-2 text-sm font-light text-[#71717A]">
+        <p className="mt-2 text-center text-sm font-light text-[#71717A]">
           Restricted access for global platform user administration.
         </p>
 

@@ -44,7 +44,7 @@ export function ShellPlaceholder({
               key={item}
               className="flex items-start gap-4 py-3.5 text-sm font-light text-white/90"
             >
-              <span className="font-mono-light text-xs text-[#6366F1]">
+              <span className="font-mono-light text-xs text-[#0898A8]">
                 0{idx + 1}
               </span>
               <span>{item}</span>

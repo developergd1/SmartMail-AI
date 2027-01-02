@@ -35,15 +35,15 @@ const FRAGMENT_SHADER = `
     float r3 = ribbonField(scaledUv, 2.1, 0.30, 3.7, 0.18);
     float r4 = ribbonField(scaledUv, 4.2, 0.52, 5.1, 0.09);
 
-    vec3 indigo = vec3(0.388, 0.400, 0.945);
-    vec3 violet = vec3(0.545, 0.361, 0.965);
-    vec3 cyan   = vec3(0.024, 0.714, 0.831);
+    vec3 teal  = vec3(0.031, 0.596, 0.659);
+    vec3 gold  = vec3(0.910, 0.659, 0.094);
+    vec3 cyan  = vec3(0.031, 0.659, 0.784);
 
     vec3 color = vec3(0.0);
-    color += indigo * pow(r1, 1.6) * 0.85;
-    color += violet * pow(r2, 1.8) * 0.72;
-    color += cyan   * pow(r3, 2.2) * 0.45;
-    color += indigo * pow(r4, 2.4) * 0.40;
+    color += teal * pow(r1, 1.5) * 0.90;
+    color += cyan * pow(r2, 1.7) * 0.72;
+    color += gold * pow(r3, 2.3) * 0.42;
+    color += teal * pow(r4, 2.4) * 0.36;
 
     float edgeFade = smoothstep(0.0, 0.18, uv.x) * smoothstep(1.0, 0.82, uv.x)
                    * smoothstep(0.0, 0.20, uv.y) * smoothstep(1.0, 0.80, uv.y);
@@ -82,8 +82,8 @@ function drawCanvas2DFallback(
 
   const ribbons = [
     {
-      color: "rgba(99, 102, 241, 0.26)",
-      stroke: "rgba(99, 102, 241, 0.65)",
+      color: "rgba(8, 152, 168, 0.28)",
+      stroke: "rgba(8, 152, 168, 0.70)",
       freq: 0.0042,
       speed: 0.7,
       amp: height * 0.14,
@@ -91,8 +91,8 @@ function drawCanvas2DFallback(
       lineWidth: 28,
     },
     {
-      color: "rgba(139, 92, 246, 0.22)",
-      stroke: "rgba(139, 92, 246, 0.55)",
+      color: "rgba(8, 168, 200, 0.22)",
+      stroke: "rgba(8, 168, 200, 0.55)",
       freq: 0.0055,
       speed: -0.5,
       amp: height * 0.11,
@@ -100,8 +100,8 @@ function drawCanvas2DFallback(
       lineWidth: 22,
     },
     {
-      color: "rgba(6, 182, 212, 0.15)",
-      stroke: "rgba(6, 182, 212, 0.4)",
+      color: "rgba(232, 168, 24, 0.16)",
+      stroke: "rgba(232, 168, 24, 0.42)",
       freq: 0.0034,
       speed: 0.45,
       amp: height * 0.16,

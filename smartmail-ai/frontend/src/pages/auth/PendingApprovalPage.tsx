@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { Clock, LogOut, RefreshCw, ShieldAlert } from "lucide-react";
 
+import { GrowthIndiaLogo } from "@/components/common/BrandMark";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -93,6 +94,10 @@ export function PendingApprovalPage() {
   return (
     <section className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-6 pt-24 pb-16">
       <div className="w-full max-w-lg border border-white/10 bg-[#0F0F11] p-8">
+        <div className="mb-6 flex flex-col items-center gap-3 border-b border-white/[0.06] pb-6 text-center">
+          <GrowthIndiaLogo size="md" />
+          <div className="growth-brand-rule h-[2px] w-20" aria-hidden="true" />
+        </div>
         <div className="flex items-center justify-between gap-3">
           <Badge variant={isRejected ? "error" : "accent"}>
             {isRejected
@@ -102,7 +107,7 @@ export function PendingApprovalPage() {
           {isRejected ? (
             <ShieldAlert className="h-5 w-5 text-rose-400" />
           ) : (
-            <Clock className="h-5 w-5 text-[#6366F1]" />
+            <Clock className="h-5 w-5 text-[#0898A8]" />
           )}
         </div>
 

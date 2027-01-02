@@ -12,8 +12,10 @@ const config: Config = {
         foreground: "#FFFFFF",
         muted: "#71717A",
         accent: {
-          DEFAULT: "#6366F1",
-          pressed: "#4338CA",
+          DEFAULT: "#0898A8",
+          pressed: "#067A87",
+          gold: "#E8A818",
+          crimson: "#E81818",
           foreground: "#FFFFFF",
         },
         border: {

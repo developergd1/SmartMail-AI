@@ -66,7 +66,7 @@ export function ConnectionStatusBar({
                 isLoading
                   ? "bg-[#71717A] animate-pulse"
                   : dbOnline
-                    ? "bg-[#6366F1]"
+                    ? "bg-[#0898A8]"
                     : "bg-amber-400"
               )}
               aria-hidden="true"

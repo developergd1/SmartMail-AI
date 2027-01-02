@@ -126,7 +126,7 @@ export function StatsCardsGrid({
               <span className="text-sm font-medium text-[#D4D4D8]">
                 {card.label}
               </span>
-              <Icon className="h-4 w-4 shrink-0 text-[#6366F1]" />
+              <Icon className="h-4 w-4 shrink-0 text-[#0898A8]" />
             </div>
 
             <div className="mt-4">{renderMetricValue(metric)}</div>

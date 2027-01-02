@@ -33,9 +33,9 @@ export function DashboardPage() {
       />
 
       {isSuperAdmin && (
-        <div className="flex flex-col justify-between gap-3 border border-[#6366F1]/40 bg-[#6366F1]/10 px-5 py-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 border border-[#0898A8]/40 bg-[#0898A8]/10 px-5 py-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            <Shield className="h-4 w-4 shrink-0 text-[#6366F1]" />
+            <Shield className="h-4 w-4 shrink-0 text-[#0898A8]" />
             <p className="text-xs font-light text-white">
               Signed in with global Platform Super Admin access.
             </p>
@@ -57,7 +57,7 @@ export function DashboardPage() {
         <div className="flex flex-col justify-between gap-3 border border-white/10 bg-[#0F0F11] px-5 py-4 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center border border-white/10 bg-[#18181B]">
-              <FileText className="h-4 w-4 text-[#6366F1]" />
+              <FileText className="h-4 w-4 text-[#0898A8]" />
             </span>
             <div>
               <p className="font-mono-light text-[11px] uppercase tracking-[0.16em] text-[#71717A]">

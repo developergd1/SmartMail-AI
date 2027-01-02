@@ -25,7 +25,7 @@ export function FaqSection() {
                 key={item.question}
                 className="faq-item group border-b border-white/15"
               >
-                <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-left text-lg font-medium text-white transition-colors hover:text-[#6366F1]">
+                <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 text-left text-lg font-medium text-white transition-colors hover:text-[#0898A8]">
                   <span>{item.question}</span>
 
                   <span

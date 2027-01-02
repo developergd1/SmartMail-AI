@@ -64,7 +64,7 @@ export function ConnectedAccountsSection({
       {!isLoading && !error && accounts && accounts.length === 0 && (
         <div className="mt-5 border border-white/[0.06] bg-[#0A0A0A] p-6 text-center">
           <div className="mx-auto flex h-10 w-10 items-center justify-center border border-white/10 bg-[#18181B]">
-            <Mail className="h-4 w-4 text-[#6366F1]" />
+            <Mail className="h-4 w-4 text-[#0898A8]" />
           </div>
           <p className="mt-4 text-sm font-normal text-white">
             No email accounts connected yet.

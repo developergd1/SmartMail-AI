@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 
 import { RevealBlock } from "@/components/animations/RevealBlock";
+import { GrowthIndiaLogo } from "@/components/common/BrandMark";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/AuthContext";
 
@@ -42,20 +43,23 @@ export function ClosingCtaSection() {
             </div>
 
             {showContactInfo && (
-              <div className="mt-8 border-t border-white/10 pt-6 text-sm font-light text-[#71717A]">
-                <p className="font-mono-light text-[11px] uppercase tracking-[0.16em] text-white">
-                  Growth India — SmartMail AI Inquiries
-                </p>
-                <p className="mt-2">
-                  Reach the engineering team at{" "}
-                  <a
-                    href="mailto:contact@growthindia.in"
-                    className="text-[#6366F1] underline-offset-4 hover:underline"
-                  >
-                    contact@growthindia.in
-                  </a>{" "}
-                  for workspace support and inquiries.
-                </p>
+              <div className="mt-8 flex flex-col gap-4 border-t border-white/10 pt-6 text-sm font-light text-[#71717A] sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="font-mono-light text-[11px] uppercase tracking-[0.16em] text-white">
+                    Growth India — SmartMail AI Inquiries
+                  </p>
+                  <p className="mt-2">
+                    Reach the engineering team at{" "}
+                    <a
+                      href="mailto:contact@growthindia.in"
+                      className="text-[#0898A8] underline-offset-4 hover:underline"
+                    >
+                      contact@growthindia.in
+                    </a>{" "}
+                    for workspace support and inquiries.
+                  </p>
+                </div>
+                <GrowthIndiaLogo size="md" />
               </div>
             )}
           </div>

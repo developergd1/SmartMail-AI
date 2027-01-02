@@ -8,8 +8,10 @@
   --bg-panel: #18181b;
   --text-primary: #f4f4f5;
   --text-secondary: #a1a1aa;
-  --accent-primary: #6366f1;
-  --accent-pressed: #4338ca;
+  --accent-primary: #0898a8;
+  --accent-pressed: #067a87;
+  --accent-gold: #e8a818;
+  --accent-crimson: #e81818;
   --border-default: rgba(255, 255, 255, 0.12);
   --border-subtle: rgba(255, 255, 255, 0.08);
   --radius: 0px;
@@ -196,6 +198,8 @@ html.theme-light .divide-white\/\[0\.06\] > :not([hidden]) ~ :not([hidden]) {
 }
 
 /* Preserve white text on solid primary / colored controls in light mode */
+html.theme-light .bg-\[\#0898A8\],
+html.theme-light .bg-\[\#0898A8\] *,
 html.theme-light .bg-\[\#6366F1\],
 html.theme-light .bg-\[\#6366F1\] *,
 html.theme-light .bg-indigo-600,
@@ -203,6 +207,30 @@ html.theme-light .bg-emerald-600,
 html.theme-light .bg-rose-600,
 html.theme-light .bg-red-600 {
   color: #ffffff !important;
+}
+
+/* Growth India brand logo subtle glow/accent line */
+.growth-brand-rule {
+  background: linear-gradient(90deg, #0898a8 0%, #e8a818 65%, #e81818 100%);
+}
+
+html:not(.theme-light) .growth-logo-frame {
+  background-color: rgba(255, 255, 255, 0.96);
+  border-color: rgba(8, 152, 168, 0.35);
+}
+
+html.theme-light .growth-logo-frame {
+  background-color: #ffffff;
+  border-color: rgba(8, 152, 168, 0.28);
+}
+
+/* Keep brand-colored secondary text high contrast in light mode */
+html.theme-light .text-\[\#0898A8\] {
+  color: #067a87 !important;
+}
+
+html.theme-light .text-\[\#E8A818\] {
+  color: #b47b06 !important;
 }
 
 html.theme-light .text-emerald-300,

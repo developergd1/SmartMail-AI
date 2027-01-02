@@ -113,12 +113,12 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             "flex items-center gap-3 border px-3.5 py-2.5 text-[15px] font-medium transition-colors",
             collapsed ? "justify-center" : "",
             isActive
-              ? "border-[#6366F1] bg-[#18181B] text-white"
+              ? "border-[#0898A8] bg-[#18181B] text-white"
               : "border-transparent text-[#D4D4D8] hover:border-white/10 hover:bg-white/[0.02] hover:text-white"
           )
         }
       >
-        <NavIcon icon={item.icon} className="h-4 w-4 shrink-0 text-[#6366F1]" />
+        <NavIcon icon={item.icon} className="h-4 w-4 shrink-0 text-[#0898A8]" />
         {!collapsed && <span className="truncate">{item.label}</span>}
       </NavLink>
     ));
@@ -134,7 +134,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
               "flex items-center gap-3 border px-3.5 py-2.5 text-[15px] font-medium transition-colors",
               collapsed ? "justify-center" : "",
               isActive
-                ? "border-[#6366F1] bg-[#18181B] text-white"
+                ? "border-[#0898A8] bg-[#18181B] text-white"
                 : "border-transparent text-[#D4D4D8] hover:border-white/10 hover:bg-white/[0.02] hover:text-white"
             )
           }
@@ -278,7 +278,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/10 text-white hover:border-white/30 lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-white/10 text-white hover:border-[#0898A8] lg:hidden"
               aria-label="Open navigation drawer"
             >
               <Menu className="h-4 w-4" />
@@ -304,9 +304,9 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
                 onClick={() => setProfileMenuOpen((prev) => !prev)}
                 aria-expanded={profileMenuOpen}
                 aria-haspopup="menu"
-                className="flex items-center gap-2.5 border border-white/10 bg-[#0F0F11] px-3 py-1.5 text-left transition-colors hover:border-white/25"
+                className="flex items-center gap-2.5 border border-white/10 bg-[#0F0F11] px-3 py-1.5 text-left transition-colors hover:border-[#0898A8]/60"
               >
-                <span className="flex h-6 w-6 items-center justify-center border border-white/15 bg-[#18181B] text-[11px] font-normal text-[#6366F1]">
+                <span className="flex h-6 w-6 items-center justify-center border border-[#0898A8]/40 bg-[#18181B] text-[11px] font-medium text-[#0898A8]">
                   {isSuperAdmin
                     ? "A"
                     : (user?.full_name?.charAt(0) ?? "U").toUpperCase()}
@@ -382,7 +382,7 @@ export function DashboardLayout({ children }: DashboardLayoutProps) {
             aria-label="Open AI Email Assistant"
             title="AI Email Assistant — Generate & Send"
             style={{ borderRadius: "9999px" }}
-            className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center border border-[#6366F1] bg-[#6366F1] text-white shadow-lg shadow-[#6366F1]/30 transition-transform hover:scale-105 hover:bg-[#5558E6] active:scale-95 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
+            className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center border border-[#0898A8] bg-[#0898A8] text-white shadow-lg shadow-[#0898A8]/30 transition-transform hover:scale-105 hover:bg-[#0A7F8D] active:scale-95 sm:bottom-6 sm:right-6 sm:h-14 sm:w-14"
           >
             <Sparkles className="h-6 w-6" />
           </button>

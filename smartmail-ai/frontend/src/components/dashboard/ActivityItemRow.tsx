@@ -42,7 +42,7 @@ export function ActivityItemRow({ item }: ActivityItemRowProps) {
     <li className="flex flex-col justify-between gap-3 px-4 py-3.5 sm:flex-row sm:items-center">
       <div className="flex min-w-0 items-start gap-3">
         <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center border border-white/10 bg-[#18181B]">
-          <Icon className="h-3.5 w-3.5 text-[#6366F1]" />
+          <Icon className="h-3.5 w-3.5 text-[#0898A8]" />
         </span>
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">

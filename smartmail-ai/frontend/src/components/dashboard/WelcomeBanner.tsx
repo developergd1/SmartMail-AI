@@ -28,7 +28,7 @@ export function WelcomeBanner({
     >
       <div className="space-y-1.5">
         <div className="inline-flex items-center gap-2 text-xs font-medium text-[#A1A1AA]">
-          <Calendar className="h-3.5 w-3.5 text-[#6366F1]" />
+          <Calendar className="h-3.5 w-3.5 text-[#0898A8]" />
           <span>{formattedDate}</span>
         </div>
         <h1 className="text-2xl font-medium tracking-tight text-white sm:text-3xl">

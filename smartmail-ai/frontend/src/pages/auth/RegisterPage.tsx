@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 
+import { GrowthIndiaLogo } from "@/components/common/BrandMark";
 import { PasswordRequirements } from "@/components/common/PasswordRequirements";
 import { Alert } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
@@ -93,13 +94,15 @@ export function RegisterPage() {
   return (
     <section className="flex min-h-[calc(100vh-4rem)] items-center justify-center px-6 pt-28 pb-16">
       <div className="w-full max-w-lg border border-white/10 bg-[#0F0F11] p-8 sm:p-10">
-        <Badge variant="accent" className="mb-5">
-          ACCOUNT // CREATE WORKSPACE
-        </Badge>
-        <h1 className="text-2xl font-light tracking-tight text-white sm:text-3xl">
+        <div className="mb-6 flex flex-col items-center gap-3 border-b border-white/[0.06] pb-6 text-center">
+          <GrowthIndiaLogo size="lg" />
+          <div className="growth-brand-rule h-[2px] w-24" aria-hidden="true" />
+          <Badge variant="accent">ACCOUNT // CREATE WORKSPACE</Badge>
+        </div>
+        <h1 className="text-center text-2xl font-light tracking-tight text-white sm:text-3xl">
           Create Your SmartMail AI Account
         </h1>
-        <p className="mt-2 text-sm font-light text-[#71717A]">
+        <p className="mt-2 text-center text-sm font-light text-[#71717A]">
           Every account receives an independent, isolated workspace.
         </p>
 
@@ -196,7 +199,7 @@ export function RegisterPage() {
 
         <div className="mt-6 border-t border-white/[0.06] pt-6 text-center text-xs font-light text-[#71717A]">
           Already have an account?{" "}
-          <Link to="/login" className="text-white hover:text-[#6366F1]">
+          <Link to="/login" className="text-white hover:text-[#0898A8]">
             Sign In
           </Link>
         </div>

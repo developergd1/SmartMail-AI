@@ -12,7 +12,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1320px] px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid grid-cols-1 gap-10 border-b border-white/[0.06] pb-12 sm:grid-cols-2 sm:gap-12 lg:grid-cols-4">
           <div className="space-y-4">
-            <BrandMark to="/" />
+            <BrandMark to="/" size="md" showSublabel />
             <p className="max-w-xs text-sm font-normal leading-relaxed text-[#D4D4D8]">
               AI-powered email workspace for structured outreach, intelligent
               drafting, and unified document sharing.
@@ -134,9 +134,11 @@ export function Footer() {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/10 pt-8 text-sm font-normal text-[#A1A1AA] sm:flex-row sm:items-center">
-          <p>&copy; {new Date().getFullYear()} SmartMail AI. All rights reserved.</p>
-          <p className="font-mono-light text-xs uppercase tracking-[0.12em]">
-            Built by <span className="text-white">Growth India</span>
+          <p>&copy; {new Date().getFullYear()} Growth India — SmartMail AI. All rights reserved.</p>
+          <p className="flex items-center gap-2 font-mono-light text-xs uppercase tracking-[0.12em]">
+            <span>Built by</span>
+            <span className="font-medium text-[#0898A8]">Growth</span>
+            <span className="font-medium text-[#E8A818]">India</span>
           </p>
         </div>
       </div>
